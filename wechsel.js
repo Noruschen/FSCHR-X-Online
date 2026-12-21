@@ -1,0 +1,41 @@
+// Pair only the selected work with its detail image. No click interception or scroll override.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+ const root=document.documentElement
+ const jobs=['chilla','druckhaus','printsim','zeichen']
+ function key(address){
+  if(!address)return ''
+  const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
+  return jobs.includes(last)?last:''
+ }
+ function prepare(event){
+  const vt=event.viewTransition
+  if(!vt)return
+  vt.ready.catch(()=>{})
+  vt.updateCallbackDone?.catch(()=>{})
+  if(reduced.matches){vt.skipTransition();return}
+  const nav=event.activation||window.navigation?.activation
+  const from=key(nav?.from?.url),to=key(nav?.entry?.url)
+  const before=event.type==='pageswap'
+  const index=root.dataset.page==='index'
+  let image
+  if(index){
+   const project=before?to:from
+   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+  }else if(jobs.includes(root.dataset.page)){
+   const adjacent=before?to:from
+   // On history traversal the other end may be the next-work preview again.
+   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
+   image=preview||document.querySelector('.keyimage')
+  }
+  if(image){
+   const bounds=image.getBoundingClientRect()
+   if(bounds.bottom<0||bounds.top>=innerHeight)image=null
+  }
+  if(image)image.style.viewTransitionName='arbeit'
+  function release(){if(image)image.style.removeProperty('view-transition-name')}
+  vt.finished.then(release,release)
+ }
+ addEventListener('pageswap',prepare)
+ addEventListener('pagereveal',prepare)
+})()
