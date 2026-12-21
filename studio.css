@@ -246,6 +246,7 @@ body.druckhaus:not(.auf,.eg,.zeichnung) .offen{transition:opacity .18s .59s}
 #leitstand{scroll-margin-top:52px}
 .print-case{padding-bottom:5vw}
 .print-case .essay{padding-block:clamp(46px,5.4vw,110px)}
+.print-case .essay .line{margin-top:.65em}
 .print-case .credit{margin-top:1.25em}
 .to-art{display:block;position:relative;margin:auto;width:min(100%,1450px)}
 .table-scene{width:100%;overflow:hidden;display:block}
