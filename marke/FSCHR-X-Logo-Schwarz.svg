@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-labelledby="titel">
+  <title id="titel">FSCHR X</title>
+  <g id="zeichen" fill="#000000" transform="scale(.25)">
+    <path id="nord" transform="rotate(0 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path id="ost" transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path id="sued" transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path id="west" transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+  </g>
+  <g id="wortmarke" fill="#000000" transform="translate(192 46)">
+    <path id="f" d="M0 0H62V12H17V20H57V32H17V48H0Z"/>
+    <path id="s" transform="translate(89 0)" d="M65 2V14C57 12 45 11 31 11C21 11 17 11 17 14C17 17 21 17 36 18C62 19 68 22 68 33C68 46 60 49 34 49C20 49 8 48 1 46V34C12 36 26 37 37 37C48 37 51 37 51 34C51 31 46 31 32 30C7 29 0 27 0 15C0 2 8 -1 33 -1C44 -1 57 0 65 2Z"/>
+    <path id="c" transform="translate(183 0)" d="M64 2V15C57 13 48 12 37 12C22 12 17 15 17 24C17 33 22 36 37 36C48 36 57 35 64 33V46C57 48 48 49 36 49C9 49 0 42 0 24C0 6 9 -1 36 -1C48 -1 57 0 64 2Z"/>
+    <path id="h" transform="translate(274 0)" d="M0 0H17V17H50V0H67V48H50V30H17V48H0Z"/>
+    <path id="r" transform="translate(371 0)" fill-rule="evenodd" d="M0 0H47C61 0 67 5 67 17C67 25 64 30 57 32L71 48H50L39 34H17V48H0ZM17 12V22H44C49 22 50 21 50 17C50 13 49 12 44 12Z"/>
+    <path id="x" transform="translate(501 0)" d="M0 0H22L36 15L50 0H72L49 24L73 48H50L36 33L22 48H-1L23 24Z"/>
+  </g>
+</svg>
