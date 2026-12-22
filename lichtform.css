@@ -108,7 +108,7 @@ footer{background:#282521;color:var(--coated);border:none}
  .projekt .anfang h1{font-size:clamp(1.6rem,7vw,2.55rem)}
  .projekt .anfang{padding-block:8px 16px}
  .projekt .anfang .line{font-size:.89rem}
- .weiter[data-work=chilla] .shot{width:23%}
+ .weiter:has(picture source) .shot{width:23%}
 }
 .eingang{width:min(100%,134svh);margin:0 auto var(--space)}
 @media(max-width:620px) and (orientation:portrait){.eingang{width:min(100%,60svh)}}

@@ -11,16 +11,15 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
+ <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
- const jobs=['chilla','druckhaus','printsim','zeichen']
  function key(address){
   if(!address)return ''
   const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
-  return jobs.includes(last)?last:''
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
  }
  function prepare(event){
   const vt=event.viewTransition
@@ -36,7 +35,7 @@
   if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
-  }else if(jobs.includes(root.dataset.page)){
+  }else if(document.querySelector('.keyimage [data-cover]')){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
    const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
@@ -62,7 +61,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=e67363c"></script>
+ <script defer src="../studio.js?v=b0ede14"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -90,7 +89,7 @@
  <section id="bogenlauf" class="explain"><div><h2 id="leitstand">Die Übergabe</h2><p>Zwei Greiferreihen treffen sich für einen Augenblick. Eine übernimmt den Bogen, die andere lässt los. Im Querschnitt kannst du die Übergabe in Ruhe verfolgen.</p><button class="cta ride" hidden>Bogenlauf ansehen</button></div><video playsinline muted controls preload="none" poster="../bilder/sim-greifer.webp" aria-label="Ein Druckbogen wird zwischen zwei Zylindern übergeben">
  <source src="../film/sim-greifer.mp4" type="video/mp4"></video></section><figure class="wide"><img src="../bilder/sim-walzen.webp" alt="Farbwalzen der virtuellen Druckmaschine" width="1600" height="1000" loading="lazy" decoding="async" ></figure>
  <section class="schluss"><p>Im Simulator stellst du selbst die Farbmenge ein. Beobachte, wie sich das Druckbild verändert. Dann entscheide, welche Zone du als Nächstes korrigieren würdest.</p><a href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X" class="line">PrintSim anfragen</a></section>
- <a href="../chilla/" class="weiter" data-work="chilla"><div><span>Nächste Arbeit</span><h2>Chilla Mosby</h2></div><div class="shot"><picture data-cover="chilla"><source media="(max-width:620px) and (orientation:portrait)" srcset="../bilder/web-mobil.webp" width="610" height="1320"><img src="../bilder/web.webp" alt="" width="1280" height="827" loading="lazy" decoding="async" ></picture></div></a></article></main>
+ <a href="../druckhaus/" class="weiter" data-work="druckhaus"><div><span>Nächste Arbeit</span><h2>Das Druckhaus</h2></div><div class="shot"><picture data-cover="druckhaus"><img src="../bilder/offen.webp" alt="" width="2040" height="1326" loading="lazy" decoding="async" ></picture></div></a></article></main>
  <footer id="kontakt">
  <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>

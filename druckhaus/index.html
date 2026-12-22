@@ -11,16 +11,15 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
+ <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
- const jobs=['chilla','druckhaus','printsim','zeichen']
  function key(address){
   if(!address)return ''
   const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
-  return jobs.includes(last)?last:''
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
  }
  function prepare(event){
   const vt=event.viewTransition
@@ -36,7 +35,7 @@
   if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
-  }else if(jobs.includes(root.dataset.page)){
+  }else if(document.querySelector('.keyimage [data-cover]')){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
    const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
@@ -62,7 +61,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=e67363c"></script>
+ <script defer src="../studio.js?v=b0ede14"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -85,10 +84,10 @@
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt druckhaus">
  <div class="anfang"><h1>Das Druckhaus</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
  <figure class="cover"><div class="keyimage"><picture data-cover="druckhaus"><img src="../bilder/offen.webp" alt="Druckhaus mit offenem Dach und freiem Blick auf den Drucksaal" width="2040" height="1326" fetchpriority="high" decoding="sync" ></picture></div>
- <figcaption>Freie Modellstudie in Blender. Der Bogen mit der Website von Chilla Mosby ist eine Montage für diese Kamerafahrt. Malerei von Chilla Mosby.</figcaption></figure>
+ <figcaption>Freie Modellstudie in Blender.</figcaption></figure>
  <section class="projectintro"><div><span>3D & Animation</span><h2>Der Drucksaal im ersten Stock</h2></div><div><p>In meiner Lehrzeit stand die Druckmaschine im ersten Stock. Aus dieser Erinnerung ist ein Modell entstanden, bei dem sich das Dach und ein ganzes Geschoss abheben lassen.</p></div></section>
- <section class="explain"><div><h2>Durchs offene Dach</h2><p>Die Fahrt beginnt auf Papier. Das Haus bekommt Licht und Tiefe, das Dach hebt sich. Wir fliegen an der offenen Maschine entlang bis zum Leitstand. Dort liegt der Entwurf für Chillas Website.</p><button class="cta ride" hidden>Fahrt starten</button></div><video playsinline muted controls preload="none" poster="../bilder/studio.webp" aria-label="Fahrt durch das Modell bis zum Leitstand mit Chillas Webentwurf">
- <source media="(max-aspect-ratio: 4/5)" src="../film/fahrt-mobil.mp4" type="video/mp4"><source src="../film/fahrt.mp4" type="video/mp4"></video></section>
+ <section class="explain"><div><h2>Durchs offene Dach</h2><p>Das Dach hebt sich und gibt den Blick in den Drucksaal frei. Die Kamera fährt an der offenen Maschine entlang bis zu den Farbwalzen.</p><button class="cta ride" hidden>Fahrt starten</button></div><video playsinline muted controls preload="none" poster="../bilder/studio.webp" aria-label="Kamerafahrt durch das offene Dach bis zu den Farbwalzen">
+ <source media="(max-aspect-ratio: 4/5)" src="../film/drucksaal-mobil.mp4" type="video/mp4"><source src="../film/drucksaal.mp4" type="video/mp4"></video></section>
  <section class="plans"><h2>Vom Strich zum Raum</h2>
  <div class="split" id="skizze"><img src="../bilder/studio.webp" alt="Beleuchtetes Modell des Druckhauses bei Nacht" width="2040" height="1326" loading="lazy" decoding="async" ><img src="../bilder/skizze.webp" alt="Bleistiftskizze aus derselben Perspektive" width="2040" height="1326" loading="lazy" decoding="async" ><span aria-hidden="true"></span>
  <input class="range" hidden type="range" min="0" max="100" value="48" aria-label="Anteil der Skizze"></div><div class="ends"><span>Skizze</span><span>Modell</span></div>

@@ -11,16 +11,15 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
+ <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
- const jobs=['chilla','druckhaus','printsim','zeichen']
  function key(address){
   if(!address)return ''
   const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
-  return jobs.includes(last)?last:''
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
  }
  function prepare(event){
   const vt=event.viewTransition
@@ -36,7 +35,7 @@
   if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
-  }else if(jobs.includes(root.dataset.page)){
+  }else if(document.querySelector('.keyimage [data-cover]')){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
    const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
@@ -62,7 +61,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=e67363c"></script>
+ <script defer src="../studio.js?v=b0ede14"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>

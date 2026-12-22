@@ -11,16 +11,15 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
+ <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
- const jobs=['chilla','druckhaus','printsim','zeichen']
  function key(address){
   if(!address)return ''
   const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
-  return jobs.includes(last)?last:''
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
  }
  function prepare(event){
   const vt=event.viewTransition
@@ -36,7 +35,7 @@
   if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
-  }else if(jobs.includes(root.dataset.page)){
+  }else if(document.querySelector('.keyimage [data-cover]')){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
    const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
@@ -62,7 +61,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=e67363c"></script>
+ <script defer src="../studio.js?v=b0ede14"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -83,8 +82,8 @@
 </svg>
 </a>
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="notes"><h1>Credits & Datenschutz</h1><h2>FSCHR X</h2><p>Ich bin Alexander Fischer und für diese Website verantwortlich. Du erreichst mich unter <a class="line" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a>.</p>
-<h2>Werke</h2><p>Chilla Mosby · Webdesign und Entwicklung von Alexander Fischer. «Little helpers» (2024, Öl auf Leinwand, 60 × 80 cm) und Makrofoto von Chilla Mosby.</p><p>Das Druckhaus · Freie Modellstudie in Blender. Der Bogen mit der Website von Chilla Mosby ist eine Montage für diese Kamerafahrt. Malerei von Chilla Mosby.</p><p>FSCHR X · Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</p><p>PrintSim · Aufgaben, Bedienkonzept und Tests von Alexander Fischer. Für die Entwicklung habe ich Claude eingesetzt.</p>
-<p>Für Chillas Webentwurf wurden Garten, Tür und Galerieraum mit KI ergänzt. Das Erdgeschoss im Druckhaus ist frei entworfen. Die Rechte an allen gezeigten Werken bleiben bei ihren jeweiligen Urheberinnen und Urhebern.</p>
+<h2>Werke</h2><p>Das Druckhaus · Freie Modellstudie in Blender.</p><p>FSCHR X · Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</p><p>PrintSim · Aufgaben, Bedienkonzept und Tests von Alexander Fischer. Für die Entwicklung habe ich Claude eingesetzt.</p>
+<p>Das Erdgeschoss im Druckhaus ist frei entworfen. Die Rechte an allen gezeigten Werken bleiben bei ihren jeweiligen Urheberinnen und Urhebern.</p>
 <h2>Gestaltung und Technik</h2><p>Idee, Marke, fachliche Vorgaben und Auswahl der Arbeiten stammen von mir. Für Entwürfe, Texte, das Druckhausmodell, die Programmierung der Website und der interaktiven Studien sowie für Tests habe ich OpenAI Codex eingesetzt.</p>
 <p>Schrift <a class="line" href="../manrope-lizenz.txt">Manrope, SIL Open Font License</a> und <a class="line" href="../baskervville-lizenz.txt">Baskervville, SIL Open Font License</a>.</p>
 <h2>Daten</h2><p>Diese Website liegt bei GitHub Pages. Beim Aufrufen erhält der Hostingdienst technische Daten wie die IP-Adresse und die angeforderte Datei. Im Portfolio verwende ich keine Analyse- oder Werbedienste. Für die kurze Logoanimation merkt sich der Browser nur im aktuellen Tab, ob du die Startseite schon besucht hast. Bilder, Filme und Schriftdateien kommen von derselben Adresse.</p><p>Instagram öffnet sich erst, wenn du dem Link folgst. Der E-Mail-Link öffnet dein Mailprogramm. Erst wenn du eine Nachricht sendest, erhalte ich deine Angaben zur Bearbeitung der Anfrage.</p><a class="line" href="../">Zur Startseite</a></article></main>

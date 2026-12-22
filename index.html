@@ -11,16 +11,15 @@
  <link rel="icon" href="./marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="./marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="./manrope.woff2" crossorigin>
- <link rel="stylesheet" href="./basis.css?v=e67363c"><link rel="stylesheet" href="./lichtform.css?v=e67363c">
+ <link rel="stylesheet" href="./basis.css?v=b0ede14"><link rel="stylesheet" href="./lichtform.css?v=b0ede14">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
- const jobs=['chilla','druckhaus','printsim','zeichen']
  function key(address){
   if(!address)return ''
   const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
-  return jobs.includes(last)?last:''
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
  }
  function prepare(event){
   const vt=event.viewTransition
@@ -36,7 +35,7 @@
   if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
-  }else if(jobs.includes(root.dataset.page)){
+  }else if(document.querySelector('.keyimage [data-cover]')){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
    const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
@@ -62,7 +61,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="./studio.js?v=e67363c"></script><script defer src="./licht.js?v=e67363c"></script><script defer src="./seide.js?v=e67363c"></script>
+ <script defer src="./studio.js?v=b0ede14"></script><script defer src="./licht.js?v=b0ede14"></script><script defer src="./seide.js?v=b0ede14"></script>
  <script>if (['#projekte','#alexander','#arbeitsweise'].includes(location.hash)) history.replaceState(history.state,'',{'#projekte':'#arbeiten','#alexander':'#studio','#arbeitsweise':'#leistungen'}[location.hash])</script></head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="./" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -149,13 +148,10 @@
  <div class="act"><a class="cta" href="#arbeiten">Arbeiten ansehen</a><a class="line" href="#kontakt">Projekt anfragen</a></div></div><div class="objekt"><img src="./bilder/licht.webp" alt="Das vierteilige X in poliertem Kupfer" width="688" height="688" fetchpriority="high" decoding="sync" ><canvas id="licht" role="button" aria-label="3D-Zeichen. Ziehen oder Pfeiltasten zum Drehen, Eingabetaste für Materialwechsel."></canvas>
  <div class="material"><span>Ziehen zum Drehen</span><button class="stil" aria-label="Silber wählen">Silber</button><button class="play">Pause</button></div></div></section>
  <section id="arbeiten" class="film"><h2>Ausgewählte Arbeiten</h2>
- <a class="work chilla gross" href="./chilla/" data-work="chilla">
- <div class="shot"><picture data-cover="chilla"><source media="(max-width:620px) and (orientation:portrait)" srcset="./bilder/web-mobil.webp" width="610" height="1320"><img src="./bilder/web.webp" alt="Startseite für Chilla Mosby mit einem weissen Papierkolibri im Garten" width="1280" height="827" loading="lazy" decoding="async" ></picture></div>
- <div class="legend"><h3><span class="baseline"><span>Chilla Mosby</span></span></h3><span>Webdesign & Galerie</span>
- <p>Ein Papierkolibri führt zu Chillas Malerei.</p></div></a><a class="work druckhaus gross" href="./druckhaus/" data-work="druckhaus">
+ <a class="work druckhaus gross" href="./druckhaus/" data-work="druckhaus">
  <div class="shot"><picture data-cover="druckhaus"><img src="./bilder/offen.webp" alt="Druckhaus mit offenem Dach und freiem Blick auf den Drucksaal" width="2040" height="1326" loading="lazy" decoding="async" ></picture><template><img src="./bilder/dach.webp" alt="" width="2040" height="1326" loading="lazy" decoding="async" class="roof"></template></div>
  <div class="legend"><h3><span class="baseline"><span>Das Druckhaus</span></span></h3><span>3D & Animation</span>
- <p>Eine Kamerafahrt von der Skizze bis zum Leitstand.</p></div></a>
+ <p>Eine Kamerafahrt durch das offene Dach in den Drucksaal.</p></div></a>
  <div class="duo"><a class="work zeichen kompakt" href="./zeichen/" data-work="zeichen">
  <div class="shot"><picture data-cover="zeichen"><img src="./bilder/karten.webp" alt="Vorder- und Rückseite der Visitenkarte von FSCHR X" width="1800" height="1125" loading="lazy" decoding="async" ></picture></div>
  <div class="legend"><h3><span class="baseline"><span>FSCHR X</span></span></h3><span>Visuelle Identität</span>

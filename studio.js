@@ -22,39 +22,6 @@ if(!navigator.connection?.saveData){
   for(const event of ['pointerenter','focus','touchstart'])link.addEventListener(event,prepare,{once:true,passive:true})
  }
 }
-const door=one('.tuer')
-if(door){
- const label=one('span',door),painting=one('.raum img',door)
- function show(inside){
-  door.dataset.offen=String(inside)
-  label.textContent=inside?'Zurück zum Garten':'Galerie betreten'
- }
- door.disabled=false
- door.onclick=()=>{
-  if(door.dataset.offen==='true'){show(false);return}
-  if(painting.complete&&painting.naturalWidth){show(true);return}
-  painting.loading='eager'
-  label.textContent='Galerie lädt …'
-  painting.decode().then(()=>show(true),()=>{label.textContent='Erneut versuchen'})
- }
- door.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})
-}
-const lens=one('.lupe')
-if(lens){
- const trigger=one('.zoom'),label=trigger.textContent
- trigger.hidden=lens.disabled=false
- const change=()=>{
-  const open=lens.getAttribute('data-zoom')!=='true'
-  lens.querySelector('canvas')?.style.setProperty('opacity','0')
-  lens.setAttribute('data-zoom',open)
-  lens.setAttribute('aria-label',open?'Ganzes Bild zeigen':'Käfer vergrössern')
-  trigger.textContent=open?'Ganzes Bild zeigen':label
-  if(open&&innerWidth<800)lens.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
- }
- trigger.onclick=change
- lens.onclick=change
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lens.dataset.zoom==='true')change()})
-}
 const film=one('.explain video')
 if(film){
  if(one('.druckhaus')){
