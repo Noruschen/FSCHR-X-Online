@@ -7,11 +7,11 @@
  <meta property="og:title" content="Das Druckhaus · FSCHR X">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://fschrx.ch/druckhaus/">
- <meta property="og:image" content="https://fschrx.ch/bilder/licht.webp">
+ <meta property="og:image" content="https://fschrx.ch/bilder/offen.webp">
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css"><link rel="stylesheet" href="../lichtform.css">
+ <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -35,18 +35,25 @@
   let image
   if(index){
    const project=before?to:from
-   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(jobs.includes(root.dataset.page)){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
-   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
-   image=preview||document.querySelector('.keyimage')
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
   }
   if(image){
    const bounds=image.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>=innerHeight)image=null
   }
-  if(image)image.style.viewTransitionName='arbeit'
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('img')
+   if(!before&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
   function release(){if(image)image.style.removeProperty('view-transition-name')}
   vt.finished.then(release,release)
  }
@@ -55,7 +62,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=03f293d"></script>
+ <script defer src="../studio.js?v=e67363c"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -76,11 +83,10 @@
 </svg>
 </a>
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt druckhaus">
- <div class="anfang"><a class="line" href="../#arbeiten">Alle Arbeiten</a><span>3D & Animation</span></div>
- <h1>Das Druckhaus</h1>
- <section class="projectintro"><h2>Der Drucksaal im ersten Stock</h2><div><p>In meiner Lehrzeit stand die Druckmaschine im ersten Stock. Aus dieser Erinnerung ist ein Modell entstanden, bei dem sich das Dach und ein ganzes Geschoss abheben lassen.</p></div></section>
- <figure class="cover"><div class="keyimage"><img src="../bilder/offen.webp" alt="Druckhaus mit freiem Blick auf den Drucksaal" width="2040" height="1326" fetchpriority="high" decoding="async" ></div>
+ <div class="anfang"><h1>Das Druckhaus</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
+ <figure class="cover"><div class="keyimage"><picture data-cover="druckhaus"><img src="../bilder/offen.webp" alt="Druckhaus mit offenem Dach und freiem Blick auf den Drucksaal" width="2040" height="1326" fetchpriority="high" decoding="sync" ></picture></div>
  <figcaption>Freie Modellstudie in Blender. Der Bogen mit der Website von Chilla Mosby ist eine Montage für diese Kamerafahrt. Malerei von Chilla Mosby.</figcaption></figure>
+ <section class="projectintro"><div><span>3D & Animation</span><h2>Der Drucksaal im ersten Stock</h2></div><div><p>In meiner Lehrzeit stand die Druckmaschine im ersten Stock. Aus dieser Erinnerung ist ein Modell entstanden, bei dem sich das Dach und ein ganzes Geschoss abheben lassen.</p></div></section>
  <section class="explain"><div><h2>Durchs offene Dach</h2><p>Die Fahrt beginnt auf Papier. Das Haus bekommt Licht und Tiefe, das Dach hebt sich. Wir fliegen an der offenen Maschine entlang bis zum Leitstand. Dort liegt der Entwurf für Chillas Website.</p><button class="cta ride" hidden>Fahrt starten</button></div><video playsinline muted controls preload="none" poster="../bilder/studio.webp" aria-label="Fahrt durch das Modell bis zum Leitstand mit Chillas Webentwurf">
  <source media="(max-aspect-ratio: 4/5)" src="../film/fahrt-mobil.mp4" type="video/mp4"><source src="../film/fahrt.mp4" type="video/mp4"></video></section>
  <section class="plans"><h2>Vom Strich zum Raum</h2>
@@ -88,7 +94,7 @@
  <input class="range" hidden type="range" min="0" max="100" value="48" aria-label="Anteil der Skizze"></div><div class="ends"><span>Skizze</span><span>Modell</span></div>
  <div class="floor" id="offen"><div id="unten" class="levels" hidden role="group" aria-label="Ansicht auswählen"><button aria-pressed="true" data-level="offen">Drucksaal</button><button aria-pressed="false" data-level="unten">Erdgeschoss</button><button aria-pressed="false" data-level="eg-detail">Werkstatt</button><button aria-pressed="false" data-level="modell-detail">Empfang</button></div><img src="../bilder/offen.webp" alt="Drucksaal unter dem geöffneten Dach" width="2040" height="1326" loading="lazy" decoding="async" ></div></section>
  <section class="schluss"><p>Die Maschine im ersten Stock kenne ich aus meiner Lehrzeit. Die Werkstatt und den Empfang im Erdgeschoss habe ich für dieses Modell frei entworfen.</p><a href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X" class="line">Ein ähnliches Projekt anfragen</a></section>
- <a href="../zeichen/" class="weiter" data-work="zeichen"><div><span>Nächste Arbeit</span><h2>FSCHR X</h2></div><div class="shot"><img src="../bilder/praegung.webp" alt="" width="1800" height="1120" loading="lazy" decoding="async" ></div></a></article></main>
+ <a href="../zeichen/" class="weiter" data-work="zeichen"><div><span>Nächste Arbeit</span><h2>FSCHR X</h2></div><div class="shot"><picture data-cover="zeichen"><img src="../bilder/karten.webp" alt="" width="1800" height="1125" loading="lazy" decoding="async" ></picture></div></a></article></main>
  <footer id="kontakt">
  <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
@@ -109,4 +115,4 @@
     <path transform="translate(501 0)" d="M0 0H22L36 15L50 0H72L49 24L73 48H50L36 33L22 48H-1L23 24Z"/>
   </g>
 </svg>
-</a><span>Alexander Fischer</span><a href="../hinweise/">Credits & Datenschutz</a><a href="#oben">Nach oben</a></div></footer><script>if(location.hash==='#unten')addEventListener('DOMContentLoaded',()=>document.querySelector('[data-level="unten"]')?.click())</script></body></html>
+</a><span>Alexander Fischer</span><a href="../hinweise/">Credits & Datenschutz</a><a href="#oben">Nach oben</a></div></footer></body></html>

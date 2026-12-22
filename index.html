@@ -11,7 +11,7 @@
  <link rel="icon" href="./marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="./marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="./manrope.woff2" crossorigin>
- <link rel="stylesheet" href="./basis.css"><link rel="stylesheet" href="./lichtform.css">
+ <link rel="stylesheet" href="./basis.css?v=e67363c"><link rel="stylesheet" href="./lichtform.css?v=e67363c">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -35,18 +35,25 @@
   let image
   if(index){
    const project=before?to:from
-   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(jobs.includes(root.dataset.page)){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
-   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
-   image=preview||document.querySelector('.keyimage')
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
   }
   if(image){
    const bounds=image.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>=innerHeight)image=null
   }
-  if(image)image.style.viewTransitionName='arbeit'
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('img')
+   if(!before&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
   function release(){if(image)image.style.removeProperty('view-transition-name')}
   vt.finished.then(release,release)
  }
@@ -55,7 +62,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="./studio.js?v=03f293d"></script><script defer src="./licht.js"></script><script defer src="./seide.js"></script>
+ <script defer src="./studio.js?v=e67363c"></script><script defer src="./licht.js?v=e67363c"></script><script defer src="./seide.js?v=e67363c"></script>
  <script>if (['#projekte','#alexander','#arbeitsweise'].includes(location.hash)) history.replaceState(history.state,'',{'#projekte':'#arbeiten','#alexander':'#studio','#arbeitsweise':'#leistungen'}[location.hash])</script></head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="./" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -139,22 +146,22 @@
 </script><main tabindex="-1" id="inhalt" class="home"><section class="lichtbild"><div class="intro"><p>Alexander Fischer · FSCHR X</p>
  <h1><span class="baseline"><span>Studio für</span></span> <span class="baseline"><span>Webdesign<span class="punkt">.</span></span></span></h1>
  <p>Ich entwerfe und programmiere Websites für Kunstschaffende, Studios und kleine Unternehmen. Dafür arbeite ich mit Schrift, Bewegung und 3D.</p>
- <div class="act"><a class="cta" href="#arbeiten">Arbeiten ansehen</a><a class="line" href="#kontakt">Projekt anfragen</a></div></div><div class="objekt"><img src="./bilder/licht.webp" alt="Das vierteilige X in poliertem Kupfer" width="688" height="688" fetchpriority="high" decoding="async" ><canvas id="licht" role="button" aria-label="3D-Zeichen. Ziehen oder Pfeiltasten zum Drehen, Eingabetaste für Materialwechsel."></canvas>
+ <div class="act"><a class="cta" href="#arbeiten">Arbeiten ansehen</a><a class="line" href="#kontakt">Projekt anfragen</a></div></div><div class="objekt"><img src="./bilder/licht.webp" alt="Das vierteilige X in poliertem Kupfer" width="688" height="688" fetchpriority="high" decoding="sync" ><canvas id="licht" role="button" aria-label="3D-Zeichen. Ziehen oder Pfeiltasten zum Drehen, Eingabetaste für Materialwechsel."></canvas>
  <div class="material"><span>Ziehen zum Drehen</span><button class="stil" aria-label="Silber wählen">Silber</button><button class="play">Pause</button></div></div></section>
  <section id="arbeiten" class="film"><h2>Ausgewählte Arbeiten</h2>
  <a class="work chilla gross" href="./chilla/" data-work="chilla">
- <div class="shot"><img src="./bilder/gemalt.webp" alt="Little helpers, ein Ölgemälde von Chilla Mosby mit einem winzigen Käfer zwischen den Blättern" width="940" height="1267" loading="lazy" decoding="async" ><template><div class="detail" aria-hidden="true"><div><img src="./bilder/makro.webp" alt="" width="768" height="1024" loading="lazy" decoding="async" ></div></div></template></div>
- <div class="legend"><span>Webdesign & Bildlupe</span><h3><span class="baseline"><span>Chilla Mosby</span></span></h3>
- <p>Eine Lupe für das kleinste Detail im Gemälde.</p><small>Malerei und Makrofoto von Chilla Mosby</small></div></a><a class="work druckhaus gross" href="./druckhaus/" data-work="druckhaus">
- <div class="shot"><img src="./bilder/offen.webp" alt="Das offene Dach gibt den Blick auf die Druckmaschine frei." width="2040" height="1326" loading="lazy" decoding="async" ><template><img src="./bilder/dach.webp" alt="" width="2040" height="1326" loading="lazy" decoding="async" class="roof"></template></div>
- <div class="legend"><span>3D & Animation</span><h3><span class="baseline"><span>Das Druckhaus</span></span></h3>
- <p>Von der Skizze in den ersten Stock einer Druckerei.</p></div></a>
+ <div class="shot"><picture data-cover="chilla"><source media="(max-width:620px) and (orientation:portrait)" srcset="./bilder/web-mobil.webp" width="610" height="1320"><img src="./bilder/web.webp" alt="Startseite für Chilla Mosby mit einem weissen Papierkolibri im Garten" width="1280" height="827" loading="lazy" decoding="async" ></picture></div>
+ <div class="legend"><h3><span class="baseline"><span>Chilla Mosby</span></span></h3><span>Webdesign & Galerie</span>
+ <p>Ein Papierkolibri führt zu Chillas Malerei.</p></div></a><a class="work druckhaus gross" href="./druckhaus/" data-work="druckhaus">
+ <div class="shot"><picture data-cover="druckhaus"><img src="./bilder/offen.webp" alt="Druckhaus mit offenem Dach und freiem Blick auf den Drucksaal" width="2040" height="1326" loading="lazy" decoding="async" ></picture><template><img src="./bilder/dach.webp" alt="" width="2040" height="1326" loading="lazy" decoding="async" class="roof"></template></div>
+ <div class="legend"><h3><span class="baseline"><span>Das Druckhaus</span></span></h3><span>3D & Animation</span>
+ <p>Eine Kamerafahrt von der Skizze bis zum Leitstand.</p></div></a>
  <div class="duo"><a class="work zeichen kompakt" href="./zeichen/" data-work="zeichen">
- <div class="shot"><img src="./bilder/praegung.webp" alt="Das geteilte X auf der Visitenkarte" width="1800" height="1120" loading="lazy" decoding="async" ></div>
- <div class="legend"><span>Visuelle Identität</span><h3><span class="baseline"><span>FSCHR X</span></span></h3>
+ <div class="shot"><picture data-cover="zeichen"><img src="./bilder/karten.webp" alt="Vorder- und Rückseite der Visitenkarte von FSCHR X" width="1800" height="1125" loading="lazy" decoding="async" ></picture></div>
+ <div class="legend"><h3><span class="baseline"><span>FSCHR X</span></span></h3><span>Visuelle Identität</span>
  </div></a><a class="work printsim kompakt" href="./printsim/" data-work="printsim">
- <div class="shot"><img src="./bilder/sim-greifer.webp" alt="Greifer der virtuellen Druckmaschine" width="1600" height="1000" loading="lazy" decoding="async" ></div>
- <div class="legend"><span>Drucksimulator</span><h3><span class="baseline"><span>PrintSim</span></span></h3>
+ <div class="shot"><picture data-cover="printsim"><img src="./bilder/sim-auslage-hero.webp" alt="Die PrintSim-Maschine von der Auslage aus entlang der Druckwerke gesehen" width="1920" height="1200" loading="lazy" decoding="async" ></picture></div>
+ <div class="legend"><h3><span class="baseline"><span>PrintSim</span></span></h3><span>Drucksimulator</span>
  </div></a></div></section>
  <section class="labor" id="labor"><div class="studienkopf"><h2>Freie Studien</h2>
  <p id="bedienung">Was macht Licht mit einem Zeichen? Streiche über das Papier oder bewege die Maus.</p></div>

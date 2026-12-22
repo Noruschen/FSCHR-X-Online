@@ -7,11 +7,11 @@
  <meta property="og:title" content="PrintSim · FSCHR X">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://fschrx.ch/printsim/">
- <meta property="og:image" content="https://fschrx.ch/bilder/licht.webp">
+ <meta property="og:image" content="https://fschrx.ch/bilder/sim-auslage-hero.webp">
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css"><link rel="stylesheet" href="../lichtform.css">
+ <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -35,18 +35,25 @@
   let image
   if(index){
    const project=before?to:from
-   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(jobs.includes(root.dataset.page)){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
-   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
-   image=preview||document.querySelector('.keyimage')
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
   }
   if(image){
    const bounds=image.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>=innerHeight)image=null
   }
-  if(image)image.style.viewTransitionName='arbeit'
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('img')
+   if(!before&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
   function release(){if(image)image.style.removeProperty('view-transition-name')}
   vt.finished.then(release,release)
  }
@@ -55,7 +62,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=03f293d"></script>
+ <script defer src="../studio.js?v=e67363c"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -76,15 +83,14 @@
 </svg>
 </a>
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt printsim">
- <div class="anfang"><a class="line" href="../#arbeiten">Alle Arbeiten</a><span>Lernanwendung</span></div>
- <h1>PrintSim</h1>
- <section class="projectintro"><h2>Mitten im Druckwerk</h2><div><p>An der laufenden Maschine ist genau das verdeckt, was ich meinen Lernenden zeigen möchte. Deshalb habe ich für den Unterricht eine virtuelle Druckmaschine gebaut.</p><div class="act" style="margin-top:1.6em"><a class="cta" style="margin-top:0" href="#bogenlauf">Zum Bogenlauf</a><a class="line" href="https://printsim.fschrx.ch/">PrintSim starten</a></div></div></section>
- <figure class="cover"><div class="keyimage"><img src="../bilder/sim-walzen.webp" alt="Farbwalzen der virtuellen Druckmaschine" width="1600" height="1000" fetchpriority="high" decoding="async" ></div>
+ <div class="anfang"><h1>PrintSim</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
+ <figure class="cover"><div class="keyimage"><picture data-cover="printsim"><img src="../bilder/sim-auslage-hero.webp" alt="Die PrintSim-Maschine von der Auslage aus entlang der Druckwerke gesehen" width="1920" height="1200" fetchpriority="high" decoding="sync" ></picture></div>
  <figcaption>Aufgaben, Bedienkonzept und Tests von Alexander Fischer. Für die Entwicklung habe ich Claude eingesetzt.</figcaption></figure>
+ <section class="projectintro"><div><span>Lernanwendung</span><h2>Von der Auslage ins Druckwerk</h2></div><div><p>Vorne in der Auslage landen die bedruckten Bogen. Was auf dem Weg dorthin passiert, bleibt an der laufenden Maschine meist verdeckt. Mit PrintSim zeige ich meinen Lernenden die Druckwerke im Querschnitt, direkt im Browser.</p><div class="simulation"><a class="cta" href="#bogenlauf">Zum Bogenlauf</a><a class="line" href="https://printsim.fschrx.ch/">PrintSim starten</a></div></div></section>
  <section id="bogenlauf" class="explain"><div><h2 id="leitstand">Die Übergabe</h2><p>Zwei Greiferreihen treffen sich für einen Augenblick. Eine übernimmt den Bogen, die andere lässt los. Im Querschnitt kannst du die Übergabe in Ruhe verfolgen.</p><button class="cta ride" hidden>Bogenlauf ansehen</button></div><video playsinline muted controls preload="none" poster="../bilder/sim-greifer.webp" aria-label="Ein Druckbogen wird zwischen zwei Zylindern übergeben">
- <source src="../film/sim-greifer.mp4" type="video/mp4"></video></section><figure class="wide"><img src="../bilder/sim-auslage.webp" alt="Die Auslage der virtuellen Druckmaschine" width="1600" height="1000" loading="lazy" decoding="async" ></figure>
+ <source src="../film/sim-greifer.mp4" type="video/mp4"></video></section><figure class="wide"><img src="../bilder/sim-walzen.webp" alt="Farbwalzen der virtuellen Druckmaschine" width="1600" height="1000" loading="lazy" decoding="async" ></figure>
  <section class="schluss"><p>Im Simulator stellst du selbst die Farbmenge ein. Beobachte, wie sich das Druckbild verändert. Dann entscheide, welche Zone du als Nächstes korrigieren würdest.</p><a href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X" class="line">PrintSim anfragen</a></section>
- <a href="../chilla/" class="weiter" data-work="chilla"><div><span>Nächste Arbeit</span><h2>Chilla Mosby</h2></div><div class="shot"><img src="../bilder/gemalt.webp" alt="" width="940" height="1267" loading="lazy" decoding="async" ></div></a></article></main>
+ <a href="../chilla/" class="weiter" data-work="chilla"><div><span>Nächste Arbeit</span><h2>Chilla Mosby</h2></div><div class="shot"><picture data-cover="chilla"><source media="(max-width:620px) and (orientation:portrait)" srcset="../bilder/web-mobil.webp" width="610" height="1320"><img src="../bilder/web.webp" alt="" width="1280" height="827" loading="lazy" decoding="async" ></picture></div></a></article></main>
  <footer id="kontakt">
  <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>

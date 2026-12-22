@@ -21,18 +21,25 @@
   let image
   if(index){
    const project=before?to:from
-   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(jobs.includes(root.dataset.page)){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
-   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
-   image=preview||document.querySelector('.keyimage')
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
   }
   if(image){
    const bounds=image.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>=innerHeight)image=null
   }
-  if(image)image.style.viewTransitionName='arbeit'
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('img')
+   if(!before&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
   function release(){if(image)image.style.removeProperty('view-transition-name')}
   vt.finished.then(release,release)
  }

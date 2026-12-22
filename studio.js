@@ -7,39 +7,37 @@ document.addEventListener('click',e=>{
 },true)
 addEventListener('pagehide',()=>document.documentElement.classList.remove('sanft'))
 addEventListener('scrollend',()=>document.documentElement.classList.remove('sanft'))
-// Warm only a cover that the visitor is about to open.
+// Preload only the small destination document on intent. The same photo is
+// already in the browser cache and an ordinary link still handles navigation.
 if(!navigator.connection?.saveData){
- const cover={chilla:matchMedia('(max-width:620px)').matches?'web-mobil':'web',zeichen:'karten',printsim:'sim-walzen'}
  const fetched=new Set()
  for(const link of all('a[data-work]')){
-  const name=cover[link.dataset.work]
-  if(!name)continue
-  function loadCover(){
-   if(fetched.has(name))return
-   const thumb=new Image()
-   thumb.fetchPriority='low'
-   thumb.src=new URL('../bilder/'+name+'.webp',link.href).href
-   fetched.add(name)
+  function prepare(){
+   if(fetched.has(link.href))return
+   const hint=document.createElement('link')
+   hint.rel='prefetch';hint.as='document';hint.href=link.href
+   document.head.append(hint)
+   fetched.add(link.href)
   }
-  for(const event of ['pointerenter','focus','touchstart'])link.addEventListener(event,loadCover,{once:true,passive:true})
+  for(const event of ['pointerenter','focus','touchstart'])link.addEventListener(event,prepare,{once:true,passive:true})
  }
 }
-// Delay the second layer until the work approaches the viewport.
-if('IntersectionObserver' in window){
- const prepare=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(!isIntersecting)continue
-   prepare.unobserve(target)
-   const template=one('template',target)
-   const extra=template.content.firstElementChild
-   if(!extra||extra.matches('.roof')&&reduced.matches)continue
-   const img=extra.matches('img')?extra:one('img',extra)
-   img.loading='eager'
-   template.replaceWith(extra)
-   img.decode().then(()=>extra.classList.add('geladen')).catch(()=>extra.remove())
-  }
- },{rootMargin:'60px 0px'})
- all('.gross .shot').forEach(el=>prepare.observe(el))
+const door=one('.tuer')
+if(door){
+ const label=one('span',door),painting=one('.raum img',door)
+ function show(inside){
+  door.dataset.offen=String(inside)
+  label.textContent=inside?'Zurück zum Garten':'Galerie betreten'
+ }
+ door.disabled=false
+ door.onclick=()=>{
+  if(door.dataset.offen==='true'){show(false);return}
+  if(painting.complete&&painting.naturalWidth){show(true);return}
+  painting.loading='eager'
+  label.textContent='Galerie lädt …'
+  painting.decode().then(()=>show(true),()=>{label.textContent='Erneut versuchen'})
+ }
+ door.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})
 }
 const lens=one('.lupe')
 if(lens){
@@ -57,7 +55,7 @@ if(lens){
  lens.onclick=change
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lens.dataset.zoom==='true')change()})
 }
-const film=one('video')
+const film=one('.explain video')
 if(film){
  if(one('.druckhaus')){
   const portrait=matchMedia('(max-aspect-ratio:4/5)')
@@ -109,9 +107,9 @@ if(range){
   if(!reduced.matches)pic.animate([{opacity:.6,transform:'scale(.992)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'})
  })
 }
-// The scroll position controls the crop, not the scroll speed.
-// Text uses the original DOM; a single movement brings each line into place.
-const clips=all('.gross .shot')
+const clips=all('.gross.druckhaus .shot')
+function lowerFloor(){if(location.hash==='#unten')one('[data-level="unten"]')?.click()}
+if(range){lowerFloor();addEventListener('hashchange',lowerFloor)}
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
@@ -128,11 +126,15 @@ function shift(){
  frame=0
  for(const clip of inView){
   const r=clip.getBoundingClientRect()
-  const n=Math.max(-.5,Math.min(.5,(r.top+.5*r.height-.5*innerHeight)/(innerHeight+r.height)))
-  clip.style.setProperty('--drift',reduced.matches?'0%':(n*-10).toFixed(2)+'%')
   const progress=Math.max(0,Math.min(1,(innerHeight*.83-r.top)/Math.min(innerHeight*.48,r.height*.58)))
   const opened=reduced.matches?1:progress*progress*(3-2*progress)
   clip.style.setProperty('--lift',opened.toFixed(3))
+  const template=one('template',clip)
+  if(template&&!reduced.matches&&opened<1){
+   const roof=template.content.firstElementChild
+   roof.loading='eager'
+   template.replaceWith(roof)
+  }
  }
 }
 function requestShift(){if(!frame&&inView.size)frame=requestAnimationFrame(shift)}

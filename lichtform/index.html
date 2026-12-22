@@ -11,7 +11,7 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css"><link rel="stylesheet" href="../lichtform.css">
+ <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -35,18 +35,25 @@
   let image
   if(index){
    const project=before?to:from
-   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(jobs.includes(root.dataset.page)){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
-   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
-   image=preview||document.querySelector('.keyimage')
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
   }
   if(image){
    const bounds=image.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>=innerHeight)image=null
   }
-  if(image)image.style.viewTransitionName='arbeit'
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('img')
+   if(!before&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
   function release(){if(image)image.style.removeProperty('view-transition-name')}
   vt.finished.then(release,release)
  }
@@ -55,7 +62,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=03f293d"></script><script defer src="../licht.js"></script>
+ <script defer src="../studio.js?v=e67363c"></script><script defer src="../licht.js?v=e67363c"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -78,7 +85,7 @@
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="studie form"><div class="anfang"><a class="line" href="../#labor">Freie Studien</a><span>Interaktives 3D</span></div>
  <div class="studientext"><h1>Lichtform</h1><div>
  <p id="bedienung">Was passiert mit meinem Zeichen, wenn es eine Rückseite bekommt? Zieh am X oder nutze die Pfeiltasten. Mit einem Klick wechselst du von Kupfer zu Silber.</p></div></div>
- <div class="objekt"><img src="../bilder/licht.webp" alt="Das vierteilige X in poliertem Kupfer" width="688" height="688" fetchpriority="high" decoding="async" ><canvas id="licht" role="button" aria-label="3D-Zeichen. Ziehen oder Pfeiltasten zum Drehen, Eingabetaste für Materialwechsel."></canvas>
+ <div class="objekt"><img src="../bilder/licht.webp" alt="Das vierteilige X in poliertem Kupfer" width="688" height="688" fetchpriority="high" decoding="sync" ><canvas id="licht" role="button" aria-label="3D-Zeichen. Ziehen oder Pfeiltasten zum Drehen, Eingabetaste für Materialwechsel."></canvas>
  <div class="material"><span>Ziehen zum Drehen</span><button class="stil" aria-label="Silber wählen">Silber</button><button class="play">Pause</button></div></div>
  <section class="schluss"><p>In den Kanten spiegelt sich ein virtuelles Studio aus Lichtstreifen. Der Browser berechnet die Reflexe beim Drehen neu.</p>
  <a href="../perlmutt/" class="line">Weiter zu Perlmutt</a></section>

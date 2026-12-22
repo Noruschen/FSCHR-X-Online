@@ -7,11 +7,11 @@
  <meta property="og:title" content="Visitenkarte · FSCHR X">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://fschrx.ch/zeichen/">
- <meta property="og:image" content="https://fschrx.ch/bilder/licht.webp">
+ <meta property="og:image" content="https://fschrx.ch/bilder/karten.webp">
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css"><link rel="stylesheet" href="../lichtform.css">
+ <link rel="stylesheet" href="../basis.css?v=e67363c"><link rel="stylesheet" href="../lichtform.css?v=e67363c">
  <script>// Pair only the selected work with its detail image. No click interception or scroll override.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -35,18 +35,25 @@
   let image
   if(index){
    const project=before?to:from
-   if(project)image=document.querySelector('.work[data-work="'+project+'"] .shot')
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(jobs.includes(root.dataset.page)){
    const adjacent=before?to:from
    // On history traversal the other end may be the next-work preview again.
-   const preview=adjacent&&document.querySelector('.weiter[data-work="'+adjacent+'"] .shot')
-   image=preview||document.querySelector('.keyimage')
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
   }
   if(image){
    const bounds=image.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>=innerHeight)image=null
   }
-  if(image)image.style.viewTransitionName='arbeit'
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('img')
+   if(!before&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
   function release(){if(image)image.style.removeProperty('view-transition-name')}
   vt.finished.then(release,release)
  }
@@ -55,7 +62,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=03f293d"></script>
+ <script defer src="../studio.js?v=e67363c"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -76,14 +83,13 @@
 </svg>
 </a>
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt zeichen">
- <div class="anfang"><a class="line" href="../#arbeiten">Alle Arbeiten</a><span>Grafik & Druck</span></div>
- <h1>FSCHR X</h1>
- <section class="projectintro"><h2>Mein Name auf 85 × 55 mm</h2><div><p>Streich die Vokale aus Fischer, dann bleibt FSCHR. Das X kommt aus Alexander. In meinem Zeichen treffen vier gleiche Teile aufeinander. Das X entsteht im Zwischenraum.</p></div></section>
- <figure id="karte" class="cover"><div class="keyimage"><img src="../bilder/karten.webp" alt="Vorder- und Rückseite der Visitenkarte" width="1800" height="1125" fetchpriority="high" decoding="async" ></div>
+ <div class="anfang"><h1>FSCHR X</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
+ <figure id="karte" class="cover"><div class="keyimage"><picture data-cover="zeichen"><img src="../bilder/karten.webp" alt="Vorder- und Rückseite der Visitenkarte von FSCHR X" width="1800" height="1125" fetchpriority="high" decoding="sync" ></picture></div>
  <figcaption>Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</figcaption></figure>
+ <section class="projectintro"><div><span>Grafik & Druck</span><h2>Mein Name auf 85 × 55 mm</h2></div><div><p>Streich die Vokale aus Fischer, dann bleibt FSCHR. Das X kommt aus Alexander. In meinem Zeichen treffen vier gleiche Teile aufeinander. Das X entsteht im Zwischenraum.</p></div></section>
  <section class="explain"><div><h2>Über die Kante</h2><p>Auf der Vorderseite stehen mein Name und das Zeichen. Auf der Rückseite haben die Kontaktdaten Platz. Über beide Seiten läuft ein Ausschnitt des X.</p><a class="line" href="../lichtform/">Das Zeichen in 3D drehen</a></div><img src="../bilder/praegung.webp" alt="Das geteilte Zeichen am Anschnitt beider Karten" width="1800" height="1120" loading="lazy" decoding="async" ></section><figure class="wide"><img src="../bilder/stapel.webp" alt="Nahaufnahme der Vorderseite mit Wortmarke" width="1800" height="1280" loading="lazy" decoding="async" ></figure>
  <section class="schluss"><p>Bei einer Karte schaue ich zuerst auf die kleinen Stellen. Bleiben die Buchstaben lesbar? Was passiert mit dem Zeichen, wenn die Karte am Rand geschnitten wird?</p><a href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X" class="line">Ein ähnliches Projekt anfragen</a></section>
- <a href="../printsim/" class="weiter" data-work="printsim"><div><span>Nächste Arbeit</span><h2>PrintSim</h2></div><div class="shot"><img src="../bilder/sim-greifer.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" ></div></a></article></main>
+ <a href="../printsim/" class="weiter" data-work="printsim"><div><span>Nächste Arbeit</span><h2>PrintSim</h2></div><div class="shot"><picture data-cover="printsim"><img src="../bilder/sim-auslage-hero.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async" ></picture></div></a></article></main>
  <footer id="kontakt">
  <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
