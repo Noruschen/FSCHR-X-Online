@@ -5,7 +5,7 @@ import { anzeige } from './anzeige.js';
 import { schlaufe } from './schlaufe.js';
 import { linie } from './linie.js';
 import { karte } from './karte.js';
-import { halt } from './halt.js';
+import { halt } from './halt.js?v=20261223-2';
 import { ton } from './ton.js';
 import { dienstag } from './dienstag.js';
 import { lage, meldungen, satz, uhr } from './fahrplan.js';

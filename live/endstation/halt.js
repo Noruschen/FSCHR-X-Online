@@ -20,11 +20,18 @@ export function halt({ ton }) {
   function geaendert() { if (verlangt) { verlangt = false; knopf.classList.remove('leuchtet'); antwort.textContent = ''; } zeig(); }
   form.addEventListener('change', e => { if (e.target.name === 'tag') { tag = +e.target.value; zeichneBusse(); geaendert(); } if (e.target.name === 'bus') { bus = +e.target.value; abfahrtText(); geaendert(); } });
   const personen = d => { n = Math.min(8, Math.max(1, n + d)); anzahl.textContent = n; minus.disabled = n === 1; plus.disabled = n === 8; geaendert(); };
-  minus.addEventListener('click', () => personen(-1)); plus.addEventListener('click', () => personen(1)); name.addEventListener('input', () => { if (name.value.trim()) { fehler.textContent = ''; name.removeAttribute('aria-invalid'); } });
+  minus.addEventListener('click', () => personen(-1)); plus.addEventListener('click', () => personen(1));
+  name.addEventListener('input', () => {
+    if (verlangt) geaendert();
+    if (name.value.trim()) { fehler.textContent = ''; name.removeAttribute('aria-invalid'); }
+  });
   form.addEventListener('submit', e => {
     e.preventDefault(); const w = name.value.trim(); if (!w) { fehler.textContent = 'Ohne Namen wissen wir nicht, wer aussteigt.'; name.setAttribute('aria-invalid', 'true'); name.focus(); return; }
     verlangt = true; knopf.classList.add('leuchtet'); ton.glocke(); zeig(); antwort.textContent = `Halt verlangt: ${tagText(liste[tag])}, Ankunft ${zeit(bus)} Uhr, ${n} ${n === 1 ? 'Person' : 'Personen'}, auf den Namen ${w}. Kehrum ist erfunden, darum wurde nichts gesendet und kein Tisch reserviert.`;
     antwort.scrollIntoView({ block: 'nearest', behavior: ruhe.matches ? 'auto' : 'smooth' });
   });
-  c.addEventListener('pointermove', e => a.streife(e.clientX, e.clientY, 1.9)); zeichneBusse(); zeig({ sofort: true }); return { a, zeig };
+  c.addEventListener('pointermove', e => a.streife(e.clientX, e.clientY, 1.9)); zeichneBusse(); zeig({ sofort: true });
+  // Erst nach der Initialisierung darf die rein lokale Demo bedienbar sein.
+  name.disabled = knopf.disabled = minus.disabled = plus.disabled = false;
+  return { a, zeig };
 }
