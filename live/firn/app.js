@@ -2,7 +2,7 @@ import { buehne } from './buehne.js'
 import { licht } from './licht.js'
 import { wahl, SCHLIFF, METALL } from './wahl.js'
 import { messen } from './messen.js'
-import { termin } from './termin.js'
+import { termin } from './termin.js?v=20261223-3'
 import { ruhe } from '../../src/js/ruhe.js'
 import { streifen } from '../../src/js/streifen.js'
 import { rueckweg } from '../../src/js/rueckweg.js'
@@ -28,3 +28,8 @@ messen($('#messen-dialog'), $('#messen'), { fertig: g => w.setzeGroesse(g), groe
   const stand = () => { const [l, r] = b.children; l.disabled = f.scrollLeft < 4; r.disabled = f.scrollLeft > f.scrollWidth - f.clientWidth - 4 }, passt = () => { b.hidden = f.scrollWidth <= f.clientWidth + 8; stand() }
   b.addEventListener('click', e => { const k = e.target.closest('[data-ring]'); if (!k) return; const z = a[Math.max(0, Math.min(a.length - 1, mitte() + +k.dataset.ring))]; f.scrollTo({ left: z.offsetLeft - f.offsetLeft - (f.clientWidth - z.offsetWidth) / 2, behavior: ruhe.matches ? 'auto' : 'smooth' }) })
   f.addEventListener('scroll', stand, { passive: true }); new ResizeObserver(passt).observe(f); passt() }
+
+// Erst jetzt lösen Menü, Ring und Kalender ihre Aktionen aus.
+$('#dreh').inert = false
+$('#termin-form').hidden = false
+document.documentElement.classList.add('firn-bereit')

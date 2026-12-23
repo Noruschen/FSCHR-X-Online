@@ -12,8 +12,7 @@
 <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <link rel="stylesheet" href="../../src/css/rueckweg.css">
 <link rel="stylesheet" href="../../src/css/drehbild.css">
-<link rel="stylesheet" href="./stil.css">
-<noscript><style>.eis__bild,[data-brechen],.frei,.wahl__form,.stein__ruhe,.mit-eis{display:none!important}</style></noscript>
+<link rel="stylesheet" href="./stil.css?v=20261223-3">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
@@ -36,7 +35,7 @@
 
 <main id="inhalt" tabindex="-1">
 <section class="eisbuehne" id="anfang" data-eis="1" aria-label="Der Ring Firn">
-  <div class="dreh" id="dreh" role="slider" tabindex="-1" aria-label="Ring Firn, ein Brillant in vier Krappen auf einem Band aus Gelbgold. Er steht im Schnee und lässt sich mit den Pfeiltasten drehen." aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" aria-valuetext="0 Grad">
+  <div class="dreh" id="dreh" inert role="slider" tabindex="-1" aria-label="Ring Firn, ein Brillant in vier Krappen auf einem Band aus Gelbgold. Er steht im Schnee und lässt sich mit den Pfeiltasten drehen." aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" aria-valuetext="0 Grad">
     <div class="dreh__feld"><picture><source media="screen and (max-aspect-ratio:4/5)" srcset="./bilder/ring-hoch.webp" width="1290" height="2322"><img src="./bilder/ring-quer.webp" width="2560" height="1600" alt="" decoding="async" fetchpriority="low"></picture></div>
   </div>
   <div class="eis">
@@ -83,6 +82,7 @@
   </div>
   <form class="wahl__form" id="wahl" autocomplete="off">
     <h2 id="wahl-titel">Dein Ring</h2>
+    <p class="ersatz">Der Brillant auf dem Bild sitzt in Gelbgold. Um Schliff, Metall und Grösse selbst zu wählen, brauchst du JavaScript.</p>
     <p class="wahl__anfang">Such Schliff und Metall aus, dann stell Karat und Grösse ein. Den Preis siehst du sofort.</p>
     <fieldset class="schliffe"><legend>Schliff</legend>
       <label><input type="radio" name="schliff" value="brillant" checked><svg viewBox="-108 -108 216 216" aria-hidden="true"><path d="M0 57.5L-40.7 40.7M40.7 40.7L0 57.5M57.5 0L40.7 40.7M40.7 -40.7L57.5 0M0 -57.5L40.7 -40.7M-40.7 -40.7L0 -57.5M-57.5 0L-40.7 -40.7M-40.7 40.7L-57.5 0M71.2 29.5L57.5 0M100 1L71.2 29.5M100 1L100 -1M71.2 -29.5L100 -1M57.5 0L71.2 -29.5M40.7 40.7L71.2 29.5M29.5 71.2L40.7 40.7M70 71.4L29.5 71.2M70 71.4L71.4 70M71.2 29.5L71.4 70M0 57.5L29.5 71.2M-29.5 71.2L0 57.5M-1 100L-29.5 71.2M-1 100L1 100M29.5 71.2L1 100M-40.7 40.7L-29.5 71.2M-71.2 29.5L-40.7 40.7M-71.4 70L-71.2 29.5M-71.4 70L-70 71.4M-29.5 71.2L-70 71.4M-71.2 29.5L-57.5 0M92.4 38.3L71.2 29.5M92.4 38.3L94.2 33.8M94.2 33.8L100 4.8M100 4.8L100 1M38.3 92.4L29.5 71.2M38.3 92.4L42.7 90.5M42.7 90.5L67.3 74.1M67.3 74.1L70 71.4M-38.3 92.4L-29.5 71.2M-38.3 92.4L-33.8 94.2M-33.8 94.2L-4.8 100M-4.8 100L-1 100M-92.4 38.3L-71.2 29.5M-92.4 38.3L-90.5 42.7M-90.5 42.7L-74.1 67.3M-74.1 67.3L-71.4 70M71.4 70L74.1 67.3M74.1 67.3L90.5 42.7M90.5 42.7L92.4 38.3M1 100L4.8 100M4.8 100L33.8 94.2M33.8 94.2L38.3 92.4M-70 71.4L-67.3 74.1M-67.3 74.1L-42.7 90.5M-42.7 90.5L-38.3 92.4M-100 1L-71.2 29.5M-100 1L-100 4.8M-100 4.8L-94.2 33.8M-94.2 33.8L-92.4 38.3M-71.2 -29.5L-57.5 0M-100 -1L-71.2 -29.5M-100 -1L-100 1M-29.5 -71.2L-40.7 -40.7M-70 -71.4L-29.5 -71.2M-70 -71.4L-71.4 -70M-71.2 -29.5L-71.4 -70M-40.7 -40.7L-71.2 -29.5M29.5 -71.2L0 -57.5M1 -100L29.5 -71.2M1 -100L-1 -100M-29.5 -71.2L-1 -100M0 -57.5L-29.5 -71.2M71.2 -29.5L40.7 -40.7M71.4 -70L71.2 -29.5M71.4 -70L70 -71.4M29.5 -71.2L70 -71.4M40.7 -40.7L29.5 -71.2M-92.4 -38.3L-71.2 -29.5M-92.4 -38.3L-94.2 -33.8M-94.2 -33.8L-100 -4.8M-100 -4.8L-100 -1M-38.3 -92.4L-29.5 -71.2M-38.3 -92.4L-42.7 -90.5M-42.7 -90.5L-67.3 -74.1M-67.3 -74.1L-70 -71.4M38.3 -92.4L29.5 -71.2M38.3 -92.4L33.8 -94.2M33.8 -94.2L4.8 -100M4.8 -100L1 -100M92.4 -38.3L71.2 -29.5M92.4 -38.3L90.5 -42.7M90.5 -42.7L74.1 -67.3M74.1 -67.3L71.4 -70M-71.4 -70L-74.1 -67.3M-74.1 -67.3L-90.5 -42.7M-90.5 -42.7L-92.4 -38.3M-1 -100L-4.8 -100M-4.8 -100L-33.8 -94.2M-33.8 -94.2L-38.3 -92.4M70 -71.4L67.3 -74.1M67.3 -74.1L42.7 -90.5M42.7 -90.5L38.3 -92.4M100 -1L100 -4.8M100 -4.8L94.2 -33.8M94.2 -33.8L92.4 -38.3"/></svg><span>Brillant</span></label>
@@ -139,13 +139,13 @@
 <section class="termin" id="termin" aria-labelledby="termin-titel">
   <div class="termin__text"><h2 id="termin-titel">Termin</h2><p class="gross">Komm nach Hinterfirn und nimm den Ring in die Hand. Wir haben eine Stunde Zeit für dich.</p>
     <p id="termin-ring">Einen Ring kannst du auch in der Werkstatt aussuchen.</p></div>
-  <form class="termin__form" id="termin-form" autocomplete="off" novalidate>
+  <p class="ersatz">Firn ist erfunden. Um die Terminwahl auszuprobieren, brauchst du JavaScript.</p>
+  <form class="termin__form" id="termin-form" autocomplete="off" novalidate hidden>
     <fieldset class="tage"><legend>Tag</legend><div class="tage__blatt"><button type="button" class="rund" data-woche="-1" aria-label="Frühere Tage" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#z-links"/></svg></button><button type="button" class="rund" data-woche="1" aria-label="Spätere Tage"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#z-rechts"/></svg></button></div><div class="tage__reihe" id="tage"></div></fieldset>
     <fieldset class="zeiten"><legend>Zeit</legend><div id="zeiten"></div><p class="hilfe">Offen ist von Dienstag bis Samstag, ausser an Feiertagen.</p></fieldset>
     <p class="termin__stand" id="termin-stand" role="status"></p>
     <p class="hilfe">Firn ist erfunden, hier wird nichts gebucht.</p>
     <button type="submit" class="knopf knopf--dunkel">Termin vormerken</button>
-    <noscript><p>Für den Termin braucht diese Seite JavaScript.</p></noscript>
   </form>
   <div class="termin__antwort" id="termin-antwort" tabindex="-1" hidden><h3>Diesen Termin gibt es nicht</h3><p id="termin-satz"></p><div class="preis__taten"><button type="button" class="knopf knopf--dunkel" id="andere-zeit">Andere Zeit wählen</button><a class="knopf knopf--linie" href="../../firn/">Zurück zum Projekt</a></div></div>
 </section>
@@ -173,7 +173,7 @@
     <div class="messen__taten"><button type="button" class="knopf knopf--linie" data-messen="1">Zurück</button><button type="button" class="knopf knopf--hell" data-messen="fertig" id="messen-fertig">Grösse 14 übernehmen</button></div></div>
 </dialog>
 
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=20261223-3"></script>
 <nav aria-label="Zum Studio"><a class="fx-rueck" aria-label="Entwurf verlassen und zurück zu FSCHR X" href="../../firn/"><svg viewBox="0 0 560 560" aria-hidden="true"><g><path d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/></g></svg><span class="fx-text">Zurück<span class="fx-mehr"> zu FSCHR X</span></span></a></nav>
 </body>
 </html>

@@ -26,8 +26,28 @@ export function meldungen(l = lage()) {
   return [['Letzter Bus', zeit(l.letzter)], ['Noch', dauer(l.bisLetzter)]];
 }
 export const satz = (l = lage()) => l.weg ? 'Der letzte Bus ist weg. Wir haben zwei Zimmer.' : l.bisLetzter < 1 ? `Der letzte Bus fährt jetzt, um ${uhr(l.letzter)} Uhr.` : `Letzter Bus zurück um ${uhr(l.letzter)} Uhr, in ${dauer(l.bisLetzter)}${l.bisLetzter >= 60 ? ' Min' : ''}.`;
-// Die nächsten offenen Tage für die Reservation
+
+// Reservationen beziehen sich immer auf den Kalendertag. Nur der
+// Nachtfahrplan in lage() rechnet nach Mitternacht noch mit dem Vortag.
+export const FAHRT = 31
+const LETZTE_ANKUNFT = 20 * 60 + 30
+
+function ankuenfte(tag, heute, jetzt) {
+  const busse = []
+  for (let m = tag === 0 ? 11 * 60 : 17 * 60; m <= LETZTE_ANKUNFT; m += m < 17 * 60 ? 60 : 30) {
+    busse.push({ minute: m, erreichbar: !heute || m - FAHRT > jetzt })
+  }
+  return busse
+}
+
 export function offeneTage(anzahl = 6, d = new Date()) {
-  const r = []; const t = new Date(d); if (t.getHours() < 4) t.setDate(t.getDate() - 1); const l = lage(d);
-  for (let i = 0; r.length < anzahl && i < 14; i++) { const x = new Date(t); x.setDate(t.getDate() + i); if (OFFEN[x.getDay()] == null) continue; if (i === 0 && (l.weg || l.min > 20 * 60)) continue; r.push({ d: x, tag: x.getDay(), heute: i === 0, morgen: i === 1 }); } return r;
+  const tage = [], jetzt = d.getHours() * 60 + d.getMinutes()
+  for (let i = 0; tage.length < anzahl && i < anzahl * 2 + 7; i++) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i)
+    const tag = x.getDay()
+    if (OFFEN[tag] == null) continue
+    const busse = ankuenfte(tag, i === 0, jetzt)
+    if (busse.some(b => b.erreichbar)) tage.push({ d: x, tag, heute: i === 0, morgen: i === 1, busse })
+  }
+  return tage
 }

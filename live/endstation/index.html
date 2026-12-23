@@ -279,7 +279,7 @@
       </div>
       <form class="bestellung" id="bestellung" autocomplete="off" novalidate>
         <fieldset><legend>Tag</legend><div class="wahl" id="tage"><p class="ohne-js">Um die Reservation auszuprobieren, brauchst du JavaScript.</p></div></fieldset>
-        <fieldset><legend>Ankunft in Kehrum</legend><div class="wahl" id="busse"></div><p class="hilfe" id="abfahrt"></p></fieldset>
+        <fieldset><legend>Ankunft in Kehrum</legend><div class="wahl" id="busse"></div><p class="hilfe" id="abfahrt" role="status"></p></fieldset>
         <div class="reihe">
           <fieldset class="personen"><legend>Personen</legend><div class="zaehler"><button type="button" id="weniger" disabled aria-label="Eine Person weniger">−</button><output id="anzahl" aria-live="polite">2</output><button type="button" id="mehr" disabled aria-label="Eine Person mehr">+</button></div></fieldset>
           <p class="feld"><label for="name">Auf welchen Namen</label><input id="name" type="text" disabled autocomplete="off" maxlength="40" aria-describedby="fehler"><span class="fehler" id="fehler" role="alert"></span></p>
@@ -370,7 +370,7 @@
     <span class="wagen" id="wagen" aria-hidden="true"></span>
   </main>
 
-  <script type="module" src="./app.js?v=20261223-2"></script>
+  <script type="module" src="./app.js?v=20261223-3"></script>
   <nav aria-label="Zum Studio"><a class="fx-rueck" aria-label="Entwurf verlassen und zurück zu FSCHR X" href="../../endstation/"><svg viewBox="0 0 560 560" aria-hidden="true"><g><path d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/></g></svg><span class="fx-text">Zurück<span class="fx-mehr"> zu FSCHR X</span></span></a></nav>
 </body>
 </html>
