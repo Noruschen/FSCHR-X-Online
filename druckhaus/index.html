@@ -11,8 +11,12 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
- <script>// Pair only the selected work with its detail image. No click interception or scroll override.
+ <link rel="stylesheet" href="../basis.css?v=e1b09c7"><link rel="stylesheet" href="../studio.css?v=e1b09c7">
+ <link rel="stylesheet" href="../mix.css?v=e1b09c7">
+ 
+ 
+ 
+ <script>// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
@@ -28,11 +32,15 @@
   vt.updateCallbackDone?.catch(()=>{})
   if(reduced.matches){vt.skipTransition();return}
   const nav=event.activation||window.navigation?.activation
+  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
   const from=key(nav?.from?.url),to=key(nav?.entry?.url)
   const before=event.type==='pageswap'
   const index=root.dataset.page==='index'
   let image
-  if(index){
+  const page=root.dataset.page
+  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+   image=document.querySelector('.poster')
+  }else if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(document.querySelector('.keyimage [data-cover]')){
@@ -48,8 +56,8 @@
   if(image){
    image.style.viewTransitionName='arbeit'
    // Only the incoming, still undecoded photo may hold the last frame.
-   const img=image.querySelector('img')
-   if(!before&&!img.complete&&vt.waitUntil){
+   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   if(!before&&img&&!img.complete&&vt.waitUntil){
     vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
    }
   }
@@ -60,8 +68,8 @@
  addEventListener('pagereveal',prepare)
 })()
 </script>
- <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=b0ede14"></script>
+ <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
+ <script defer src="../studio.js?v=e1b09c7"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -81,12 +89,12 @@
   </g>
 </svg>
 </a>
- <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt druckhaus">
+ <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#studio">Über mich</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt druckhaus">
  <div class="anfang"><h1>Das Druckhaus</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
  <figure class="cover"><div class="keyimage"><picture data-cover="druckhaus"><img src="../bilder/offen.webp" alt="Druckhaus mit offenem Dach und freiem Blick auf den Drucksaal" width="2040" height="1326" fetchpriority="high" decoding="sync" ></picture></div>
  <figcaption>Freie Modellstudie in Blender.</figcaption></figure>
  <section class="projectintro"><div><span>3D & Animation</span><h2>Der Drucksaal im ersten Stock</h2></div><div><p>In meiner Lehrzeit stand die Druckmaschine im ersten Stock. Aus dieser Erinnerung ist ein Modell entstanden, bei dem sich das Dach und ein ganzes Geschoss abheben lassen.</p></div></section>
- <section class="explain"><div><h2>Durchs offene Dach</h2><p>Das Dach hebt sich und gibt den Blick in den Drucksaal frei. Die Kamera fährt an der offenen Maschine entlang bis zu den Farbwalzen.</p><button class="cta ride" hidden>Fahrt starten</button></div><video playsinline muted controls preload="none" poster="../bilder/studio.webp" aria-label="Kamerafahrt durch das offene Dach bis zu den Farbwalzen">
+ <section class="explain"><div><h2>Durchs offene Dach</h2><p>Das Dach hebt sich. Die Kamera fährt in den Drucksaal und folgt der Maschine bis zu den Farbwalzen. Im offenen Druckwerk siehst du, wie die Walzen ineinandergreifen.</p><button class="cta ride" hidden>Fahrt starten</button></div><video playsinline muted controls preload="none" poster="../bilder/studio.webp" aria-label="Vom geöffneten Dach der Druckerei bis zu den Farbwalzen der Maschine">
  <source media="(max-aspect-ratio: 4/5)" src="../film/drucksaal-mobil.mp4" type="video/mp4"><source src="../film/drucksaal.mp4" type="video/mp4"></video></section>
  <section class="plans"><h2>Vom Strich zum Raum</h2>
  <div class="split" id="skizze"><img src="../bilder/studio.webp" alt="Beleuchtetes Modell des Druckhauses bei Nacht" width="2040" height="1326" loading="lazy" decoding="async" ><img src="../bilder/skizze.webp" alt="Bleistiftskizze aus derselben Perspektive" width="2040" height="1326" loading="lazy" decoding="async" ><span aria-hidden="true"></span>
@@ -95,7 +103,7 @@
  <section class="schluss"><p>Die Maschine im ersten Stock kenne ich aus meiner Lehrzeit. Die Werkstatt und den Empfang im Erdgeschoss habe ich für dieses Modell frei entworfen.</p><a href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X" class="line">Ein ähnliches Projekt anfragen</a></section>
  <a href="../zeichen/" class="weiter" data-work="zeichen"><div><span>Nächste Arbeit</span><h2>FSCHR X</h2></div><div class="shot"><picture data-cover="zeichen"><img src="../bilder/karten.webp" alt="" width="1800" height="1125" loading="lazy" decoding="async" ></picture></div></a></article></main>
  <footer id="kontakt">
- <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
+ <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Erzähl mir kurz, was du machst und wen du erreichen möchtest. Ein Foto oder ein Link ist ein guter Anfang.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
  <div class="foot"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>

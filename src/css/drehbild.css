@@ -1,0 +1,10 @@
+/* Drehbild: Ein Standbild und darüber eine Bildserie, beide genau deckungsgleich. Skript: src/js/effekte/drehbild.js
+   --bw, --bh  Seitenverhältnis der Aufnahme. --fx, --fy  welcher Teil sichtbar bleibt, wenn der Rahmen ein anderes Verhältnis hat (0 bis 1) */
+.dreh{position:relative;overflow:hidden;container-type:size;--bw:16;--bh:10}
+.dreh__feld{position:absolute;--b:max(100cqw,100cqh*var(--bw)/var(--bh));width:var(--b);aspect-ratio:var(--bw)/var(--bh);left:calc((100cqw - var(--b))*var(--fx,.5));top:calc((100cqh - var(--b)*var(--bh)/var(--bw))*var(--fy,.5))}
+.dreh__feld :is(img,picture){display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
+.dreh__feld canvas{position:absolute;display:block;pointer-events:none}
+/* Die Serie zeigt nur den Ausschnitt, der sich bewegt. Weiche Ränder, damit niemand die Naht sieht */
+.dreh__weich{--r:4%;-webkit-mask:linear-gradient(90deg,#0000,#000 var(--r),#000 calc(100% - var(--r)),#0000),linear-gradient(#0000,#000 var(--r),#000 calc(100% - var(--r)),#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 var(--r),#000 calc(100% - var(--r)),#0000),linear-gradient(#0000,#000 var(--r),#000 calc(100% - var(--r)),#0000);mask-composite:intersect}
+.dreh--da{cursor:grab}
+.dreh--zieht{cursor:grabbing}

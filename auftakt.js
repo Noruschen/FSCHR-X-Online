@@ -5,8 +5,8 @@
  const type=navigation?.type||['navigate','reload','back_forward'][performance.navigation?.type]
  if(reduced.matches||location.hash||scrollY||type==='back_forward'||document.hidden)return
  try{
-  if(sessionStorage.getItem('fschr-einstieg')&&type!=='reload')return
-  sessionStorage.setItem('fschr-einstieg','1')
+  if(sessionStorage.getItem('fschr-mix-einstieg')&&type!=='reload')return
+  sessionStorage.setItem('fschr-mix-einstieg','1')
  }catch{
   if(document.referrer.startsWith(location.origin+'/'))return
  }

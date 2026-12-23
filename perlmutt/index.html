@@ -2,17 +2,21 @@
 <html lang="de-CH" data-page="perlmutt"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Perlmutt · FSCHR X</title>
- <meta name="description" content="Eine geprägte Wortmarke im Streiflicht."><meta name="theme-color" content="#0d0c0b">
+ <meta name="description" content="Wie eine Prägung von Kupfer zu Silber wechselt."><meta name="theme-color" content="#0d0c0b">
  <link rel="canonical" href="https://fschrx.ch/perlmutt/">
  <meta property="og:title" content="Perlmutt · FSCHR X">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://fschrx.ch/perlmutt/">
- <meta property="og:image" content="https://fschrx.ch/bilder/licht.webp">
+ <meta property="og:image" content="https://fschrx.ch/bilder/karten.webp">
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
- <script>// Pair only the selected work with its detail image. No click interception or scroll override.
+ <link rel="stylesheet" href="../basis.css?v=e1b09c7"><link rel="stylesheet" href="../studio.css?v=e1b09c7">
+ <link rel="stylesheet" href="../mix.css?v=e1b09c7">
+ 
+ 
+ 
+ <script>// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
@@ -28,11 +32,15 @@
   vt.updateCallbackDone?.catch(()=>{})
   if(reduced.matches){vt.skipTransition();return}
   const nav=event.activation||window.navigation?.activation
+  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
   const from=key(nav?.from?.url),to=key(nav?.entry?.url)
   const before=event.type==='pageswap'
   const index=root.dataset.page==='index'
   let image
-  if(index){
+  const page=root.dataset.page
+  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+   image=document.querySelector('.poster')
+  }else if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(document.querySelector('.keyimage [data-cover]')){
@@ -48,8 +56,8 @@
   if(image){
    image.style.viewTransitionName='arbeit'
    // Only the incoming, still undecoded photo may hold the last frame.
-   const img=image.querySelector('img')
-   if(!before&&!img.complete&&vt.waitUntil){
+   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   if(!before&&img&&!img.complete&&vt.waitUntil){
     vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
    }
   }
@@ -60,8 +68,8 @@
  addEventListener('pagereveal',prepare)
 })()
 </script>
- <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=b0ede14"></script><script defer src="../seide.js?v=b0ede14"></script>
+ <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
+ <script defer src="../studio.js?v=e1b09c7"></script><script type="module" src="../seide.js?v=e1b09c7"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -81,10 +89,9 @@
   </g>
 </svg>
 </a>
- <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="studie typ"><div class="anfang"><a class="line" href="../#labor">Freie Studien</a><span>Material und Licht</span></div>
- <div class="studientext"><h1>Perlmutt</h1><div>
- <p id="bedienung">Wie lässt sich der Glanz von Papier am Bildschirm zeigen? Beweg die Maus, streiche mit dem Finger über das Blatt oder nutze die Pfeiltasten. Das Licht wandert über die feinen Linien und die Prägung.</p></div></div>
- <div class="poster" aria-label="FSCHR X, Logo in Silber auf cremefarbenem Perlmuttpapier" role="img" aria-describedby="bedienung">
+ <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#studio">Über mich</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="studie">
+ <div class="anfang"><h1>Perlmutt</h1><a class="line" href="../#perlmutt">Zurück zur Übersicht</a></div>
+ <div class="poster" data-cover="perlmutt" role="img" aria-label="FSCHR X, Prägung auf blauschwarzem Perlmuttpapier">
  <div class="papierlogo"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
   <g fill="currentColor" transform="scale(.25)">
@@ -104,11 +111,12 @@
 </svg>
 </div>
  </div>
- <section class="schluss"><p>Für den Schimmer habe ich zwei Oberflächen programmiert. Das Papier streut das Licht, die Kanten der Prägung spiegeln es.</p>
- <a href="../lichtform/" class="line">Weiter zu Lichtform</a></section>
+ <p id="bedienung">Bewege das Licht mit der Maus, dem Finger oder den Pfeiltasten.</p>
+ <section class="schluss"><p>Das Papier streut das Licht. Die Kanten der geprägten Buchstaben spiegeln es. Für beides berechne ich den Lichteinfall direkt im Browser.</p>
+ <a href="../zeichen/" class="line">Zur Visitenkarte</a></section>
  </article></main>
  <footer id="kontakt">
- <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
+ <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Erzähl mir kurz, was du machst und wen du erreichen möchtest. Ein Foto oder ein Link ist ein guter Anfang.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
  <div class="foot"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>

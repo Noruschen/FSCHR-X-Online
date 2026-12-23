@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de-CH" data-page="endstation"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Endstation · FSCHR X</title>
+ <meta name="description" content="Ein Abend am Wendeplatz. Beim Scrollen verschwindet die Sonne, in der Beiz geht das Licht an."><meta name="theme-color" content="#0d0c0b">
+ <link rel="canonical" href="https://fschrx.ch/endstation/">
+ <meta property="og:title" content="Endstation · FSCHR X">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="https://fschrx.ch/endstation/">
+ <meta property="og:image" content="https://fschrx.ch/bilder/karten.webp">
+ <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
+ <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
+ <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
+ <link rel="stylesheet" href="../basis.css?v=e1b09c7"><link rel="stylesheet" href="../studio.css?v=e1b09c7">
+ <link rel="stylesheet" href="../mix.css?v=e1b09c7">
+ 
+ <link rel="stylesheet" href="../src/css/buehne.css"><link rel="stylesheet" href="../src/css/fall/endstation.css"><link rel="stylesheet" href="../ausstellung.css">
+ <script type="module" src="../src/js/fall/endstation.js"></script>
+ <script type="module" src="../mix.js"></script>
+ <script>// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+ const root=document.documentElement
+ function key(address){
+  if(!address)return ''
+  const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
+ }
+ function prepare(event){
+  const vt=event.viewTransition
+  if(!vt)return
+  vt.ready.catch(()=>{})
+  vt.updateCallbackDone?.catch(()=>{})
+  if(reduced.matches){vt.skipTransition();return}
+  const nav=event.activation||window.navigation?.activation
+  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
+  const from=key(nav?.from?.url),to=key(nav?.entry?.url)
+  const before=event.type==='pageswap'
+  const index=root.dataset.page==='index'
+  let image
+  const page=root.dataset.page
+  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+   image=document.querySelector('.poster')
+  }else if(index){
+   const project=before?to:from
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
+  }else if(document.querySelector('.keyimage [data-cover]')){
+   const adjacent=before?to:from
+   // On history traversal the other end may be the next-work preview again.
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
+  }
+  if(image){
+   const bounds=image.getBoundingClientRect()
+   if(bounds.bottom<0||bounds.top>=innerHeight)image=null
+  }
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   if(!before&&img&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
+  function release(){if(image)image.style.removeProperty('view-transition-name')}
+  vt.finished.then(release,release)
+ }
+ addEventListener('pageswap',prepare)
+ addEventListener('pagereveal',prepare)
+})()
+</script>
+ <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
+ <script defer src="../studio.js?v=e1b09c7"></script>
+ </head><body id="oben" class="fall fall--endstation">
+ <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header id="leiste" class="leiste"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
+  <title>FSCHR X</title>
+  <g fill="currentColor" transform="scale(.25)">
+    <path transform="rotate(0 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+  </g>
+  <g fill="currentColor" transform="translate(192 46)">
+    <path d="M0 0H62V12H17V20H57V32H17V48H0Z"/>
+    <path transform="translate(89 0)" d="M65 2V14C57 12 45 11 31 11C21 11 17 11 17 14C17 17 21 17 36 18C62 19 68 22 68 33C68 46 60 49 34 49C20 49 8 48 1 46V34C12 36 26 37 37 37C48 37 51 37 51 34C51 31 46 31 32 30C7 29 0 27 0 15C0 2 8 -1 33 -1C44 -1 57 0 65 2Z"/>
+    <path transform="translate(183 0)" d="M64 2V15C57 13 48 12 37 12C22 12 17 15 17 24C17 33 22 36 37 36C48 36 57 35 64 33V46C57 48 48 49 36 49C9 49 0 42 0 24C0 6 9 -1 36 -1C48 -1 57 0 64 2Z"/>
+    <path transform="translate(274 0)" d="M0 0H17V17H50V0H67V48H50V30H17V48H0Z"/>
+    <path transform="translate(371 0)" fill-rule="evenodd" d="M0 0H47C61 0 67 5 67 17C67 25 64 30 57 32L71 48H50L39 34H17V48H0ZM17 12V22H44C49 22 50 21 50 17C50 13 49 12 44 12Z"/>
+    <path transform="translate(501 0)" d="M0 0H22L36 15L50 0H72L49 24L73 48H50L36 33L22 48H-1L23 24Z"/>
+  </g>
+</svg>
+</a>
+ <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#studio">Über mich</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt endstation"><div class="auftreten keyimage"><!-- Bühne Endstation: Beim Scrollen wird es Abend. Verhalten in src/js/fall/endstation.js, gezeichnet von src/js/effekte/abend.js -->
+
+<div class="es-strecke" id="es-strecke">
+<div class="es-halt">
+  <div class="fx fx-endstation" id="es-buehne" data-cover="endstation">
+    <picture class="es-bild"><source media="(max-aspect-ratio:78/100)" srcset="../arbeiten/endstation/bilder/start-hoch-780.webp 780w, ../src/bilder/effekte/abend-start-hoch.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="../src/bilder/effekte/abend-start-breit.webp" srcset="../arbeiten/endstation/bilder/start-breit-1280.webp 1280w, ../src/bilder/effekte/abend-start-breit.webp 1920w" sizes="(max-height:503px) 50vw, 100vw" width="1920" height="1080" fetchpriority="high" alt="Eine Beiz am verschneiten Wendeplatz. In der Mitte steht eine kahle Linde, dahinter liegen bewaldete Hügel und Berge, die Sonne steht knapp über dem Grat."></picture>
+    <div class="es-kopf">
+      <a class="es-marke" href="../live/endstation/" aria-label="endstation, zur Website des Projekts"><svg viewBox="-32 -11 686 119" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-24 100L-26 100C6 100 38.1 86 42.3 58C43.9 47.3 38.2 40 30 40C17 40 7 53 4.5 70C1.8 88 9 100 24 100C39 100 49.7 90 56.6 76.5C63 64 66.6 40 76.4 40C83 40 84 46.5 82.6 56L76 100L80.8 68C83.3 51 94 40 104 40C112.6 40 115.95 46.6 114.4 57L110.8 81C108.9 94 113.5 100 120 100C131.5 100 144.4 84 146.5 70C149 53 160.5 40 174 40C187 40 195.8 48 194 60C195.8 48 187 40 174 40C160.5 40 149 53 146.5 70C143.9 87 151.5 100 165 100C178.5 100 189.95 87 192.5 70L203 0L190.85 81C188.9 94 193.5 100 200 100C207.5 100 214.3 91 223 80C232.5 68 243.7 55 250 40C249.3 58 265.2 65 262.7 82C261 93 251 100 240 100C231 100 223.7 95 220.4 84C223.7 95 231 100 240 100C258 100 271.2 92 282 80C291.6 69.2 297.8 61 299.6 49L306.5 3L294.8 81C292.9 94 297.5 100 304 100C315.5 100 328.4 84 330.5 70C333 53 344.5 40 358 40C371 40 379.8 48 378 60C379.8 48 371 40 358 40C344.5 40 333 53 330.5 70C327.9 87 335.5 100 349 100C362.5 100 373.95 87 376.5 70L381 40L374.85 81C372.9 94 377.5 100 384 100C391.5 100 398.3 91 407 80C416.1 68.5 422.8 61 424.6 49L431.5 3L419.8 81C417.9 94 422.5 100 429 100C436.5 100 443.3 91 452 80C461.1 68.5 467.85 61 469.35 51L471 40L464.85 81C462.9 94 467.5 100 474 100C485.5 100 498.4 84 500.5 70C503 53 514.5 40 528 40C541.5 40 549 53 546.5 70C549 53 541.5 40 528 40C514.5 40 503 53 500.5 70C497.9 87 505.5 100 519 100C532.5 100 543.9 87 546.5 70C548.7 55 559 40 571 40C578 40 579 46.5 577.6 56L571 100L575.8 68C578.3 51 589 40 599 40C607.6 40 610.95 46.6 609.4 57L606.25 78C604.15 92 610 100 624 100L646 100"/><path d="M287.1 19H446.1"/><circle cx="474.3" cy="18" r="8.6" stroke="none"/></svg></a>
+    </div>
+    <div class="es-himmel" data-himmel>
+      <div class="es-titel">
+        <p class="es-gross">Der Bus wendet. <br>Du bleibst.</p>
+        <p class="es-satz">Beiz am Wendeplatz in Kehrum.<span><br>Warme Küche, bis der letzte Bus zurückfährt.</span></p>
+      </div>
+      <div class="es-zeit">
+        <p class="es-gross es-uhr"><span class="unsichtbar" data-uhr>16:52</span><b aria-hidden="true">1</b><b aria-hidden="true">6</b><b aria-hidden="true">.</b><b aria-hidden="true">5</b><b aria-hidden="true">2</b></p>
+        <p class="es-geschieht" id="es-geschieht">Du steigst aus. Die Sonne steht noch über dem Grat.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fall__leg es-leg">
+    <div class="fall__tu"><p class="fall__wer"><span class="wer-lang">Freier Entwurf</span><span class="wer-kurz">Entwurf</span> · Endstation</p><p class="es-tu" id="es-tu"><b>Scroll, <i>es wird Abend.</i></b> <span>Oder zieh den Bus.</span></p></div>
+    <button type="button" class="knopf knopf--linie es-wahl" id="es-wahl" hidden>Nacht zeigen</button>
+    <div class="es-linie" id="es-linie"><input class="es-regler" id="es-regler" type="range" min="0" max="600" value="0" aria-label="Uhrzeit am Wendeplatz" aria-valuetext="16 Uhr 52, Ankunft"><b class="es-bus" id="es-bus" aria-hidden="true"><svg viewBox="-2 -2 50 27"><path class="es-kasten" d="M5 1H37.6C40.6 1 42.3 2.4 43 5.4L44.7 12.4C44.9 13.2 45 14 45 14.8V17A2.4 2.4 0 0 1 42.6 19.4H4A3 3 0 0 1 1 16.4V5A4 4 0 0 1 5 1Z"/><path class="es-fenster" d="M4.6 4.6H11V11.2H4.6ZM12.9 4.6H19.3V11.2H12.9ZM21.2 4.6H27.6V11.2H21.2ZM29.5 4.6H34.4V11.2H29.5ZM36.6 4.6H38.6Q39.8 4.6 40.1 5.7L41.5 11.2H36.6Z"/><circle class="es-rad" cx="11.2" cy="19.2" r="4"/><circle class="es-rad" cx="35" cy="19.2" r="4"/></svg></b><ol aria-hidden="true"><li><i></i><time datetime="16:52">16.52</time><span>Ankunft</span></li><li><i></i><time datetime="17:08">17.08</time><span>Schatten</span></li><li><i></i><time datetime="17:52">17.52</time><span>Gipfelglühen</span></li><li><i></i><time datetime="18:34">18.34</time><span>Laterne</span></li><li><i></i><time datetime="20:15">20.15</time><span>Stube</span></li><li><i></i><time datetime="22:30">22.30</time><span>Letzter Bus</span></li><li><i></i><time datetime="23:47">23.47</time><span>Nacht</span></li></ol></div>
+    <a class="knopf knopf--linie fall__ab" href="#projekt"><span>Mehr<i> dazu</i></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v12M2.8 8.6 8 13.8l5.2-5.2"/></svg></a><button type="button" class="knopf knopf--linie fall__halt" data-bewegung="zeichen" aria-label="Bewegung anhalten"></button>
+  </div>
+</div>
+</div></div><section class="projekttext" id="projekt">
+ <div class="anfang"><h1>Endstation</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
+ <section class="projectintro"><div><span>Freier Entwurf für eine Beiz</span><h2>Der letzte Bus fährt um 22.41 Uhr.</h2></div>
+ <div><p>An der letzten Haltestelle der Linie 12 steht eine Beiz. Du siehst sie zuerst aus dem Bus. Wisch die beschlagene Scheibe frei und schau, wer schon in der Stube sitzt.</p><a class="cta" href="../live/endstation/">Website öffnen</a></div></section>
+ <figure class="muster"><a href="../live/endstation/" aria-label="Beispielwebsite Endstation öffnen"><img loading="lazy" decoding="async" width="2880" height="1800" src="../arbeiten/endstation/bilder/website-1.webp" alt="Die Beiz hinter einer beschlagenen Scheibe"></a>
+ <figcaption>Freier Entwurf für eine fiktive Beiz. Die Bilder und Filmszenen mit den Gästen sind mit KI entstanden. Fahrplan, Menü und Reservation dienen der Demonstration.</figcaption></figure>
+ <section class="entstehung"><div class="projectintro"><h2>Eine Linie für den ganzen Namen</h2><p>Der Schriftzug ist ein einziger Weg. Der kleine Bus fährt ihn nach, vom ersten e bis zum letzten n. Mit dem Finger oder den Pfeiltasten kannst du an jeder Kurve anhalten.</p></div>
+ <!-- Logo Endstation zum Abfahren. In Ruhe steht genau live/endstation/logo/logo.svg da, die Lampe brennt wie auf der Website, dahinter parkiert der Bus. Verhalten in src/js/fall/endstation.js -->
+<div class="fall__marke es-logo" data-logo>
+  <div class="es-fahrt fertig" id="es-fahrt">
+    <input class="es-regler" id="es-stelle" type="range" min="0" max="10" value="10" step="1" aria-label="Bus auf der Linie, er schreibt den Namen" aria-valuetext="endstation">
+    <svg viewBox="-32 -14 740 132" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="endstation">
+      <defs><radialGradient id="es-licht" gradientUnits="userSpaceOnUse" cx="15" cy="0" r="104"><stop offset="0" stop-color="#ffe8c2" stop-opacity=".6"/><stop offset=".3" stop-color="#ffdda6" stop-opacity=".3"/><stop offset=".68" stop-color="#ffd694" stop-opacity=".09"/><stop offset="1" stop-color="#ffd694" stop-opacity="0"/></radialGradient><radialGradient id="es-warm"><stop offset="0" stop-color="#ffd694" stop-opacity=".75"/><stop offset=".22" stop-color="#ffcb7a" stop-opacity=".3"/><stop offset="1" stop-color="#ffcb7a" stop-opacity="0"/></radialGradient></defs>
+      <path class="es-weg" id="es-weg" stroke-width="1.6" d="M-3000 100H-24M646 100H3400"/><path class="es-weg" stroke-width="1.6" d="M-24 100L-26 100C6 100 38.1 86 42.3 58C43.9 47.3 38.2 40 30 40C17 40 7 53 4.5 70C1.8 88 9 100 24 100C39 100 49.7 90 56.6 76.5C63 64 66.6 40 76.4 40C83 40 84 46.5 82.6 56L76 100L80.8 68C83.3 51 94 40 104 40C112.6 40 115.95 46.6 114.4 57L110.8 81C108.9 94 113.5 100 120 100C131.5 100 144.4 84 146.5 70C149 53 160.5 40 174 40C187 40 195.8 48 194 60C195.8 48 187 40 174 40C160.5 40 149 53 146.5 70C143.9 87 151.5 100 165 100C178.5 100 189.95 87 192.5 70L203 0L190.85 81C188.9 94 193.5 100 200 100C207.5 100 214.3 91 223 80C232.5 68 243.7 55 250 40C249.3 58 265.2 65 262.7 82C261 93 251 100 240 100C231 100 223.7 95 220.4 84C223.7 95 231 100 240 100C258 100 271.2 92 282 80C291.6 69.2 297.8 61 299.6 49L306.5 3L294.8 81C292.9 94 297.5 100 304 100C315.5 100 328.4 84 330.5 70C333 53 344.5 40 358 40C371 40 379.8 48 378 60C379.8 48 371 40 358 40C344.5 40 333 53 330.5 70C327.9 87 335.5 100 349 100C362.5 100 373.95 87 376.5 70L381 40L374.85 81C372.9 94 377.5 100 384 100C391.5 100 398.3 91 407 80C416.1 68.5 422.8 61 424.6 49L431.5 3L419.8 81C417.9 94 422.5 100 429 100C436.5 100 443.3 91 452 80C461.1 68.5 467.85 61 469.35 51L471 40L464.85 81C462.9 94 467.5 100 474 100C485.5 100 498.4 84 500.5 70C503 53 514.5 40 528 40C541.5 40 549 53 546.5 70C549 53 541.5 40 528 40C514.5 40 503 53 500.5 70C497.9 87 505.5 100 519 100C532.5 100 543.9 87 546.5 70C548.7 55 559 40 571 40C578 40 579 46.5 577.6 56L571 100L575.8 68C578.3 51 589 40 599 40C607.6 40 610.95 46.6 609.4 57L606.25 78C604.15 92 610 100 624 100L646 100M287.1 19H446.1M482.9 18A8.6 8.6 0 1 1 465.7 18A8.6 8.6 0 1 1 482.9 18"/>
+      <path id="es-zug" d="M-24 100L-26 100C6 100 38.1 86 42.3 58C43.9 47.3 38.2 40 30 40C17 40 7 53 4.5 70C1.8 88 9 100 24 100C39 100 49.7 90 56.6 76.5C63 64 66.6 40 76.4 40C83 40 84 46.5 82.6 56L76 100L80.8 68C83.3 51 94 40 104 40C112.6 40 115.95 46.6 114.4 57L110.8 81C108.9 94 113.5 100 120 100C131.5 100 144.4 84 146.5 70C149 53 160.5 40 174 40C187 40 195.8 48 194 60C195.8 48 187 40 174 40C160.5 40 149 53 146.5 70C143.9 87 151.5 100 165 100C178.5 100 189.95 87 192.5 70L203 0L190.85 81C188.9 94 193.5 100 200 100C207.5 100 214.3 91 223 80C232.5 68 243.7 55 250 40C249.3 58 265.2 65 262.7 82C261 93 251 100 240 100C231 100 223.7 95 220.4 84C223.7 95 231 100 240 100C258 100 271.2 92 282 80C291.6 69.2 297.8 61 299.6 49L306.5 3L294.8 81C292.9 94 297.5 100 304 100C315.5 100 328.4 84 330.5 70C333 53 344.5 40 358 40C371 40 379.8 48 378 60C379.8 48 371 40 358 40C344.5 40 333 53 330.5 70C327.9 87 335.5 100 349 100C362.5 100 373.95 87 376.5 70L381 40L374.85 81C372.9 94 377.5 100 384 100C391.5 100 398.3 91 407 80C416.1 68.5 422.8 61 424.6 49L431.5 3L419.8 81C417.9 94 422.5 100 429 100C436.5 100 443.3 91 452 80C461.1 68.5 467.85 61 469.35 51L471 40L464.85 81C462.9 94 467.5 100 474 100C485.5 100 498.4 84 500.5 70C503 53 514.5 40 528 40C541.5 40 549 53 546.5 70C549 53 541.5 40 528 40C514.5 40 503 53 500.5 70C497.9 87 505.5 100 519 100C532.5 100 543.9 87 546.5 70C548.7 55 559 40 571 40C578 40 579 46.5 577.6 56L571 100L575.8 68C578.3 51 589 40 599 40C607.6 40 610.95 46.6 609.4 57L606.25 78C604.15 92 610 100 624 100L646 100"/><path class="es-dach" id="es-dach" d="M287.1 19H446.1"/>
+      <g class="es-glut" id="es-glut" stroke-linecap="butt" stroke-width="12.2"></g>
+      <path class="es-e" id="es-e" d="M-24 100L-26 100C6 100 38.1 86 42.3 58C43.9 47.3 38.2 40 30 40C17 40 7 53 4.5 70C1.8 88 9 100 24 100C39 100 49.7 90 56.6 76.5C63 64 66.6 40 76.4 40C83 40 84 46.5 82.6 56L76 100L80.8 68C83.3 51 94 40 104 40C112.6 40 115.95 46.6 114.4 57L110.8 81C108.9 94 113.5 100 120 100C131.5 100 144.4 84 146.5 70C149 53 160.5 40 174 40C187 40 195.8 48 194 60C195.8 48 187 40 174 40C160.5 40 149 53 146.5 70C143.9 87 151.5 100 165 100C178.5 100 189.95 87 192.5 70L203 0L190.85 81C188.9 94 193.5 100 200 100C207.5 100 214.3 91 223 80C232.5 68 243.7 55 250 40C249.3 58 265.2 65 262.7 82C261 93 251 100 240 100C231 100 223.7 95 220.4 84C223.7 95 231 100 240 100C258 100 271.2 92 282 80C291.6 69.2 297.8 61 299.6 49L306.5 3L294.8 81C292.9 94 297.5 100 304 100C315.5 100 328.4 84 330.5 70C333 53 344.5 40 358 40C371 40 379.8 48 378 60C379.8 48 371 40 358 40C344.5 40 333 53 330.5 70C327.9 87 335.5 100 349 100C362.5 100 373.95 87 376.5 70L381 40L374.85 81C372.9 94 377.5 100 384 100C391.5 100 398.3 91 407 80C416.1 68.5 422.8 61 424.6 49L431.5 3L419.8 81C417.9 94 422.5 100 429 100C436.5 100 443.3 91 452 80C461.1 68.5 467.85 61 469.35 51L471 40L464.85 81C462.9 94 467.5 100 474 100C485.5 100 498.4 84 500.5 70C503 53 514.5 40 528 40C541.5 40 549 53 546.5 70C549 53 541.5 40 528 40C514.5 40 503 53 500.5 70C497.9 87 505.5 100 519 100C532.5 100 543.9 87 546.5 70C548.7 55 559 40 571 40C578 40 579 46.5 577.6 56L571 100L575.8 68C578.3 51 589 40 599 40C607.6 40 610.95 46.6 609.4 57L606.25 78C604.15 92 610 100 624 100L646 100"/>
+      <circle class="es-schein" cx="474.3" cy="18" r="92" fill="url(#es-warm)" stroke="none"/><circle class="es-lampe" cx="474.3" cy="18" r="8.6" stroke="none"/>
+      <g class="es-wagen" id="es-wagen" stroke="none" transform="translate(684 100)"><g class="es-kegel" fill="url(#es-licht)"><path d="M15-5L124-52V52L15 5Z" opacity=".55"/><path d="M15-5L124-27V27L15 5Z"/></g><g class="es-kegel" fill="url(#es-licht)" transform="scale(-1 1)"><path d="M15-5L124-52V52L15 5Z" opacity=".55"/><path d="M15-5L124-27V27L15 5Z"/></g><rect class="es-ring" x="-25" y="-15.5" width="50" height="31" rx="9"/><rect x="-19" y="-8.6" width="38" height="17.2" rx="3.6" fill="#f0a94f"/><path fill="#14264b" d="M12.6-6.4H15.2Q17-3.6 17 0T15.2 6.4H12.6Q14 3 14 0T12.6-6.4ZM-12.6-6.4H-15.2Q-17-3.6-17 0T-15.2 6.4H-12.6Q-14 3-14 0T-12.6-6.4Z"/><path fill="none" stroke="#14264b" stroke-opacity=".5" stroke-width="1.1" d="M-9.6-3.1h6.2v6.2h-6.2zM3.4-3.1h6.2v6.2H3.4zM-11.6-6.1H11.6M-11.6 6.1H11.6"/></g>
+    </svg>
+    <p class="es-sagt" id="es-sagt" aria-hidden="true"><span style="--x:0;--y:114">Wendeschlaufe</span><span style="--x:49.6;--y:-3">Dach des Wartehäuschens</span><span style="--x:70.4;--y:24.2">Lampe</span></p>
+  </div>
+  <p class="es-mass"><button type="button" class="knopf knopf--linie" id="es-los" hidden>Bus losschicken</button><span id="es-hand">Schieb den Bus über die Linie.</span></p>
+</div></section>
+ <section class="projektblick">
+ <div class="projektblick-text"><h2>Die Speisekarte als Fahrplan</h2><p>Eine Anzeige wie am Bahnhof kündigt das Abendessen an. Daneben steht, wann der letzte Bus fährt. Für die Tischreservation heisst es «Halt auf Verlangen».</p>
+ <a class="line" href="../live/endstation/#karte">Speisekarte ansehen</a></div>
+ <a class="mobilbild" href="../live/endstation/" aria-label="Endstation als Website öffnen"><img loading="lazy" decoding="async" width="780" height="1560" src="../arbeiten/endstation/bilder/website-handy.webp" alt="Mobile Startseite der Beiz mit einer Fallblattanzeige über der beschlagenen Scheibe."></a>
+ <div class="mini-film"><video muted loop playsinline preload="none" controls aria-label="Der Blick durch die beschlagene Scheibe öffnet sich auf den beleuchteten Gastraum." poster="../arbeiten/endstation/bilder/film.webp" width="9" height="16"><source media="(max-width:760px)" src="../arbeiten/endstation/bilder/film-klein.mp4" type="video/mp4"><source src="../arbeiten/endstation/bilder/film.mp4" type="video/mp4"></video></div></section>
+ <figure class="muster"><img loading="lazy" decoding="async" width="2880" height="1800" src="../arbeiten/endstation/bilder/website-2.webp" alt="Rückfahrt des Busses um die verschneite Wendeschlaufe"></figure>
+ <section class="auftritt"><div class="projectintro"><h2>Von der Stube zur Haltestelle</h2><p>Am Wendeplatz hängt die Speisekarte im Fahrplankasten. Für die Wochenkarte auf dem Handy habe ich die Uhrzeiten und die Klappbuchstaben übernommen.</p></div>
+ <div class="zugaben"><img loading="lazy" decoding="async" width="3000" height="2000" src="../arbeiten/endstation/bilder/logo.webp" alt="Das geschriebene e und die Wortmarke Endstation in Nachtblau und hellem Gelb."><img loading="lazy" decoding="async" width="3000" height="2000" src="../arbeiten/endstation/bilder/druck.webp" alt="Die Speisekarte hängt wie ein Fahrplan draussen an der Haltestelle."></div>
+ <img loading="lazy" decoding="async" width="3752" height="1700" src="../arbeiten/endstation/bilder/social.webp" alt="Drei Motive der Beiz mit Gerichten und Uhrzeiten in der Schrift einer Fallblattanzeige."></section>
+ <div class="abschluss"><a href="../live/endstation/" class="cta">Endstation ausprobieren</a><a class="line" href="#kontakt">Ein ähnliches Projekt anfragen</a></div></section><a href="../druckhaus/" class="weiter" data-work="druckhaus"><div><span>Nächste Arbeit</span><h2>Das Druckhaus</h2></div><div class="shot"><picture data-cover="druckhaus"><img src="../bilder/offen.webp" alt="" width="2040" height="1326" loading="lazy" decoding="async" ></picture></div></a></article></main>
+ <footer id="kontakt">
+ <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Erzähl mir kurz, was du machst und wen du erreichen möchtest. Ein Foto oder ein Link ist ein guter Anfang.</p>
+ <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
+ <div class="foot"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
+  <title>FSCHR X</title>
+  <g fill="currentColor" transform="scale(.25)">
+    <path transform="rotate(0 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+  </g>
+  <g fill="currentColor" transform="translate(192 46)">
+    <path d="M0 0H62V12H17V20H57V32H17V48H0Z"/>
+    <path transform="translate(89 0)" d="M65 2V14C57 12 45 11 31 11C21 11 17 11 17 14C17 17 21 17 36 18C62 19 68 22 68 33C68 46 60 49 34 49C20 49 8 48 1 46V34C12 36 26 37 37 37C48 37 51 37 51 34C51 31 46 31 32 30C7 29 0 27 0 15C0 2 8 -1 33 -1C44 -1 57 0 65 2Z"/>
+    <path transform="translate(183 0)" d="M64 2V15C57 13 48 12 37 12C22 12 17 15 17 24C17 33 22 36 37 36C48 36 57 35 64 33V46C57 48 48 49 36 49C9 49 0 42 0 24C0 6 9 -1 36 -1C48 -1 57 0 64 2Z"/>
+    <path transform="translate(274 0)" d="M0 0H17V17H50V0H67V48H50V30H17V48H0Z"/>
+    <path transform="translate(371 0)" fill-rule="evenodd" d="M0 0H47C61 0 67 5 67 17C67 25 64 30 57 32L71 48H50L39 34H17V48H0ZM17 12V22H44C49 22 50 21 50 17C50 13 49 12 44 12Z"/>
+    <path transform="translate(501 0)" d="M0 0H22L36 15L50 0H72L49 24L73 48H50L36 33L22 48H-1L23 24Z"/>
+  </g>
+</svg>
+</a><span>Alexander Fischer</span><a href="../hinweise/">Credits & Datenschutz</a><a href="#oben">Nach oben</a></div></footer></body></html>

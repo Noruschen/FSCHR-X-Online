@@ -1,0 +1,16 @@
+.fx{position:relative;height:calc(100svh - 64px - var(--leg,70px));min-height:min(520px,82svh);overflow:clip;isolation:isolate;-webkit-user-select:none;user-select:none}
+.fall__leg{display:flex;align-items:center;gap:12px;min-height:var(--leg,70px);padding:9px var(--rand);background:var(--grund);color:var(--schrift);font-size:1.0625rem;line-height:1.35}
+.fall__tu{flex:1 1 0;min-width:0}.fall__leg p{max-width:none}
+.fall__wer{font-size:var(--klein);color:color-mix(in srgb,var(--schrift) 74%,var(--grund))}
+.fall__leg b{font-weight:640}
+.fall__leg button{flex:none}
+.fall__leg .knopf{flex:none;min-height:46px;font-size:1rem;padding-inline:1.1em}
+.fall__ab i{font-style:normal}.fall__ab svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+/* Pausezeichen aus zwei Balken, steht die Bewegung still, wird daraus das Dreieck */
+.fall__leg .fall__halt{width:46px;padding:0}
+.fall__halt::before{content:"";box-sizing:border-box;width:14px;height:16px;border:solid currentColor;border-width:0 5px}
+.ruhig .fall__halt::before{width:0;height:0;margin-left:3px;border-width:8px 0 8px 14px;border-color:transparent transparent transparent currentColor}
+@media (max-width:820px){.fall__leg{gap:8px;font-size:1rem}.fall__tu{margin-right:4px}.fall__wer{font-size:.875rem}.fall__leg .fall__ab{padding-inline:.7em;gap:.4em}.fall__ab i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Ganz schmal bleibt vom Knopf nur der Pfeil, sonst bricht die Anweisung auf drei Zeilen um */
+@media (max-width:374px){.fall__leg .fall__ab{width:46px;padding:0}.fall__ab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.wer-kurz{display:none}@media (max-width:480px){.wer-lang{display:none}.wer-kurz{display:inline}}

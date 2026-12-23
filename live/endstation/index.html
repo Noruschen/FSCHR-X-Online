@@ -1,0 +1,376 @@
+<!doctype html>
+<html data-stile data-page="live" lang="de-CH">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+  <title>Endstation, Beiz am Wendeplatz in Kehrum</title>
+  <meta name="description" content="Beiz an der letzten Haltestelle der Linie 12. Warme Küche, bis der letzte Bus zurückfährt. Wisch die Scheibe frei und schau hinein. Erfundenes Projekt von FSCHR X.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14264b">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./logo/appsymbol-180.png">
+  <link rel="preload" href="./schrift/SofiaSansSemiCondensed.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<link rel="stylesheet" href="../../src/css/rueckweg.css">
+  <link rel="stylesheet" href="./stil.css">
+  <!-- js: Skripte laufen. ruhig: ohne Bewegung, schon vor dem ersten Bild, danach übernimmt src/js/ruhe.js -->
+  <script>{const h=document.documentElement.classList;h.add('js');try{const w=sessionStorage.getItem('fschr-mix-ruhe');if(w?w==='1':matchMedia('(prefers-reduced-motion:reduce)').matches)h.add('ruhig')}catch{}}</script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+  <header class="kopf">
+    <a class="marke" href="#oben" aria-label="Endstation, zum Anfang der Seite">
+      <svg viewBox="-32 -11 686 119" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path id="marke-zug" class="zug" d="M-24 100L-26 100C6 100 38.1 86 42.3 58C43.9 47.3 38.2 40 30 40C17 40 7 53 4.5 70C1.8 88 9 100 24 100C39 100 49.7 90 56.6 76.5C63 64 66.6 40 76.4 40C83 40 84 46.5 82.6 56L76 100L80.8 68C83.3 51 94 40 104 40C112.6 40 115.95 46.6 114.4 57L110.8 81C108.9 94 113.5 100 120 100C131.5 100 144.4 84 146.5 70C149 53 160.5 40 174 40C187 40 195.8 48 194 60C195.8 48 187 40 174 40C160.5 40 149 53 146.5 70C143.9 87 151.5 100 165 100C178.5 100 189.95 87 192.5 70L203 0L190.85 81C188.9 94 193.5 100 200 100C207.5 100 214.3 91 223 80C232.5 68 243.7 55 250 40C249.3 58 265.2 65 262.7 82C261 93 251 100 240 100C231 100 223.7 95 220.4 84C223.7 95 231 100 240 100C258 100 271.2 92 282 80C291.6 69.2 297.8 61 299.6 49L306.5 3L294.8 81C292.9 94 297.5 100 304 100C315.5 100 328.4 84 330.5 70C333 53 344.5 40 358 40C371 40 379.8 48 378 60C379.8 48 371 40 358 40C344.5 40 333 53 330.5 70C327.9 87 335.5 100 349 100C362.5 100 373.95 87 376.5 70L381 40L374.85 81C372.9 94 377.5 100 384 100C391.5 100 398.3 91 407 80C416.1 68.5 422.8 61 424.6 49L431.5 3L419.8 81C417.9 94 422.5 100 429 100C436.5 100 443.3 91 452 80C461.1 68.5 467.85 61 469.35 51L471 40L464.85 81C462.9 94 467.5 100 474 100C485.5 100 498.4 84 500.5 70C503 53 514.5 40 528 40C541.5 40 549 53 546.5 70C549 53 541.5 40 528 40C514.5 40 503 53 500.5 70C497.9 87 505.5 100 519 100C532.5 100 543.9 87 546.5 70C548.7 55 559 40 571 40C578 40 579 46.5 577.6 56L571 100L575.8 68C578.3 51 589 40 599 40C607.6 40 610.95 46.6 609.4 57L606.25 78C604.15 92 610 100 624 100L646 100" pathLength="1000"/>
+        <path class="dach" d="M287.1 19H446.1" pathLength="100"/>
+        <circle class="licht" cx="474.3" cy="18" r="8.6" stroke="none"/>
+      </svg>
+    </a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="wege">Menü</button>
+    <nav id="wege" class="wege" aria-label="Seite">
+      <a href="#karte" data-ziel="Speisekarte">Speisekarte</a>
+      <a href="#stube" data-ziel="Stube">Stube</a>
+      <a href="#wirte" data-ziel="Wirte">Wirte</a>
+      <a href="#tisch" data-ziel="Tisch">Tisch</a>
+      <a href="#zeiten" data-ziel="Zeiten">Zeiten</a>
+      <button class="ton-knopf" type="button">Ton: aus</button>
+      <button class="ton-knopf halt-knopf" type="button" data-bewegung hidden>Bewegung anhalten</button>
+    </nav>
+  </header>
+
+  <main id="oben">
+    <section class="bug" aria-labelledby="titel">
+      <canvas class="anzeige" id="anzeige" role="img" aria-label="Zielanzeige: Endstation"></canvas>
+      <div class="glas" id="glas">
+        <picture><source media="(scripting:none)" srcset="./bilder/szene-klein.webp"><img class="glas-bild" src="./bilder/szene-start.webp" width="1680" height="1120" alt="Blick aus dem Bus auf die Beiz Endstation in der blauen Stunde: Schnee auf dem Wendeplatz, warmes Licht in den Fenstern, vier Gäste am Tisch." fetchpriority="high"></picture>
+        <canvas class="glas-flaeche" id="scheibe" aria-hidden="true"></canvas>
+        <div class="glas-schrift">
+          <h1 id="titel">Der Bus wendet. <br>Du bleibst.</h1>
+          <p>Beiz am Wendeplatz in Kehrum. <br class="nur-gross">Warme Küche, bis der letzte Bus zurückfährt.</p>
+          <p class="knoepfe"><a class="knopf" href="#tisch">Tisch reservieren</a> <a class="knopf still" href="#karte">Zur Speisekarte</a></p>
+        </div>
+        <div class="glas-hilfe">
+          <p id="hinweis">Wisch die Scheibe frei oder schreib darauf.</p>
+          <p class="hilfe-knoepfe"><button type="button" id="wischen">Für mich wischen</button><button type="button" id="hauchen">Neu anhauchen</button></p>
+        </div>
+      </div>
+      <p class="nur-vorlesen" id="busstand"></p>
+    </section>
+
+    <section class="schlaufe" id="inhalt" aria-labelledby="schlaufe-titel">
+      <div class="schlaufe-halt">
+        <picture><source media="(scripting:none)" srcset="./bilder/luft-bus.webp"><img class="luft" src="./bilder/luft-start.webp" width="2560" height="1707" loading="lazy" alt="Der Wendeplatz von oben: Die Strasse macht im Schnee eine Schlaufe um eine kahle Linde, ein blauer Bus fährt gerade herum."></picture>
+        <canvas class="luft-flaeche" id="luft" aria-hidden="true"></canvas>
+        <svg class="luft-linie" id="luft-linie" aria-hidden="true"><path class="zulauf" fill="none"/><path class="spur" fill="none"/><path class="weiter" fill="none"/></svg>
+        <div class="schlaufe-text">
+          <h2 id="schlaufe-titel">Weiter fährt er nicht.</h2>
+          <p>Nach zwölf Haltestellen und 31 Minuten ist die Strasse zu Ende. Der Bus dreht eine Schlaufe um unsere Linde und fährt zurück.</p>
+          <p>Dazwischen liegen elf Minuten Wendezeit und eine Beiz mit 38 Plätzen. Die meisten nehmen den nächsten. Oder den letzten.</p>
+        </div>
+        <div class="erste-halt" id="erste-halt">
+          <p class="halt-name">Kehrum, Wendeplatz</p>
+          <p class="halt-text">Aus dieser Schlaufe ist unser Zeichen geworden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="karte" id="karte" aria-labelledby="karte-titel">
+      <div class="karte-kopf">
+        <h2 id="karte-titel">Speisekarte</h2>
+        <p class="einleitung"><strong>Gültig ab 13.12.2026.</strong> Die Küche fährt nach Plan. Jedes Gericht hat eine Abfahrt, danach kommt es alle 30 Minuten wieder, bis die Pfanne leer ist. Wer früher bestellt, isst nicht früher.</p>
+      </div>
+      <figure class="karte-bild"><img src="./bilder/suppe.webp" width="1600" height="1067" loading="lazy" alt="Ein Teller Lauchsuppe mit Rahm auf einem alten Holztisch, daneben Brot, Löffel und ein kleines Bier."></figure>
+      <div class="plan">
+        <div class="filter" role="group" aria-label="Gerichte nach Zugang und Allergenen filtern">
+          <button type="button" data-filter="alles" aria-pressed="true">Alles fährt</button>
+          <button type="button" data-filter="vegetarisch" aria-pressed="false">vegetarisch</button>
+          <button type="button" data-filter="vegan" aria-pressed="false">vegan</button>
+          <button type="button" data-filter="Gluten" aria-pressed="false">ohne Gluten</button>
+          <button type="button" data-filter="Milch" aria-pressed="false">ohne Milch</button>
+          <button type="button" data-filter="Nüsse" aria-pressed="false">ohne Nüsse</button>
+        </div>
+        <p class="stand" id="stand" role="status">Zwölf Gerichte fahren.</p>
+        <table>
+          <caption class="nur-vorlesen">Speisekarte mit Servierzeit, Zugang, Allergenen und Preis in Franken</caption>
+          <thead><tr><th scope="col">Abfahrt</th><th scope="col">Gericht</th><th scope="col">Zugang</th><th scope="col">Enthält</th><th scope="col" class="preis">CHF</th></tr></thead>
+          <tbody>
+            <tr data-ab="1050" data-zugang="vegetarisch" data-enthaelt="Milch, Sellerie">
+              <td class="ab"><time datetime="17:30">17.30</time></td>
+              <th scope="row"><span class="gericht">Suppe Wendezeit</span> <span class="ueber">über Lauch, Kartoffel und Rahm</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegetarisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Milch, Sellerie</td>
+              <td class="preis"><span class="wert">9.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1065" data-zugang="vegetarisch" data-enthaelt="Gluten, Milch, Ei, Sulfite">
+              <td class="ab"><time datetime="17:45">17.45</time></td>
+              <th scope="row"><span class="gericht">Käseschnitte</span> <span class="ueber">über Ruchbrot, Weisswein und Spiegelei</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegetarisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Gluten, Milch, Ei, Sulfite</td>
+              <td class="preis"><span class="wert">19.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1080" data-zugang="vegetarisch" data-enthaelt="Gluten, Ei, Senf">
+              <td class="ab"><time datetime="18:00">18.00</time></td>
+              <th scope="row"><span class="gericht">Nüsslisalat</span> <span class="ueber">über Ei und Brotwürfel</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegetarisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Gluten, Ei, Senf</td>
+              <td class="preis"><span class="wert">13.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1095" data-zugang="mit Fleisch" data-enthaelt="Gluten, Milch, Sellerie">
+              <td class="ab"><time datetime="18:15">18.15</time></td>
+              <th scope="row"><span class="gericht">Hörnli mit Ghacktem</span> <span class="ueber">über Reibkäse und Apfelmus</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>mit Fleisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Gluten, Milch, Sellerie</td>
+              <td class="preis"><span class="wert">24.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1125" data-zugang="vegetarisch" data-enthaelt="Gluten, Milch">
+              <td class="ab"><time datetime="18:45">18.45</time></td>
+              <th scope="row"><span class="gericht">Älplermagronen</span> <span class="ueber">über Kartoffeln, Bergkäse und Zwiebeln</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegetarisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Gluten, Milch</td>
+              <td class="preis"><span class="wert">22.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1140" data-zugang="mit Fleisch" data-enthaelt="Gluten, Milch, Ei, Senf, Sellerie">
+              <td class="ab"><time datetime="19:00">19.00</time></td>
+              <th scope="row"><span class="gericht">Hackbraten</span> <span class="ueber">über Kartoffelstock und viel Sauce</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>mit Fleisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Gluten, Milch, Ei, Senf, Sellerie</td>
+              <td class="preis"><span class="wert">28.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1155" data-zugang="vegan" data-enthaelt="Nüsse">
+              <td class="ab"><time datetime="19:15">19.15</time></td>
+              <th scope="row"><span class="gericht">Randencarpaccio</span> <span class="ueber">über Baumnüsse, Apfel und Meerrettich</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegan</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Nüsse</td>
+              <td class="preis"><span class="wert">16.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1170" data-zugang="vegan" data-enthaelt="">
+              <td class="ab"><time datetime="19:30">19.30</time></td>
+              <th scope="row"><span class="gericht">Rösti mit Waldpilzen</span> <span class="ueber">über Thymian und Zwiebeln</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegan</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>keine Allergene</td>
+              <td class="preis"><span class="wert">23.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1200" data-zugang="vegan" data-enthaelt="Sellerie, Senf">
+              <td class="ab"><time datetime="20:00">20.00</time></td>
+              <th scope="row"><span class="gericht">Linseneintopf</span> <span class="ueber">über Rüebli, Sellerie und Senf</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegan</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Sellerie, Senf</td>
+              <td class="preis"><span class="wert">21.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1215" data-zugang="mit Fisch" data-enthaelt="Fisch, Milch, Nüsse">
+              <td class="ab"><time datetime="20:15">20.15</time></td>
+              <th scope="row"><span class="gericht">Forelle</span> <span class="ueber">über Butter, Mandeln und Salzkartoffeln</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>mit Fisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Fisch, Milch, Nüsse</td>
+              <td class="preis"><span class="wert">34.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1260" data-zugang="vegetarisch" data-enthaelt="Milch, Ei">
+              <td class="ab"><time datetime="21:00">21.00</time></td>
+              <th scope="row"><span class="gericht">Vermicelles</span> <span class="ueber">über Marroni, Rahm und Meringue</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegetarisch</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Milch, Ei</td>
+              <td class="preis"><span class="wert">11.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+            <tr data-ab="1290" data-zugang="vegan" data-enthaelt="Sulfite">
+              <td class="ab"><time datetime="21:30">21.30</time></td>
+              <th scope="row"><span class="gericht">Zwetschgen im Glas</span> <span class="ueber">über Zimt und Rotwein</span></th>
+              <td class="zugang"><span class="nur-klein">Zugang: </span>vegan</td>
+              <td class="enthaelt"><span class="nur-klein">Enthält: </span>Sulfite</td>
+              <td class="preis"><span class="wert">8.50</span><span class="ausfall" aria-hidden="true">fällt aus</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="durchgehend">
+          <h3>Fährt durchgehend</h3>
+          <dl>
+            <div><dt>Stange, 3 dl</dt><dd>4.90</dd></div>
+            <div><dt>Süssmost, 3 dl</dt><dd>4.50</dd></div>
+            <div><dt>Hauswein, 1 dl</dt><dd>6.50</dd></div>
+            <div><dt>Lindenblütentee vom Wendeplatz</dt><dd>4.20</dd></div>
+            <div><dt>Kafi Schlaufe mit Zwetschgenwasser</dt><dd>7.50</dd></div>
+          </dl>
+        </div>
+        <p class="klein">Preise in CHF, inklusive Mehrwertsteuer. Rind, Schwein und Forelle kommen aus der Schweiz. Verträgst du etwas nicht, sag es uns. Selim kocht um, meistens ohne Murren.</p>
+      </div>
+      <div class="zulieferer">
+        <div class="halt" data-halt="11">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Schattenweid</p>
+          <p class="halt-zeit">2 Minuten</p>
+          <p class="halt-text">Hier wachsen unsere Kartoffeln. Im Schatten, wie der Name sagt. Sie schmecken trotzdem.</p>
+        </div>
+        <div class="halt" data-halt="10">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Milchhüsli</p>
+          <p class="halt-zeit">5 Minuten</p>
+          <p class="halt-text">Rahm, Butter und Bergkäse steigen jeden Morgen um 6.11 zu.</p>
+        </div>
+        <div class="halt" data-halt="9">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Brauerei</p>
+          <p class="halt-zeit">8 Minuten</p>
+          <p class="halt-text">Das Bier fährt hinten mit. Es zahlt keinen Zuschlag.</p>
+        </div>
+        <div class="halt" data-halt="8">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Backhaus</p>
+          <p class="halt-zeit">11 Minuten</p>
+          <p class="halt-text">Ruchbrot, zweimal am Tag. Nachher riecht der ganze Bus danach.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stube" id="stube" aria-labelledby="stube-titel">
+      <i class="quer" data-quer aria-hidden="true"></i>
+      <div class="halt" data-halt="7">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Sägerei</p>
+          <p class="halt-zeit">14 Minuten</p>
+          <p class="halt-text">Aus diesem Holz sind die Tische. Das Astloch in Tisch 4 ist Absicht, sagt der Säger.</p>
+        </div>
+      <div class="stube-text">
+        <h2 id="stube-titel">Elf Tische, eine Eckbank, ein Klavier ohne das tiefe F.</h2>
+      </div>
+      <figure class="stube-bild"><img src="./bilder/stube.webp" width="2560" height="1707" loading="lazy" alt="Die leere Gaststube: Täfer aus Arvenholz, eine lange Eckbank, helle Holztische, ein altes Klavier, eine Lampe aus Milchglas und grüngrauer Nadelfilz am Boden."></figure>
+      <p class="stube-notiz">Der Nadelfilz liegt seit 1974. Er hat 52 Fasnachten überstanden und bleibt. An Tisch 3 sitzt du mit dem Rücken zum Fahrplan. Das ist der beste Platz.</p>
+    </section>
+
+    <section class="wirte" id="wirte" aria-labelledby="wirte-titel">
+      <figure class="wirte-bild">
+        <img src="./bilder/wirte.webp" width="1400" height="1751" loading="lazy" alt="Ruth Haltiner im dunkelblauen Mantel und Selim Kehrli mit grüner Schürze stehen unter der Laterne vor der Holztür der Beiz.">
+        <figcaption>Ruth Haltiner, 57, und Selim Kehrli, 59, vor ihrer Tür.</figcaption>
+      </figure>
+      <div class="wirte-text">
+        <h2 id="wirte-titel">Elf Minuten für einen Teller Suppe</h2>
+        <p class="gross">Ruth fuhr 19 Jahre lang den letzten Bus. In Kehrum hatte sie elf Minuten Wendezeit und Hunger. Selim stand in der Küche der Beiz und stellte ihr jeden Abend um 22.30 Uhr einen Teller Suppe ans Fenster.</p>
+        <p>2011 wurde die Beiz frei. Ruth gab den Busschlüssel ab und holte beim Notar den anderen. Seither kocht Selim für alle, und Ruth weiss bei jedem Gast, welchen Bus er nehmen muss.</p>
+        <p>Die Suppe steht noch auf der Karte. Sie heisst Wendezeit und kostet CHF 9.50.</p>
+        <div class="halt" data-halt="6">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Depot</p>
+          <p class="halt-zeit">17 Minuten</p>
+          <p class="halt-text">Hier liegt Ruths Busschlüssel, seit 2011. Den Takt hat sie behalten.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="aussicht" aria-label="Kiesgrube">
+      <img src="./bilder/aussicht.webp" width="2560" height="1097" loading="lazy" alt="Blick von der Kiesgrube ins verschneite Tal: Wälder, einzelne Höfe mit Licht, unten im Nebel das Städtchen, auf der Strasse fährt ein Wagen mit Scheinwerfern bergauf.">
+      <div class="halt" data-halt="5">
+        <span class="punkt" aria-hidden="true"></span>
+        <p class="halt-name">Kiesgrube</p>
+        <p class="halt-zeit">20 Minuten</p>
+        <p class="aussicht-satz">Hier steigt nie jemand ein. Der Bus hält trotzdem, wegen der Aussicht.</p>
+      </div>
+    </section>
+
+    <section class="tisch" id="tisch" aria-labelledby="tisch-titel">
+      <i class="quer" data-quer aria-hidden="true"></i>
+      <div class="halt" data-halt="4">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Schiessstand</p>
+          <p class="halt-zeit">23 Minuten</p>
+          <p class="halt-text">Samstags bis 16 Uhr. Danach haben alle Hunger.</p>
+        </div>
+      <div class="tisch-kopf">
+        <h2 id="tisch-titel">Halt auf Verlangen</h2>
+        <p>Sag uns, mit welchem Bus du kommst. Dann steht der Tisch bereit, wenn die Tür aufgeht. Hier kannst du eine Reservation für bis zu acht Personen ausprobieren. Alle Angaben bleiben auf deinem Gerät.</p>
+      </div>
+      <form class="bestellung" id="bestellung" autocomplete="off" novalidate>
+        <fieldset><legend>Tag</legend><div class="wahl" id="tage"><p class="ohne-js">Um die Reservation auszuprobieren, brauchst du JavaScript.</p></div></fieldset>
+        <fieldset><legend>Ankunft in Kehrum</legend><div class="wahl" id="busse"></div><p class="hilfe" id="abfahrt"></p></fieldset>
+        <div class="reihe">
+          <fieldset class="personen"><legend>Personen</legend><div class="zaehler"><button type="button" id="weniger" aria-label="Eine Person weniger">−</button><output id="anzahl" aria-live="polite">2</output><button type="button" id="mehr" aria-label="Eine Person mehr">+</button></div></fieldset>
+          <p class="feld"><label for="name">Auf welchen Namen</label><input id="name" name="name" type="text" autocomplete="off" maxlength="40" aria-describedby="fehler"><span class="fehler" id="fehler" role="alert"></span></p>
+        </div>
+      </form>
+      <div class="pult">
+        <canvas class="anzeige" id="anzeige-tisch" role="img" aria-label="Kleine Anzeige mit deiner Wahl"></canvas>
+        <p class="pult-hinweis">Kehrum ist erfunden, hier wird nichts reserviert.</p>
+        <button class="stopp" type="submit" form="bestellung"><span class="stopp-teller"><span class="stopp-wort">Halt</span><svg class="stopp-punkte" viewBox="0 0 74 16" aria-hidden="true"><path d="M3 3h0M3 8h0M9 8h0M23 3h0M43 3h0M43 8h0M43 13h0M66 3h0M60 8h0M66 8h0M60 13h0"/></svg></span><span class="stopp-text">Drücken und reservieren</span></button>
+        <p class="antwort" id="antwort" role="status"></p>
+      </div>
+    </section>
+
+    <section class="dienstag" id="dienstag" aria-labelledby="dienstag-titel">
+      <div class="dienstag-halt">
+        <div class="dienstag-bild">
+          <picture><source media="(max-aspect-ratio:78/100)" srcset="../../arbeiten/endstation/bilder/start-hoch-780.webp 780w, ../../src/bilder/effekte/abend-start-hoch.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="../../src/bilder/effekte/abend-start-breit.webp" width="1920" height="1080" loading="lazy" alt="Die Beiz am verschneiten Wendeplatz, in der Mitte die kahle Linde, dahinter die Berge."></picture>
+          <div class="dienstag-kopf" data-himmel>
+            <h2 id="dienstag-titel">Ein Dienstag bei uns</h2>
+            <p class="dienstag-uhr"><b>1</b><b>6</b><b>.</b><b>5</b><b>2</b></p>
+            <p class="dienstag-satz">Offen ist seit vier. Die&nbsp;Sonne steht noch über dem Grat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zeiten" id="zeiten" aria-labelledby="zeiten-titel">
+      <i class="quer" data-quer aria-hidden="true"></i>
+      <div class="zeiten-kopf">
+        <h2 id="zeiten-titel">Wir schliessen, wenn der letzte Bus fährt.</h2>
+        <p class="jetzt" id="jetzt"></p>
+      </div>
+      <table class="tafel">
+        <caption class="nur-vorlesen">Öffnungszeiten und letzter Bus nach Wochentag</caption>
+        <thead><tr><th scope="col">Tag</th><th scope="col">Offen</th><th scope="col">Letzter Bus</th></tr></thead>
+        <tbody>
+          <tr data-tage="1"><th scope="row">Montag</th><td>Ruhetag<span class="nur-gross">. Der Bus fährt, wir haben zu.</span></td><td>22.41</td></tr>
+          <tr data-tage="2,3,4"><th scope="row">Dienstag bis Donnerstag</th><td>ab 16.00</td><td>22.41</td></tr>
+          <tr data-tage="5,6"><th scope="row">Freitag und Samstag</th><td>ab 16.00</td><td>00.11</td></tr>
+          <tr data-tage="0"><th scope="row">Sonntag</th><td>ab 11.00</td><td>21.41</td></tr>
+        </tbody>
+      </table>
+      <div class="zimmer" id="zimmer">
+        <figure><img src="./bilder/zimmer.webp" width="1100" height="1100" loading="lazy" alt="Zwei erleuchtete Fenster im oberen Stock, darunter die dunkle Fassade mit grünen Läden."></figure>
+        <div>
+          <h3>Letzten Bus verpasst</h3>
+          <p>Über der Stube liegen zwei Zimmer. CHF 95 pro Person, Frühstück und Zahnbürste inbegriffen. Zimmer 2 hat Morgensonne, Zimmer 1 hat Ruths alten Wecker. Absichtlich verpassen gilt auch.</p>
+        </div>
+      </div>
+      <div class="anreise" id="anreise">
+        <h3>So kommst du zu uns</h3>
+        <p>Linie 12 ab Bahnhof, Kante D, immer um .29 und .59. Nach 31 Minuten bist du da. Du kannst unterwegs einschlafen, weiter als bis zu uns fährt er ja nicht.</p>
+        <p>Mit dem Auto geht es auch. Es gibt vier Parkplätze und keinen guten Grund.</p>
+      </div>
+      <div class="halt" data-halt="3">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Berufsschule</p>
+          <p class="halt-zeit">26 Minuten</p>
+          <p class="halt-text">Hier steigt unsere Lernende ein, meistens knapp.</p>
+        </div>
+      <div class="halt" data-halt="2">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Hallenbad</p>
+          <p class="halt-zeit">29 Minuten</p>
+          <p class="halt-text">Ab hier riecht der Bus nach Chlor. Die Suppe hilft gegen nasse Haare.</p>
+        </div>
+    </section>
+
+    <footer class="fuss" id="fuss">
+      <div class="halt" data-halt="1">
+          <span class="punkt" aria-hidden="true"></span>
+          <p class="halt-name">Bahnhof, Kante D</p>
+          <p class="halt-zeit">31 Minuten</p>
+          <p class="halt-text">Anschluss an den Rest der Welt.</p>
+        </div>
+      <address>Endstation<br>Ruth Haltiner und Selim Kehrli<br>Wendeplatz 1, 0000 Kehrum<br>Freier Entwurf von FSCHR X</address>
+      <div class="fuss-ende">
+        <p>Kehrum gibt es nicht, die Linie 12 auch nicht. Die Beiz, die Wirte und der Fahrplan sind erfunden. Die Fotos hat eine KI erzeugt, die Menschen darauf gibt es nicht.</p>
+        <p class="fuss-wege"><a href="../../endstation/">Zurück zum Projekt</a> <a href="../../">Startseite von FSCHR X</a> <button type="button" data-bewegung hidden>Bewegung anhalten</button></p>
+        <p><a class="knopf still" href="#oben">Nochmals einsteigen</a></p>
+      </div>
+      <svg class="fuss-marke" id="fuss-marke" viewBox="-32 -11 686 119" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="endstation">
+        <use href="#marke-zug" class="zug"/><path class="dach" d="M287.1 19H446.1" pathLength="100"/><circle class="licht" cx="474.3" cy="18" r="8.6" stroke="none"/>
+      </svg>
+    </footer>
+
+    <svg class="linie" id="linie" aria-hidden="true"><path class="bahn" fill="none"/></svg>
+    <span class="wagen" id="wagen" aria-hidden="true"></span>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <nav aria-label="Zum Studio"><a class="fx-rueck" aria-label="Entwurf verlassen und zurück zu FSCHR X" href="../../endstation/"><svg viewBox="0 0 560 560" aria-hidden="true"><g><path d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/></g></svg><span class="fx-text">Zurück<span class="fx-mehr"> zu FSCHR X</span></span></a></nav>
+</body>
+</html>

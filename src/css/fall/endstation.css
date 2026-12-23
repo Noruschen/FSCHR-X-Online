@@ -1,0 +1,164 @@
+/* Endstation auf der Projektseite: oben wird es beim Scrollen Abend, weiter unten fährt der Bus den Schriftzug ab */
+
+
+/* ---- Tag und Nacht der ganzen Seite ---- */
+/* --es-n: 0 Tag, 1 Nacht. Leiste, Bühne und Zeile folgen der Uhr (--abend vom Motor), die Seite darunter stellt src/js/fall/endstation.js.
+   Am Tag gilt der Grund des Studios, zur blauen Stunde hellt er auf, nachts ist er nachtblau. Beginnt der Tag hell, kippt die Schrift in der Mitte. So bleibt sie über den ganzen Abend mit 4.5 zu 1 lesbar. */
+@property --es-n{syntax:"<number>";inherits:true;initial-value:0}
+:root{--es-tag:var(--grund);--es-wort:var(--schrift)}
+.fall--endstation,.fall--endstation .leiste,.es-strecke{--grund:color-mix(in oklab,color-mix(in oklab,var(--es-tag),#101f3f calc(var(--es-n)*100%)),#4a70c8 calc(var(--es-n)*(1 - var(--es-n))*160%));--schrift:color-mix(in oklab,var(--es-wort),#fff calc(clamp(0,(var(--es-n) - .5)*999,1)*100%));background:var(--grund);color:var(--schrift)}
+.fall--endstation .leiste,.es-strecke{--es-n:var(--abend,0)}
+.es-morgen .leiste{--es-n:0}
+.es-wandel,.es-wandel .leiste{transition:--es-n 900ms var(--hin)}
+.es-wandel .knopf{transition:none}
+/* Der Fuss bleibt beim Grund des Studios, seine Forelle liest ihn als feste Zahl */
+.fall--endstation .fuss{--grund:var(--es-tag);--schrift:var(--es-wort);background:var(--grund);color:var(--schrift)}
+@media print{.fall--endstation,.fall--endstation .leiste,.es-strecke{--grund:#fff;--schrift:#1d1d1b}}
+
+/* ---- Strecke ---- */
+/* Bühne und Zeile kleben zusammen unter der Leiste. Ohne Bewegung, in niedrigen Fenstern und ohne WebGL ist die Strecke genau einen Bildschirm hoch */
+.es-halt{height:calc(100svh - 64px);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.es-halt>.fx{height:auto;min-height:0}
+@media screen and (scripting:enabled) and (min-height:504px){
+  html:not(.ruhig) .es-strecke:not(.es-starr){height:calc(360svh - 64px)}
+  html:not(.ruhig) .es-strecke:not(.es-starr)>.es-halt{position:sticky;top:64px}
+}
+
+/* ---- Bühne ---- */
+.fx-endstation{--schrift:#0a1330;--linie:#b8660c;--gross:clamp(38px,min(6.7cqw,12.2cqh),150px);container:es/size;background:#9aabc6;color:var(--schrift);font:420 20px/1.4 var(--mix-sans),"ES Ersatz","Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+.fx-endstation.dunkel{--schrift:#fff;--linie:#f0a94f}
+.es-bild img,.fx-endstation>canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:94% 12%}
+.fx-endstation>canvas{opacity:0;transition:opacity 600ms var(--rein)}.fx-endstation.an>canvas{opacity:1}
+.es-kopf,.es-himmel{position:relative;z-index:1;color:var(--schrift);transition:color 260ms linear}
+.fx-endstation :focus-visible{outline-color:currentColor;outline-offset:3px;box-shadow:none;border-radius:5px}
+.es-kopf{display:flex;align-items:center;justify-content:space-between;height:clamp(58px,10cqh,86px);padding:0 var(--rand)}
+.es-marke{margin-left:-6px;padding:10px 6px}.es-marke svg{height:clamp(30px,4.4cqh,40px);width:auto;aspect-ratio:686/119}
+.es-marke circle{fill:var(--linie);transition:fill 260ms linear}
+
+/* Schrift steht nur im Himmel. Der Motor hält ihn bis zur Unterkante dieses Blocks ruhig */
+.es-himmel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2cqw,32px);padding:clamp(4px,1.2cqh,18px) var(--rand) 0}
+.es-titel{grid-column:1/10}.es-zeit{grid-column:10/13}
+.es-gross{font-size:var(--gross);font-weight:720;line-height:.88;letter-spacing:-.03em}
+/* Ziffern in gleich breiten Zellen: Die Uhr läuft, ohne zu zittern */
+.es-uhr{display:flex}.es-uhr b{font-weight:inherit;width:.545em;text-align:center;margin-left:-.02em}.es-uhr b:nth-of-type(3){width:.25em}.es-uhr b:first-of-type{margin-left:-.05em}
+.es-satz,.es-geschieht{margin-top:clamp(7px,1.6cqh,18px);font-size:clamp(17px,min(1.55cqw,2.75cqh),28px);line-height:1.28;font-weight:480}
+.es-geschieht{min-height:2.56em;text-wrap:balance;transition:opacity 160ms linear}.es-geschieht.weg{opacity:0}
+
+/* ---- Zeile: der Abend als Buslinie ---- */
+.es-leg .fall__tu{flex:none}.es-linie{flex:1 1 0;margin-inline:clamp(12px,2vw,36px)}
+@media (max-width:1599px){.es-leg .es-tu>span{display:none}}
+.es-leg [hidden]{display:none}
+.es-tu b,.es-tu span{display:block;white-space:nowrap}.es-tu i{font-style:normal}
+.es-linie{--dot:18px;--bus:52px;position:relative;height:44px;padding-top:1px;font-family:var(--mix-sans),"ES Ersatz","Helvetica Neue",Arial,sans-serif;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.es-linie ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto}
+.es-linie li{position:relative;font-size:17px;line-height:20px;font-weight:540;white-space:nowrap}
+.es-linie li:not(:last-child)::before,.es-linie li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--dot)/2);top:calc(var(--dot)/2 - 3.5px);width:100%;height:7px;background:color-mix(in oklab,var(--schrift) 22%,var(--grund))}
+.es-linie li:not(:last-child)::after{background:var(--spur);transform:scaleX(var(--teil,0));transform-origin:0 50%}
+/* Die gefahrene Strecke hält Abstand zur Helligkeit des Grunds, sonst verschwindet sie in der Dämmerung: auf Hell dunkler, auf Dunkel heller */
+.es-linie{--spur:oklch(from var(--grund) calc(l - .35*clamp(0,(l - .55)*999,1) + clamp(0,(.55 - l)*999,1)*min(.5,.79 - l)) .133 70)}
+.es-linie i{position:relative;z-index:1;display:block;width:var(--dot);height:var(--dot);margin-bottom:4px;border-radius:50%;border:4.5px solid var(--schrift);background:var(--grund)}
+.es-linie .war i{background:var(--spur)}
+.es-linie time{display:none;font-variant-numeric:tabular-nums}
+.es-bus{position:absolute;z-index:2;left:calc(var(--dot)/2 - var(--bus)/2);top:-4px;width:var(--bus);aspect-ratio:50/27;border-radius:8px;will-change:transform;cursor:grab}
+.es-bus svg{display:block;width:100%;overflow:visible;fill:var(--schrift);stroke:var(--grund);stroke-width:5;paint-order:stroke}
+.es-bus .es-fenster{fill:var(--grund);stroke:none}.es-bus .es-rad{stroke-width:2.6}
+.dunkel .es-bus .es-fenster{fill:#d98a22}
+.es-regler{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.es-regler:focus-visible+.es-bus{outline:3px solid var(--schrift);outline-offset:1px}
+.es-zieht,.es-zieht *{cursor:grabbing!important}
+.es-starr :is(.es-linie,[data-bewegung]){display:none}
+html:not(.es-da) .es-linie{pointer-events:none}
+@media (scripting:none){.es-tu,.es-linie,.es-mass{visibility:hidden}.es-fahrt{cursor:auto}}
+
+@media (max-width:1239px){.es-linie span{display:none}.es-linie time{display:block}}
+@media (max-width:899px){
+  .es-leg{flex-wrap:wrap;gap:8px;padding-block:12px 9px}.es-leg .fall__tu{flex:1 1 0}
+  .es-linie{flex:1 0 100%;order:-1;margin-inline:0}
+  /* Steht «Nacht zeigen» daneben, genügt die kurze Fassung */
+  .es-leg:has(.es-wahl:not([hidden])) .wer-lang{display:none}.es-leg:has(.es-wahl:not([hidden])) .wer-kurz{display:inline}
+  .es-tu b{white-space:normal}.es-tu i{display:inline-block}
+}
+@media (min-width:640px) and (max-width:899px){.es-linie span{display:block}.es-linie time{display:none}}
+@media (max-width:620px){.es-linie{--bus:46px}.es-linie li{font-size:15px}.es-bus{top:-3px}}
+@media (max-width:379px){.es-linie li:nth-child(even) time{display:none}}
+@media (max-aspect-ratio:78/100){
+  .fx-endstation{--gross:clamp(38px,min(13.5cqw,9.8cqh),120px)}
+  .es-bild img,.fx-endstation>canvas{object-position:62% 22%}
+  .es-himmel{padding-top:4px}.es-titel,.es-zeit{grid-column:1/13}
+  .es-satz{max-width:22em}
+  .es-zeit{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;margin-top:clamp(8px,2.2cqh,26px)}
+  .es-geschieht{margin:0;font-size:clamp(16px,2.6cqh,26px);line-height:1.2;min-height:2.4em;display:grid;align-items:center}
+}
+/* Je breiter die Bühne, desto weniger Bild hat in der Höhe Platz. Der Ausschnitt rückt darum nach unten: Linde und Runde des Busses bleiben immer ganz zu sehen.
+   Auf kleinen Handys weicht dafür die zweite Zeile unter dem Titel, auf ganz kleinen auch die erste */
+@media (max-aspect-ratio:78/100){
+  @container es (min-aspect-ratio:72/100){.es-bild img,.fx-endstation>canvas{object-position:62% 34%}}
+  @container es (min-aspect-ratio:83/100){.es-bild img,.fx-endstation>canvas{object-position:62% 44%}}
+  @container es (min-aspect-ratio:92/100){.es-bild img,.fx-endstation>canvas{object-position:62% 48%}}
+  @container es (max-height:600px) or (max-width:350px){.es-satz span{display:none}}
+  @container es (max-height:430px) or (max-width:350px){.es-geschieht{font-size:16px;line-height:1.18}}
+  @container es (max-height:400px){.es-kopf{height:52px}.es-himmel{padding-top:0}.es-satz{display:none}.es-zeit{margin-top:6px}}
+  /* Tablet hochkant: Titel und Uhr stehen nebeneinander */
+  @container es (min-width:500px){
+    .es-himmel{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,5cqw,64px);padding-top:clamp(4px,1.2cqh,18px)}
+    .es-titel,.es-zeit{grid-column:auto}.es-zeit{display:block;margin:0}
+    .es-gross{font-size:clamp(40px,min(8.4cqw,7.6cqh),104px);white-space:nowrap}
+    .es-satz,.es-geschieht{margin-top:clamp(7px,1.6cqh,18px);font-size:clamp(17px,2.4cqw,26px);line-height:1.28}.es-satz span{display:inline}
+    .es-geschieht{display:block;min-height:2.56em}
+  }
+  @container es (min-width:500px) and (min-aspect-ratio:72/100){.es-bild img,.fx-endstation>canvas{object-position:62% 40%}}
+  @container es (min-width:500px) and (min-aspect-ratio:80/100){.es-bild img,.fx-endstation>canvas{object-position:62% 48%}}
+  @container es (min-width:500px) and (min-aspect-ratio:88/100){.es-bild img,.fx-endstation>canvas{object-position:62% 54%}}
+}
+/* Handy quer und stark vergrösserte Ansicht: ein Bildschirm mit einer Zeile Titel, der Uhr und dem, was gerade geschieht */
+@media (max-height:503px){
+  .fx-endstation{--gross:clamp(28px,min(5.4cqw,16.4cqh),62px)}
+  .es-kopf{height:46px}.es-marke svg{height:27px}
+  .es-gross br,.es-satz{display:none}
+  .es-himmel{padding-top:0}.es-zeit{display:contents}.es-titel{grid-column:1/10}.es-uhr{grid-column:10/13;grid-row:1}
+  .es-geschieht{grid-column:1/13;grid-row:2;max-width:17em;margin-top:3px;font-size:16px;line-height:1.2;min-height:0}
+}
+/* Bei vierfacher Vergrösserung bliebe von der Bühne sonst nur ein Streifen */
+@media (max-height:503px) and (max-width:399px){.es-halt{min-height:336px}}
+@media (max-height:503px) and (max-width:399px) and (min-aspect-ratio:78/100){.es-geschieht{display:none}}
+@media (max-height:503px) and (min-aspect-ratio:2/1){.es-bild img,.fx-endstation>canvas{object-position:94% 33%}}
+/* Der Himmel ist hier nur drei Zeilen hoch: Die Uhr nimmt im Kopf den Platz des Menüs ein, der Satz bricht nicht um. Sonst läge beides auf Fels und Wald */
+@media (max-height:503px) and (min-width:400px){.es-geschieht{max-width:none;white-space:nowrap}}
+@media (max-height:503px) and (min-width:560px){
+  .es-titel{grid-column:1/13}
+  .es-uhr{position:absolute;top:calc(-23px - .44em);right:var(--rand);font-size:min(var(--gross),42px)}
+}
+@media (max-height:503px) and (min-width:640px){
+  .es-leg{flex-wrap:nowrap;padding-block:9px}.es-leg .fall__tu{flex:none}.es-linie{flex:1 1 0;order:0;margin-inline:clamp(10px,2vw,30px)}
+  .es-leg :is(.wer-lang,.fall__ab i){display:none}.es-leg .wer-kurz{display:inline}.fall__leg.es-leg .fall__ab{padding-inline:.7em;gap:.4em}
+}
+@media (max-height:503px) and (min-width:640px) and (max-width:899px){.es-linie span{display:none}.es-linie time{display:block}}
+@media (max-height:503px) and (min-width:640px) and (max-width:899px){.es-linie li:not(:first-child,:last-child) time{display:none}}
+
+/* ---- Logo: der Bus fährt den Schriftzug ab ---- */
+/* Ruhend steht das fertige Logo da. Unterwegs zeigt ein feiner Draht die ganze Strecke, dick ist nur, was der Bus schon gefahren ist */
+.es-logo{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center}
+.es-fahrt{position:relative;width:100%;padding:clamp(56px,8vw,128px) 0 clamp(48px,6.4vw,104px);cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.fall__marke .es-fahrt svg{display:block;width:100%;max-height:none;overflow:visible;pointer-events:none}
+.es-weg{stroke-opacity:.5;transition:opacity 420ms linear}
+.fertig .es-weg{opacity:0}
+.es-lampe{fill:#f6bd72;transition:fill-opacity 120ms linear}
+.es-fahrt:not(.licht,.fertig) .es-lampe{fill-opacity:0}
+.es-schein{opacity:0}
+.licht .es-schein{animation:es-an 1500ms linear}
+@keyframes es-an{0%{opacity:0}5%{opacity:.9}9%{opacity:.1}15%{opacity:.8}20%{opacity:.35}28%,60%{opacity:1}100%{opacity:0}}
+.es-e{stroke:#f0a94f;opacity:0;transition:opacity 120ms linear}.fertig .es-e{transition-duration:900ms}
+.es-zeichen .es-e{opacity:1;transition-duration:180ms}
+.es-kegel{opacity:0;transition:opacity 130ms linear}.es-kegel.an{opacity:1}
+/* Die Teile des Zeichens stehen angeschrieben, sobald der Bus sie gefahren hat, und verschwinden mit der Ankunft wieder */
+.es-sagt{position:absolute;inset:clamp(56px,8vw,128px) 0 clamp(48px,6.4vw,104px);font-size:clamp(.9375rem,1.3vw,1.25rem);line-height:1.2;font-weight:640;pointer-events:none}
+.es-sagt span{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);white-space:nowrap;opacity:0;transition:opacity 500ms linear}
+.es-sagt span.da{opacity:1;transition-duration:160ms}
+.es-sagt span:nth-child(2){translate:-50% -100%}.es-sagt span:nth-child(3){translate:0 -50%}
+.es-ring{fill:none;stroke:currentColor;stroke-width:3;opacity:0}
+.es-fahrt .es-regler:focus-visible~svg .es-ring{opacity:1}
+.es-mass{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:var(--klein)}
+.es-mass .knopf{min-height:44px;font-size:1rem;padding-inline:1.1em}.es-mass [hidden]{display:none}
+@media (max-width:820px){.fall__marke.es-logo{min-height:0;padding:0 0 32px}.es-fahrt{padding-block:72px 56px}.es-sagt{inset-block:72px 56px}.es-sagt span:nth-child(3){top:12.5%}}
+/* Auf Papier: die Bühne ohne Scrollstrecke, das Logo fertig geschrieben und ohne Bedienung */
+@media print{.es-halt{height:auto}.es-mass,.es-sagt,.es-weg,.es-kegel{display:none!important}.es-fahrt :is(#es-zug,.es-dach){stroke-dasharray:none!important;opacity:1!important}.es-fahrt .es-lampe{fill-opacity:1!important}}

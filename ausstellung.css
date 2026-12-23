@@ -1,0 +1,134 @@
+/* Case studies use the same navigation, type and margin as the studio.
+   The day-night sequence measures its sticky edge from this 64px bar. */
+:root{--rand:var(--pad);--es-tag:#0c1111;--es-wort:#faf8f4;--randfarbe:#0c1111;--x:0;--y:0;--leg:76px;scroll-padding-top:78px}
+body.fall{--paper:#0c1111;--accent:var(--kupfer);background:var(--grund);color:var(--schrift)}
+.fall header.leiste{
+ position:sticky;top:0;z-index:10;min-height:0;height:64px;padding:0 var(--pad);margin:0;
+ background:var(--grund);color:var(--schrift);font-size:clamp(.92rem,1.08vw,1.15rem)
+}
+.fall header .logo{width:clamp(128px,11vw,182px)}
+.fall .skip{z-index:30}
+.fall .projekt{padding-inline:0}
+.fall .projekttext,.fall .weiter{margin-inline:var(--pad)}
+.fall .auftreten{overflow:visible}
+.fall .projekttext>.anfang{padding-block:clamp(46px,6vw,114px) clamp(26px,3.5vw,62px)}
+.fall .projectintro{align-items:start;margin-block:0 clamp(34px,4.5vw,96px)}
+.fall .projectintro p,.projektblick-text p{font-size:clamp(1.1rem,1.55vw,1.96rem);line-height:1.46;letter-spacing:-.028em;text-wrap:pretty}
+.fall .projekttext .projectintro h2{max-width:17ch}
+.fall .projectintro>h2,.fall .projektblick h2{margin:0;color:var(--kupfer)}
+.fall .projekttext h1{font-size:clamp(2.45rem,7vw,10rem);letter-spacing:-.075em}
+.fall .projectintro .cta{margin-top:1.5em}
+.fall figcaption{color:var(--warm)}
+.fall .muster img,.auftritt img{width:100%}
+.fall .muster a{display:block}
+.fall .muster img,.fall .auftritt img{background:#142729}
+.fall .muster,.fall .entstehung,.fall .projektblick{margin-bottom:var(--space)}
+.fall .entstehung h2{color:var(--kupfer)}
+.fall__marke{min-height:32vw;display:grid;align-items:center;position:relative;padding:clamp(42px,6vw,114px);isolation:isolate}
+.fall__marke.fi-marke{background:radial-gradient(ellipse at 32% 42%,#2f4555,#111f2a 84%);--pt:#ffc67a}
+.fall__marke.es-logo{color:#172d56;background:#f5b84e;--schrift:#14274b;--grund:#f5b84e;overflow:hidden}
+.fall .projektblick{display:grid;grid-template-columns:1.28fr .8fr .9fr;align-items:center;gap:3vw}
+.projektblick-text{padding-right:1.4vw}
+.fall .projektblick p{margin:1.5em 0}
+.mobilbild img,.mini-film video{width:100%;height:auto;display:block;background:#13202a}
+.projektblick .mini-film video{aspect-ratio:9/16;object-fit:cover}
+.auftritt .zugaben{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin-bottom:2vw}
+.auftritt .zugaben img{height:100%;object-fit:cover}
+.abschluss{display:flex;align-items:center;gap:32px;margin-block:clamp(48px,6vw,105px);flex-wrap:wrap}
+.fall .knopf{display:inline-flex;position:relative;align-items:center;justify-content:center;gap:.75em;font-weight:560;border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:3em;white-space:nowrap}
+.fall .knopf:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.fall .fall__leg p{margin:0;letter-spacing:-.02em}
+.fall .fall__wer{margin:0 0 2px}
+.fall .fx p{max-width:none}
+.fall .fx{overflow:hidden}
+.fall .fx svg{display:block}
+.fall :where(ol,ul){list-style:none;margin:0;padding:0}
+.fall .unsichtbar{position:absolute;left:1px;top:1px;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Beim Zurückgehen setzt WebKit die Scrollposition schon vor der Initialisierung
+   des Schleifrads. Seine Zeile und der Abstand gehören von Anfang an ins Raster. */
+@media screen and (scripting:enabled){
+ .fall .fi-regler[hidden]{display:grid!important;visibility:hidden}
+}
+.fall .fi-regler{--pt:#ffd18b}
+.fall .fi-regler p{margin:0}
+.fall .es-leg .es-linie .es-regler{touch-action:pan-y}
+.fall .es-gross{letter-spacing:-.063em}
+.fall .es-satz,.fall .es-geschieht{letter-spacing:-.021em}
+.fall .es-himmel p+p{margin-top:.64em}
+.fall .es-uhr b{letter-spacing:-.062em}
+.fall .es-zeit p{text-align:right}
+.fall .es-sagt,.fall .es-logo button{color:#14274b}
+.fall .es-himmel .es-geschieht{font-weight:540}
+@media(max-width:900px){
+ .fall .projektblick{grid-template-columns:1fr 1.125fr;gap:4vw}
+ .projektblick-text{grid-column:1/-1;margin-bottom:12px}
+ .projektblick-text p{margin:1em 0}
+ .fall__marke{padding:6vw}
+ .fall .fall__leg{font-size:.95rem}
+}
+@media(max-width:760px){
+ .fall header .logo{width:clamp(71px,20vw,118px)}
+ .fall .projekttext h1{font-size:clamp(2.02rem,8.2vw,3.5rem)}
+ .fall .projectintro p,.fall .projektblick p{font-size:1.07rem}
+ .fall .projectintro .cta{margin-top:1.15em}
+ .fall .projectintro{grid-template-columns:minmax(0,1fr);gap:18px}
+ .fall .projectintro h2{font-size:clamp(1.86rem,7.3vw,3.6rem);max-width:19ch}
+ .fall .fall__marke.fi-marke{padding:42px 5vw 28px}
+ .fall .fall__marke .fi-stein{width:min(68%,42svh)}
+ .fall .fall__marke .fi-name{width:43%;max-width:210px}
+ .fall .fall__marke.es-logo{padding:0 6vw 14px}
+ .fall .fall__wer{font-size:.82rem}
+ .fall .abschluss{gap:1em 1.4em}
+ .fall .abschluss a{min-height:44px;display:flex;align-items:center}
+ .auftritt .zugaben{grid-template-columns:100%;margin-bottom:4vw;gap:4vw}
+}
+@media(max-width:365px){
+ .fall header .logo{width:17.5vw}
+ .fall .fall__leg{font-size:.87rem}
+ .fall .fall__wer{font-size:.765rem}
+ .fall .anfang{gap:.6em}
+ .fall .anfang .line{font-size:.82rem}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .fall .fi-text{gap:8px;padding-top:15px}
+ .fall .fi-wort{width:26cqh}
+ .fall .fi-text p{font-size:1rem}
+ .fall .fi-text .fi-gross{font-size:1.28rem!important}
+ .fall .fi-knopf{min-height:44px;font-size:.98rem;padding:7px 15px}
+ .fall .fi-hinweis{display:none}
+}
+@media(max-height:503px){
+ .fall .fx-firn{min-height:239px}
+ .fall .fx-firn .frei{width:min(45vw,458px)}
+ .fall .fx-firn .fi-gross{font-size:1.35rem!important}
+}
+@media(max-height:503px) and (min-width:640px) and (max-width:830px){
+ .fall .es-leg .fall__tu{display:none}
+ .fall .es-leg .es-linie{margin-inline:12px 18px;min-width:0}
+}
+@media(max-width:639px) and (max-height:503px){
+ .fall .es-leg .fall__tu{display:none}
+ .fall .es-leg .es-wahl{margin-right:auto}
+}
+@media(scripting:none){
+ .fall .fall__halt,.fall .es-linie,.fall .fi-knopf[data-brechen],.fall .fall__tu p:not(.fall__wer){display:none}
+ .fall .es-strecke{height:auto}
+}
+
+/* Der ruhige Modus braucht Platz für die direkte Wahl von Tag und Nacht. */
+.fall .es-starr .fall__halt{display:none}
+@media(max-width:540px){
+ .fall .es-leg:has(.es-wahl:not([hidden])) .fall__tu{display:none}
+ .fall .es-leg .es-wahl{margin-right:auto}
+ .fall .es-leg .es-wahl,.fall .es-leg .fall__ab{font-size:.94rem}
+}
+@media(min-width:375px) and (max-width:540px){
+ .fall .es-leg:has(.es-wahl:not([hidden])) .fall__ab i{
+  position:static;overflow:visible;clip-path:none;width:auto;height:auto
+ }
+}
+@media(max-aspect-ratio:78/100) and (max-width:499px){
+ .fall .es-kopf{height:clamp(52px,9.1cqh,61px)}
+ .fall .es-himmel .es-zeit{margin-top:clamp(6px,1.4cqh,12px)}
+ .fall .es-himmel .es-geschieht{margin-top:0}
+}

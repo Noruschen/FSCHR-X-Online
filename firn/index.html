@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de-CH" data-page="firn"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Firn · FSCHR X</title>
+ <meta name="description" content="Eine Goldschmiede in einem erfundenen Bergdorf. Unter dem Eis wartet ein Diamantring."><meta name="theme-color" content="#0d0c0b">
+ <link rel="canonical" href="https://fschrx.ch/firn/">
+ <meta property="og:title" content="Firn · FSCHR X">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="https://fschrx.ch/firn/">
+ <meta property="og:image" content="https://fschrx.ch/bilder/karten.webp">
+ <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
+ <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
+ <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
+ <link rel="stylesheet" href="../basis.css?v=e1b09c7"><link rel="stylesheet" href="../studio.css?v=e1b09c7">
+ <link rel="stylesheet" href="../mix.css?v=e1b09c7">
+ 
+ <link rel="stylesheet" href="../src/css/buehne.css"><link rel="stylesheet" href="../src/css/fall/firn.css"><link rel="stylesheet" href="../ausstellung.css">
+ <script type="module" src="../src/js/fall/firn.js"></script>
+ <script type="module" src="../mix.js"></script>
+ <script>// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+ const root=document.documentElement
+ function key(address){
+  if(!address)return ''
+  const last=new URL(address).pathname.split('/').filter(Boolean).at(-1)
+  return [...document.querySelectorAll('[data-cover]')].some(el=>el.dataset.cover===last)?last:''
+ }
+ function prepare(event){
+  const vt=event.viewTransition
+  if(!vt)return
+  vt.ready.catch(()=>{})
+  vt.updateCallbackDone?.catch(()=>{})
+  if(reduced.matches){vt.skipTransition();return}
+  const nav=event.activation||window.navigation?.activation
+  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
+  const from=key(nav?.from?.url),to=key(nav?.entry?.url)
+  const before=event.type==='pageswap'
+  const index=root.dataset.page==='index'
+  let image
+  const page=root.dataset.page
+  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+   image=document.querySelector('.poster')
+  }else if(index){
+   const project=before?to:from
+   if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
+  }else if(document.querySelector('.keyimage [data-cover]')){
+   const adjacent=before?to:from
+   // On history traversal the other end may be the next-work preview again.
+   const preview=adjacent&&document.querySelector('.weiter [data-cover="'+adjacent+'"]')
+   image=preview||document.querySelector('.keyimage [data-cover]')
+  }
+  if(image){
+   const bounds=image.getBoundingClientRect()
+   if(bounds.bottom<0||bounds.top>=innerHeight)image=null
+  }
+  if(image){
+   image.style.viewTransitionName='arbeit'
+   // Only the incoming, still undecoded photo may hold the last frame.
+   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   if(!before&&img&&!img.complete&&vt.waitUntil){
+    vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
+   }
+  }
+  function release(){if(image)image.style.removeProperty('view-transition-name')}
+  vt.finished.then(release,release)
+ }
+ addEventListener('pageswap',prepare)
+ addEventListener('pagereveal',prepare)
+})()
+</script>
+ <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
+ <script defer src="../studio.js?v=e1b09c7"></script>
+ </head><body id="oben" class="fall fall--firn">
+ <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header id="leiste" class="leiste"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
+  <title>FSCHR X</title>
+  <g fill="currentColor" transform="scale(.25)">
+    <path transform="rotate(0 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+  </g>
+  <g fill="currentColor" transform="translate(192 46)">
+    <path d="M0 0H62V12H17V20H57V32H17V48H0Z"/>
+    <path transform="translate(89 0)" d="M65 2V14C57 12 45 11 31 11C21 11 17 11 17 14C17 17 21 17 36 18C62 19 68 22 68 33C68 46 60 49 34 49C20 49 8 48 1 46V34C12 36 26 37 37 37C48 37 51 37 51 34C51 31 46 31 32 30C7 29 0 27 0 15C0 2 8 -1 33 -1C44 -1 57 0 65 2Z"/>
+    <path transform="translate(183 0)" d="M64 2V15C57 13 48 12 37 12C22 12 17 15 17 24C17 33 22 36 37 36C48 36 57 35 64 33V46C57 48 48 49 36 49C9 49 0 42 0 24C0 6 9 -1 36 -1C48 -1 57 0 64 2Z"/>
+    <path transform="translate(274 0)" d="M0 0H17V17H50V0H67V48H50V30H17V48H0Z"/>
+    <path transform="translate(371 0)" fill-rule="evenodd" d="M0 0H47C61 0 67 5 67 17C67 25 64 30 57 32L71 48H50L39 34H17V48H0ZM17 12V22H44C49 22 50 21 50 17C50 13 49 12 44 12Z"/>
+    <path transform="translate(501 0)" d="M0 0H22L36 15L50 0H72L49 24L73 48H50L36 33L22 48H-1L23 24Z"/>
+  </g>
+</svg>
+</a>
+ <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#studio">Über mich</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="projekt firn"><div class="auftreten keyimage"><!-- Bühne Firn: Ein Diamantring liegt unter dem Eis. Ein Klick bricht es genau dort, danach dreht man den Ring. Dasselbe Skript wie auf der Website: live/firn/buehne.js -->
+
+<div class="fx fx-firn" id="fi-buehne" data-cover="firn" data-eis="1">
+  <div class="dreh" role="slider" tabindex="-1" aria-label="Ring Firn, ein Brillant in vier Krappen auf einem Band aus Gelbgold. Er steht im Schnee und lässt sich mit den Pfeiltasten drehen." aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" aria-valuetext="0 Grad">
+    <div class="dreh__feld"><picture><source media="(max-aspect-ratio:4/5)" srcset="../live/firn/bilder/ring-hoch.webp" width="1290" height="2322"><img src="../live/firn/bilder/ring-quer.webp" width="2560" height="1600" alt="" decoding="async" fetchpriority="low"></picture></div>
+  </div>
+  <div class="eis">
+    <picture class="eis__bild"><source media="(max-aspect-ratio:4/5)" srcset="../live/firn/bilder/eis-hoch.webp" width="1290" height="2322"><img src="../live/firn/bilder/eis-quer.webp" width="2560" height="1600" alt="" fetchpriority="high"></picture>
+    <div class="fi-text">
+      <svg class="fi-wort" viewBox="0 0 1795 775" role="img" aria-label="Firn"><path fill="currentColor" d="M451 0 475 118Q448 104 418.5 95.5Q389 87 351 83.5Q313 80 258 80H118V349H203Q259 349 315 346.5Q371 344 425 331V447Q371 434 315 431.5Q259 429 203 429H118V553Q118 609 120.5 665Q123 721 136 775H0Q13 721 15.5 665Q18 609 18 553V222Q18 166 15.5 110Q13 54 0 0ZM665.5 64.9L545.5 121L665.5 241.2L785.5 121ZM665.5 278L739.5 204C722 274 713 355 713 445L713 553C713 625 719 721 731 775L600 775C612 721 618 625 618 553L618 445C618 355 609 274 591.5 204ZM1202 347Q1186 319 1164 310Q1142 301 1113 301Q1068 301 1042 331Q1016 361 1004 410.5Q992 460 989 520V553Q989 609 991.5 665Q994 721 1007 775H876Q889 721 891.5 665Q894 609 894 553V445Q894 391 890 356.5Q886 322 878 298Q870 274 856 252V246L989 218V329H996Q1009 277 1047.5 244Q1086 211 1143 211Q1173 211 1190.5 219.5Q1208 228 1208 228V347ZM1682 476Q1682 444 1679 411.5Q1676 379 1666 352Q1656 325 1634 308Q1612 291 1574 291Q1515 291 1483.5 319Q1452 347 1439.5 390Q1427 433 1424 480V553Q1424 609 1426.5 665Q1429 721 1442 775H1311Q1324 721 1326.5 665Q1329 609 1329 553V445Q1329 391 1325 356.5Q1321 322 1313 298Q1305 274 1291 252V246L1424 218V299H1431Q1446 274 1463.5 254.5Q1481 235 1510 223Q1539 211 1588 211Q1648 211 1685.5 233.5Q1723 256 1742.5 294Q1762 332 1769.5 379Q1777 426 1777 476V553Q1777 609 1779.5 665Q1782 721 1795 775H1664Q1677 721 1679.5 665Q1682 609 1682 553Z"/></svg>
+      <p>In Hinterfirn fassen wir Diamanten in Gold. Einer liegt hier unter dem Eis.</p>
+      <button type="button" class="fi-knopf" data-brechen>Eis brechen</button>
+    </div>
+  </div>
+  <div class="frei fi-text">
+    <p class="fi-gross">Ein Brillant mit 1&nbsp;Karat, gefasst in Gelbgold.</p>
+    <p class="fi-hinweis" data-hinweis><span class="fi-finger">Zieh mit dem Finger, der Ring dreht sich.</span><span class="fi-maus">Zieh mit der Maus, der Ring dreht sich.</span></p>
+    <p class="fi-taten"><a class="fi-knopf" href="../live/firn/#ring">Ring zusammenstellen</a><button type="button" class="fi-knopf fi-knopf--leer" data-frieren>Nochmals einfrieren</button></p>
+  </div>
+  <p class="unsichtbar" aria-live="polite" data-meldung></p>
+</div>
+<div class="fall__leg"><div class="fall__tu"><p class="fall__wer"><span class="wer-lang">Freier Entwurf</span><span class="wer-kurz">Entwurf</span> · Firn</p><p id="fi-leg"><b><span class="fi-maus">Klick aufs Eis.</span><span class="fi-finger">Tipp aufs Eis.</span></b> <span>Es bricht, wo du es triffst.</span></p></div><a class="knopf knopf--linie fall__ab" href="#projekt"><span>Mehr<i> dazu</i></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v12M2.8 8.6 8 13.8l5.2-5.2"/></svg></a><button type="button" class="knopf knopf--linie fall__halt" data-bewegung="zeichen" aria-label="Bewegung anhalten"></button></div></div><section class="projekttext" id="projekt">
+ <div class="anfang"><h1>Firn</h1><a class="line" href="../#arbeiten">Alle Arbeiten</a></div>
+ <section class="projectintro"><div><span>Freier Entwurf für eine Goldschmiede</span><h2>Der erste Blick gilt dem Stein.</h2></div>
+ <div><p>Wie zeigt man einen Ring, den man online nicht in die Hand nehmen kann? Bei Firn liegt er unter einer Schicht Eis. Du brichst sie mit einem Klick und drehst den Ring, bis das Licht den Stein trifft.</p><a class="cta" href="../live/firn/">Website öffnen</a></div></section>
+ <figure class="muster"><a href="../live/firn/" aria-label="Beispielwebsite Firn öffnen"><img loading="lazy" decoding="async" width="2880" height="1800" src="../arbeiten/firn/bilder/website-1.webp" alt="Firn mit Diamantring unter Eis"></a>
+ <figcaption>Freier Entwurf für eine fiktive Goldschmiede. Die Ringe sind in Blender gerendert. Die Bilder von Händen, Atelier und Etui sind mit KI entstanden.</figcaption></figure>
+ <section class="entstehung"><div class="projectintro"><h2>Acht Facetten für ein Zeichen</h2><p>Für das Signet habe ich den Brillanten von oben betrachtet. Übrig bleiben acht Flächen um eine leere Mitte. Beweg den Regler und schleif den Rohstein Facette für Facette, bis das Zeichen erscheint.</p></div>
+ <!-- Logo Firn zum Schleifen. In Ruhe steht genau live/firn/logo/zeichen.svg neben live/firn/logo/logo.svg da. Verhalten in src/js/fall/firn.js -->
+<div class="fall__marke fi-marke" data-logo id="fi-marke">
+  <div class="fi-stein" id="fi-stein">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Zeichen von Firn: acht Facetten im Kreis"><path fill="currentColor" d="M37.76 14.24L50 1.98L62.24 14.24L50 19.95ZM66.63 16.06L83.95 16.05L83.94 33.37L71.25 28.75ZM85.76 37.76L98.02 50L85.76 62.24L80.05 50ZM83.94 66.63L83.95 83.95L66.63 83.94L71.25 71.25ZM62.24 85.76L50 98.02L37.76 85.76L50 80.05ZM33.37 83.94L16.05 83.95L16.06 66.63L28.75 71.25ZM14.24 62.24L1.98 50L14.24 37.76L19.95 50ZM16.06 33.37L16.05 16.05L33.37 16.06L28.75 28.75Z"/></svg>
+    <canvas id="fi-leinwand" aria-hidden="true"></canvas>
+  </div>
+  <svg class="fi-name" viewBox="0 0 1795 775" role="img" aria-label="Firn"><path fill="currentColor" d="M451 0 475 118Q448 104 418.5 95.5Q389 87 351 83.5Q313 80 258 80H118V349H203Q259 349 315 346.5Q371 344 425 331V447Q371 434 315 431.5Q259 429 203 429H118V553Q118 609 120.5 665Q123 721 136 775H0Q13 721 15.5 665Q18 609 18 553V222Q18 166 15.5 110Q13 54 0 0ZM665.5 278L739.5 204C722 274 713 355 713 445L713 553C713 625 719 721 731 775L600 775C612 721 618 625 618 553L618 445C618 355 609 274 591.5 204ZM1202 347Q1186 319 1164 310Q1142 301 1113 301Q1068 301 1042 331Q1016 361 1004 410.5Q992 460 989 520V553Q989 609 991.5 665Q994 721 1007 775H876Q889 721 891.5 665Q894 609 894 553V445Q894 391 890 356.5Q886 322 878 298Q870 274 856 252V246L989 218V329H996Q1009 277 1047.5 244Q1086 211 1143 211Q1173 211 1190.5 219.5Q1208 228 1208 228V347ZM1682 476Q1682 444 1679 411.5Q1676 379 1666 352Q1656 325 1634 308Q1612 291 1574 291Q1515 291 1483.5 319Q1452 347 1439.5 390Q1427 433 1424 480V553Q1424 609 1426.5 665Q1429 721 1442 775H1311Q1324 721 1326.5 665Q1329 609 1329 553V445Q1329 391 1325 356.5Q1321 322 1313 298Q1305 274 1291 252V246L1424 218V299H1431Q1446 274 1463.5 254.5Q1481 235 1510 223Q1539 211 1588 211Q1648 211 1685.5 233.5Q1723 256 1742.5 294Q1762 332 1769.5 379Q1777 426 1777 476V553Q1777 609 1779.5 665Q1782 721 1795 775H1664Q1677 721 1679.5 665Q1682 609 1682 553Z"/><path id="fi-punkt" fill="currentColor" d="M665.5 64.9L545.5 121L665.5 241.2L785.5 121Z"/></svg>
+  <div class="fi-regler" hidden>
+    <label for="fi-schliff">Schleif den Stein</label>
+    <input type="range" id="fi-schliff" min="0" max="1000" step="1" value="1000" aria-valuetext="Zeichen aus acht Hauptfacetten">
+    <p aria-hidden="true"><b id="fi-stufe">Das Zeichen</b> <span id="fi-zahl">8 Hauptfacetten</span></p>
+  </div>
+</div></section>
+ <section class="projektblick">
+ <div class="projektblick-text"><h2>Wie der Stein im Licht steht</h2><p>Auf der Website stellst du deinen Ring selbst zusammen. Wähle zwischen drei Schliffen und drei Goldtönen. Wenn du das Gewicht des Steins änderst, siehst du sofort, wie sich seine Grösse und der Preis verändern.</p>
+ <a class="line" href="../live/firn/#ring">Ring zusammenstellen</a></div>
+ <a class="mobilbild" href="../live/firn/" aria-label="Firn als Website öffnen"><img loading="lazy" decoding="async" width="780" height="1560" src="../arbeiten/firn/bilder/website-handy.webp" alt="Mobile Ansicht mit dem freigelegten Diamantring."></a>
+ <div class="mini-film"><video muted loop playsinline preload="none" controls aria-label="Eis bricht auf, der Ring dreht sich im Schnee und die Oberfläche friert wieder zu." poster="../arbeiten/firn/bilder/film.webp" width="9" height="16"><source media="(max-width:760px)" src="../arbeiten/firn/bilder/film-klein.mp4" type="video/mp4"><source src="../arbeiten/firn/bilder/film.mp4" type="video/mp4"></video></div></section>
+ <figure class="muster"><img loading="lazy" decoding="async" width="2880" height="1800" src="../arbeiten/firn/bilder/website-3.webp" alt="Lichtstrahl durch den geschliffenen Diamanten"></figure>
+ <section class="auftritt"><div class="projectintro"><h2>Vom Bildschirm ins Etui</h2><p>Die Verpackung nimmt das Grau des Steins auf. Auf den kleinen Formaten bleibt jeweils eine Facette des Rings im Mittelpunkt.</p></div>
+ <div class="zugaben"><img loading="lazy" decoding="async" width="2400" height="1600" src="../arbeiten/firn/bilder/logo.webp" alt="Die acht goldenen Facetten des Firn-Signets auf dunklem Stein."><img loading="lazy" decoding="async" width="1600" height="1080" src="../arbeiten/firn/bilder/druck.webp" alt="Der Ring liegt in einem Etui aus grauem Filz auf dem Schnee."></div>
+ <img loading="lazy" decoding="async" width="3499" height="1270" src="../arbeiten/firn/bilder/social.webp" alt="Vier Motive der Schmuckkollektion mit Angaben zum Schliff der Steine."></section>
+ <div class="abschluss"><a href="../live/firn/" class="cta">Firn ausprobieren</a><a class="line" href="#kontakt">Ein ähnliches Projekt anfragen</a></div></section><a href="../endstation/" class="weiter" data-work="endstation"><div><span>Nächste Arbeit</span><h2>Endstation</h2></div><div class="shot"><div class="entwurfsbild" data-cover="endstation" aria-hidden="true"><picture class="es-bild"><source media="(max-aspect-ratio:78/100)" srcset="../arbeiten/endstation/bilder/start-hoch-780.webp 780w, ../src/bilder/effekte/abend-start-hoch.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="../src/bilder/effekte/abend-start-breit.webp" srcset="../arbeiten/endstation/bilder/start-breit-1280.webp 1280w, ../src/bilder/effekte/abend-start-breit.webp 1920w" sizes="(max-height:503px) 50vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Eine Beiz am verschneiten Wendeplatz. In der Mitte steht eine kahle Linde, dahinter liegen bewaldete Hügel und Berge, die Sonne steht knapp über dem Grat."></picture><div class="wappen"><svg viewBox="-32 -11 686 119" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-24 100L-26 100C6 100 38.1 86 42.3 58C43.9 47.3 38.2 40 30 40C17 40 7 53 4.5 70C1.8 88 9 100 24 100C39 100 49.7 90 56.6 76.5C63 64 66.6 40 76.4 40C83 40 84 46.5 82.6 56L76 100L80.8 68C83.3 51 94 40 104 40C112.6 40 115.95 46.6 114.4 57L110.8 81C108.9 94 113.5 100 120 100C131.5 100 144.4 84 146.5 70C149 53 160.5 40 174 40C187 40 195.8 48 194 60C195.8 48 187 40 174 40C160.5 40 149 53 146.5 70C143.9 87 151.5 100 165 100C178.5 100 189.95 87 192.5 70L203 0L190.85 81C188.9 94 193.5 100 200 100C207.5 100 214.3 91 223 80C232.5 68 243.7 55 250 40C249.3 58 265.2 65 262.7 82C261 93 251 100 240 100C231 100 223.7 95 220.4 84C223.7 95 231 100 240 100C258 100 271.2 92 282 80C291.6 69.2 297.8 61 299.6 49L306.5 3L294.8 81C292.9 94 297.5 100 304 100C315.5 100 328.4 84 330.5 70C333 53 344.5 40 358 40C371 40 379.8 48 378 60C379.8 48 371 40 358 40C344.5 40 333 53 330.5 70C327.9 87 335.5 100 349 100C362.5 100 373.95 87 376.5 70L381 40L374.85 81C372.9 94 377.5 100 384 100C391.5 100 398.3 91 407 80C416.1 68.5 422.8 61 424.6 49L431.5 3L419.8 81C417.9 94 422.5 100 429 100C436.5 100 443.3 91 452 80C461.1 68.5 467.85 61 469.35 51L471 40L464.85 81C462.9 94 467.5 100 474 100C485.5 100 498.4 84 500.5 70C503 53 514.5 40 528 40C541.5 40 549 53 546.5 70C549 53 541.5 40 528 40C514.5 40 503 53 500.5 70C497.9 87 505.5 100 519 100C532.5 100 543.9 87 546.5 70C548.7 55 559 40 571 40C578 40 579 46.5 577.6 56L571 100L575.8 68C578.3 51 589 40 599 40C607.6 40 610.95 46.6 609.4 57L606.25 78C604.15 92 610 100 624 100L646 100"/><path d="M287.1 19H446.1"/><circle cx="474.3" cy="18" r="8.6" stroke="none"/></svg></div></div></div></a></article></main>
+ <footer id="kontakt">
+ <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Erzähl mir kurz, was du machst und wen du erreichen möchtest. Ein Foto oder ein Link ist ein guter Anfang.</p>
+ <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
+ <div class="foot"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
+  <title>FSCHR X</title>
+  <g fill="currentColor" transform="scale(.25)">
+    <path transform="rotate(0 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+    <path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/>
+  </g>
+  <g fill="currentColor" transform="translate(192 46)">
+    <path d="M0 0H62V12H17V20H57V32H17V48H0Z"/>
+    <path transform="translate(89 0)" d="M65 2V14C57 12 45 11 31 11C21 11 17 11 17 14C17 17 21 17 36 18C62 19 68 22 68 33C68 46 60 49 34 49C20 49 8 48 1 46V34C12 36 26 37 37 37C48 37 51 37 51 34C51 31 46 31 32 30C7 29 0 27 0 15C0 2 8 -1 33 -1C44 -1 57 0 65 2Z"/>
+    <path transform="translate(183 0)" d="M64 2V15C57 13 48 12 37 12C22 12 17 15 17 24C17 33 22 36 37 36C48 36 57 35 64 33V46C57 48 48 49 36 49C9 49 0 42 0 24C0 6 9 -1 36 -1C48 -1 57 0 64 2Z"/>
+    <path transform="translate(274 0)" d="M0 0H17V17H50V0H67V48H50V30H17V48H0Z"/>
+    <path transform="translate(371 0)" fill-rule="evenodd" d="M0 0H47C61 0 67 5 67 17C67 25 64 30 57 32L71 48H50L39 34H17V48H0ZM17 12V22H44C49 22 50 21 50 17C50 13 49 12 44 12Z"/>
+    <path transform="translate(501 0)" d="M0 0H22L36 15L50 0H72L49 24L73 48H50L36 33L22 48H-1L23 24Z"/>
+  </g>
+</svg>
+</a><span>Alexander Fischer</span><a href="../hinweise/">Credits & Datenschutz</a><a href="#oben">Nach oben</a></div></footer></body></html>

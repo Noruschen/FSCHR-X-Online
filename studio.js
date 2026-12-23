@@ -83,7 +83,7 @@ if('IntersectionObserver' in window){
   reveal.unobserve(target)
   if(!reduced.matches)target.classList.add('seen')
  }),{rootMargin:'0px 0px -4% 0px'})
- for(const el of all('main h2,.legend,.portrait,.wide,.pair,.explain>:last-child,.weiter,.studienkopf p,footer h2,.talk .mail')){
+ for(const el of all('main h2,.legend,.wide,.explain>:last-child,.weiter,footer h2,.talk .mail')){
   if(el.getBoundingClientRect().top>innerHeight*.88&&!el.closest(':target'))reveal.observe(el)
  }
 }

@@ -1,0 +1,206 @@
+/* Firn. Eine Schrift, sechs Farben, viel Platz. Dunkel von der Bühne bis zum eigenen Ring, danach Schnee. */
+@font-face{font-family:"Faculty Glyphic";src:url(./schrift/faculty-glyphic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Faculty Ersatz";src:local("Gill Sans"),local("Optima"),local("Candara"),local("Arial");size-adjust:97%;ascent-override:92%;descent-override:26%;line-gap-override:0%}
+:root{--schnee:#f3f6f6;--weiss:#fff;--eis:#cbd8db;--schatten:#7d8e93;--schiefer:#2a3437;--tiefe:#0f1719;--nacht:#0e1720;--grau:#526267;
+  --rand:clamp(20px,4.4vw,76px);--luft:clamp(88px,11vw,176px);--raus:cubic-bezier(.23,1,.32,1);--hin:cubic-bezier(.77,0,.175,1);--ecke:9px;color-scheme:only light}
+*,::before,::after{box-sizing:border-box}
+html{background:var(--tiefe);scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--tiefe);color:var(--schnee);font:400 1.0625rem/1.6 "Faculty Glyphic","Faculty Ersatz",sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,ol,fieldset{margin:0;padding:0;border:0;font-weight:400;min-width:0}
+ol{list-style:none}img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2{text-wrap:balance;letter-spacing:-.018em}h2{font-size:clamp(2.5rem,1.6rem + 3.7vw,5.25rem);line-height:1}h3{font-size:clamp(1.6rem,1.3rem + .9vw,2.2rem);line-height:1.15;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.defs{position:absolute}
+.gross{font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem);line-height:1.4}
+.nur-ton{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprung{position:fixed;left:16px;top:-80px;z-index:60;padding:12px 18px;background:var(--weiss);color:var(--tiefe)}.sprung:focus{top:16px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+main:focus{outline:0}
+
+/* Knöpfe mit zwei geschliffenen Ecken */
+.knopf{--flaeche:rgb(255 255 255/.15);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;background:none;color:inherit;text-decoration:none;line-height:1.25;text-align:center;transition:transform 160ms var(--raus)}
+.knopf::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--flaeche);clip-path:polygon(var(--ecke) 0,100% 0,100% calc(100% - var(--ecke)),calc(100% - var(--ecke)) 100%,0 100%,0 var(--ecke));transition:background-color 160ms}
+.knopf:active{transform:scale(.97)}
+.knopf--hell{--flaeche:var(--weiss);color:var(--tiefe)}.knopf--dunkel{--flaeche:var(--tiefe);color:var(--weiss)}
+.termin .knopf--linie{--flaeche:#dfe7e9;color:var(--tiefe)}
+.knopf--hell:focus-visible{outline-color:var(--weiss)}.knopf--dunkel:focus-visible{outline-color:var(--tiefe)}
+.rund{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;background:none;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;transition:transform 160ms var(--raus),opacity 160ms}.rund svg{width:22px;height:22px;fill:currentColor}.rund:active{transform:scale(.94)}.rund:disabled{opacity:.32;cursor:default}
+.text{display:inline;border:0;padding:6px 0;background:none;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+@media (hover:hover) and (pointer:fine){.knopf:hover{--flaeche:rgb(255 255 255/.26)}.knopf--hell:hover{--flaeche:var(--eis)}.knopf--dunkel:hover{--flaeche:var(--schiefer)}.termin .knopf--linie:hover{--flaeche:var(--eis)}.rund:not(:disabled):hover{background:rgb(125 142 147/.2)}.kopf__wege a:hover,.menue a:hover{text-decoration:underline}}
+
+/* Kopf: Beim Zurückscrollen kommt er wieder, dann auf eigenem Grund */
+.kopf{position:absolute;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:22px var(--rand);color:var(--weiss)}
+.kopf__logo{margin-right:auto;padding:6px 0}.kopf__logo svg{width:clamp(74px,7vw,104px);fill:currentColor}
+.kopf__wege{display:flex;gap:clamp(18px,2.4vw,38px)}.kopf__wege a{padding:10px 0;text-decoration:none}
+.kopf__termin{min-height:44px;padding:8px 22px}.kopf__menue{display:none;min-height:48px;padding:0 4px;border:0;background:none}
+.menue{position:fixed;inset:0;z-index:19;background:var(--tiefe);padding:112px var(--rand) 96px;overflow:auto}.menue nav{display:grid}.menue a{padding:14px 0;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.15;text-decoration:none;border-bottom:1px solid var(--schiefer)}
+.kopf--da{position:fixed;padding-block:10px;background:rgb(15 23 25/.94);animation:kopf-da 260ms var(--raus)}@keyframes kopf-da{from{transform:translateY(-100%)}}
+@media (max-width:820px){.kopf__wege,.kopf__termin{display:none}.kopf__menue{display:block}}
+
+/* Bühne */
+.eisbuehne{--randfarbe:#151b25;--randfarbe-unten:#6d7d8b;position:relative;height:100svh;min-height:560px;overflow:hidden;background:#1b2636;isolation:isolate;-webkit-user-select:none;user-select:none}.eisbuehne[data-eis="1"]{--randfarbe:#272f3b;--randfarbe-unten:#586c7f}
+/* Am Telefon reicht die Bühne bis unter die durchscheinende Adresszeile */
+@media (pointer:coarse) and (max-aspect-ratio:4/5){.eisbuehne{height:100lvh}}
+@supports (-webkit-touch-callout:none){@media (max-aspect-ratio:4/5){.eisbuehne{height:calc(100lvh + 64px)}}}
+.eisbuehne .dreh,.eis,.eis__bild{position:absolute;inset:0}
+.eisbuehne .dreh{--bw:16;--bh:10;--fx:.72;--fy:.62}
+/* Ist das Eis gebrochen, springt der Fokus auf den Ring. Sein eigener Rahmen läge unter Leinwand und Verläufen, darum zeichnet ihn die leere Eisfläche darüber: zweifarbig, für Schnee und Nacht */
+.eisbuehne .dreh:focus-visible{outline:0}.eisbuehne .dreh:focus-visible~.eis::after{content:"";position:absolute;inset:8px;visibility:visible;border:3px solid var(--weiss);outline:3px solid var(--tiefe);pointer-events:none}
+.eis__bild img{width:100%;height:100%;object-fit:cover;object-position:72% 62%}
+.eisbuehne::before,.eisbuehne::after{content:"";position:absolute;z-index:1;pointer-events:none}
+.eisbuehne::before{inset:0 0 auto;height:210px;background:linear-gradient(rgb(14 22 33/.86),rgb(14 22 33/.5) 46%,#0000)}
+.eisbuehne::after{inset:0 auto 0 0;width:min(62%,900px);background:linear-gradient(90deg,rgb(14 22 33/.62),rgb(14 22 33/.34) 52%,#0000)}
+/* In breiten Fenstern schneidet das Eisbild seinen dunklen Rand oben ab, das Menü stünde auf hellem Eis. Der Verlauf ist ein echtes Element, damit ihn auch die Splitter tragen */
+.eis__schatten{display:none;position:absolute;inset:0 0 auto;height:180px;pointer-events:none;background-image:linear-gradient(rgb(14 22 33/.86),rgb(14 22 33/.62) 48%,rgb(14 22 33/0))}@media (min-aspect-ratio:33/20){.eis__schatten{display:block}}
+.eis{z-index:2;cursor:pointer}
+.eis .knopf{background:var(--weiss);clip-path:polygon(var(--ecke) 0,100% 0,100% calc(100% - var(--ecke)),calc(100% - var(--ecke)) 100%,0 100%,0 var(--ecke))}.eis .knopf::before{content:none}.eis .knopf:focus-visible{outline-color:var(--tiefe);outline-offset:-7px}
+.eis__text,.frei{position:absolute;left:var(--rand);color:var(--weiss)}
+.eis__text{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(18px,2.2vh,28px);width:min(47vw,760px);padding:96px 0 84px}
+.eis__text h1{font-size:clamp(2.3rem,min(4.9vw,8.6svh),5.6rem);line-height:1.02}.eis__text p{max-width:20.5em;font-size:clamp(1.1rem,1rem + .4vw,1.35rem);line-height:1.45}
+.frei{z-index:2;top:0;bottom:0;width:min(33vw,460px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:96px 0 84px;pointer-events:none;transition:opacity 500ms 250ms}
+.frei>*{pointer-events:auto}
+.frei__name{font-size:clamp(3.4rem,min(8.6vw,15svh),8.6rem);line-height:.92;letter-spacing:-.025em}.frei__zeile{margin-top:20px;font-size:clamp(1.1rem,1rem + .4vw,1.35rem);line-height:1.4}.frei__hinweis{margin-top:6px;color:var(--eis);transition:opacity 300ms}
+.frei__taten{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+[data-eis="1"] .frei{opacity:0;visibility:hidden;transition:none}[data-eis="0"] .eis{visibility:hidden}
+.nur-finger{display:none}@media (pointer:coarse){.nur-finger{display:inline}.nur-maus{display:none}}
+@media (max-aspect-ratio:4/5){
+  .eisbuehne .dreh{--bw:1290;--bh:2322;--fx:.5;--fy:0}.eis__bild img{object-position:50% 0}
+  .eisbuehne::after{inset:0 0 auto;width:auto;height:52%;background:linear-gradient(rgb(14 22 33/.6),rgb(14 22 33/.28) 60%,#0000)}
+  .eis__text{width:auto;right:var(--rand);justify-content:flex-start;gap:clamp(10px,1.8svh,26px);padding:max(86px,11.6svh) 0 0}.eis__text h1{font-size:clamp(min(1.75rem,7.4vw),min(9.6vw,4.7svh,9.6svh - 2.75rem),5rem)}
+  .frei{width:auto;right:var(--rand);justify-content:flex-start;padding:max(74px,11svh) 0 0}.frei__name{font-size:clamp(2.6rem,min(18vw,8.6svh),7rem)}.frei__zeile{margin-top:1.4svh}.frei__taten{margin-top:1.9svh}.frei__hinweis{font-size:1rem}
+}
+@media (max-width:600px),(max-height:520px) and (min-aspect-ratio:4/5){.frei .knopf{min-height:48px;padding:8px 18px}.frei__taten{gap:4px 22px}.frei__taten>:first-child{flex:none;margin-right:40%}.frei__taten .knopf--linie{--flaeche:#0000!important;padding:8px 0;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}}
+@media (max-width:380px){.frei__taten .knopf--linie{font-size:.9375rem}}
+/* Auf niedrigen Schirmen stünde «Firn» zweimal übereinander: Dort reicht das Logo, und die Zeile wird zum Titel */
+@media (max-aspect-ratio:4/5) and (max-height:700px),(max-height:520px){.frei .frei__name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.frei .frei__zeile{margin-top:0;font-size:1.45rem;line-height:1.28;letter-spacing:-.01em}}
+@media (max-width:340px){.eis__text p{font-size:1rem}}
+@media (max-height:520px) and (min-aspect-ratio:4/5){.eisbuehne{min-height:300px}.eis__text,.frei{justify-content:flex-start;padding:70px 0 0;gap:9px}.eis__text h1{font-size:clamp(1.5rem,8svh,2.4rem)}.eis__text p{font-size:1rem}.eis .knopf{min-height:44px}.frei{width:min(46vw,460px)}.frei__name{font-size:3rem}.frei__zeile{margin-top:8px}.frei__taten{margin-top:12px}.frei__hinweis{display:none}}
+
+/* Der Weg des Lichts */
+.stein{position:relative;background:#000}
+.stein__buehne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);align-items:center;gap:clamp(12px,1.6vw,32px);padding:var(--luft) var(--rand);overflow:clip}
+.stein__bild{position:relative;order:2;isolation:isolate;margin-right:calc(var(--rand)*-1)}
+.stein__bild img{width:100%;aspect-ratio:8/5}.stein__feuer{position:absolute;inset:0;opacity:var(--feuer,1);mix-blend-mode:screen}.stein__ruhe{opacity:calc(1 - var(--feuer,1)*.55)}
+.stein__licht{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;font:400 7px/1 "Faculty Glyphic","Faculty Ersatz",sans-serif}
+.stein__licht text{fill:#fff;stroke:none}.l-facher path{stroke:none}.l-facher{opacity:var(--facher,1)}
+.l-strahl path{stroke-dasharray:1 1.001;stroke-dashoffset:calc(1 - var(--z,1));stroke-width:1.3;filter:drop-shadow(0 0 2.6px rgb(190 225 255/.95)) drop-shadow(0 0 8px rgb(140 195 255/.7))}
+.l-hof{paint-order:stroke;stroke:rgb(15 21 28/.94)!important;stroke-width:3.4px;stroke-linejoin:round}
+.l-lot{stroke-dasharray:1.6 2.4;stroke-width:.5;opacity:.8}.l-winkel{transition:opacity 260ms}.l-fein{fill:var(--schatten)!important;font-size:5.6px}.l-namen text:not(.l-fein){opacity:var(--facher,1)}
+.stein__anfang{margin-top:22px;max-width:30em;color:var(--eis)}
+.stein__schritte{margin-top:clamp(28px,4vw,52px);display:grid;gap:26px;counter-reset:s}
+.stein__schritte p{margin-top:8px;max-width:30em;color:var(--eis)}
+.stein__klein{margin-top:34px;max-width:34em;font-size:1rem;line-height:1.5;color:var(--schatten)}
+/* Mit Skript: Die Bühne bleibt stehen, die Schritte wechseln an derselben Stelle */
+.stein--faehrt{height:470svh}
+.stein--faehrt .stein__buehne{position:sticky;top:0;height:100svh;min-height:560px;padding-block:88px 76px}
+.stein--faehrt .stein__schritte li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 260ms,transform 420ms var(--raus),visibility 0s 260ms}
+.stein--faehrt .stein__schritte li.an{opacity:1;visibility:visible;transform:none;transition:opacity 380ms 120ms,transform 480ms 120ms var(--raus),visibility 0s}
+.stein--faehrt .l-winkel{opacity:0}.stein--faehrt .l-winkel.an{opacity:1}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .stein__buehne{grid-template-columns:minmax(0,1fr);gap:18px}.stein__bild{order:0;margin-inline:calc(var(--rand)*-1)}
+  .stein--faehrt .stein__buehne{align-content:start;padding-block:76px 72px}.stein--faehrt .stein__bild{justify-self:center;width:min(118vw,76svh);margin-inline:calc((100% - min(118vw,76svh))/2)}
+  .stein--faehrt h2{font-size:clamp(2rem,9vw,3.4rem)}.stein--faehrt .stein__anfang{margin-top:12px;font-size:1rem;line-height:1.45}.stein--faehrt .stein__schritte{margin-top:20px}.stein--faehrt .stein__klein{display:none}
+  .stein__licht{font-size:10px}.l-fein{display:none}
+}
+
+@media (max-height:740px) and (min-width:901px){.stein--faehrt .stein__buehne{padding-block:56px 48px}.stein--faehrt h2{font-size:3.2rem}.stein--faehrt .stein__anfang{margin-top:14px}.stein--faehrt .stein__schritte{margin-top:22px}.stein--faehrt .stein__klein{margin-top:18px;font-size:.9375rem}}
+
+/* Dein Ring */
+.wahl{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:clamp(16px,3vw,56px);align-items:start;background:var(--nacht);padding:clamp(24px,4vw,64px) var(--rand) var(--luft)}
+.wahl__bild{position:sticky;top:0;margin-left:calc(var(--rand)*-1);height:100svh;min-height:520px;display:grid;align-items:center}
+.wahl .dreh{width:100%;height:min(100%,92svh,64vw);--bw:1;--bh:1;-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 62%,#0000 100%);mask:radial-gradient(closest-side at 50% 50%,#000 62%,#0000 100%);touch-action:auto}
+.wahl__form{padding-top:clamp(56px,8vw,120px);max-width:600px}
+.wahl__anfang{margin:20px 0 38px;color:var(--eis);max-width:32em}
+.wahl fieldset,.regler{padding:24px 0;border-top:1px solid #2b3a45}
+.wahl legend{float:left;width:100%;margin-bottom:14px;padding:0}.wahl legend+*{clear:both}
+.hilfe{font-size:1rem;line-height:1.5;color:#a9bbc1}.termin .hilfe{color:var(--grau)}
+.schliffe,.metalle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.schliffe legend,.metalle legend,.schliffe .hilfe,.metalle .hilfe{grid-column:1/-1}.schliffe .hilfe,.metalle .hilfe{margin-top:4px;min-height:3em}
+.schliffe label,.metalle label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;min-height:148px;padding:16px 8px 14px;text-align:center;line-height:1.2;cursor:pointer;color:var(--eis);transition:color 160ms}
+.metalle label{min-height:104px}
+.schliffe input,.metalle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+:is(.schliffe,.metalle) label::before{content:"";position:absolute;inset:0;z-index:0;background:#17232d;clip-path:polygon(var(--ecke) 0,100% 0,100% calc(100% - var(--ecke)),calc(100% - var(--ecke)) 100%,0 100%,0 var(--ecke));transition:background-color 200ms}
+:is(.schliffe,.metalle) label>:not(input){position:relative;z-index:1;pointer-events:none}
+:is(.schliffe,.metalle) label:has(:checked){color:var(--tiefe)}:is(.schliffe,.metalle) label:has(:checked)::before{background:var(--weiss)}
+:is(.schliffe,.metalle) label:has(:focus-visible){outline:2px solid var(--weiss);outline-offset:4px}
+.schliffe svg{width:min(78px,72%);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.probe{width:44px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.25)}.probe--gelb{background:linear-gradient(105deg,#8a5f1c,#f6d98a 32%,#c99335 55%,#fff0bd 74%,#a87425)}.probe--rot{background:linear-gradient(105deg,#7e4030,#f2bda4 32%,#bf7a62 55%,#ffe0d2 74%,#985645)}.probe--weiss{background:linear-gradient(105deg,#6f7376,#eef0f1 32%,#a5a9ac 55%,#fff 74%,#85898c)}
+.regler{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 16px}.regler>:is(input,.regler__zeile,.hilfe){grid-column:1/-1}
+.regler output{font-size:1.3rem}.regler__zeile{display:flex;align-items:center;gap:14px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y;--anteil:0%}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,currentColor var(--anteil),#5b6d76 0)}
+input[type=range]::-moz-range-track{height:2px;background:#5b6d76}input[type=range]::-moz-range-progress{height:2px;background:currentColor}
+/* Griff in der Form des Steins von oben */
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;background:var(--weiss);clip-path:polygon(50% 0,85.400% 14.600%,100% 50%,85.400% 85.400%,50% 100%,14.600% 85.400%,0 50%,14.600% 14.600%);transition:transform 160ms var(--raus)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:0;background:var(--weiss);clip-path:polygon(50% 0,85.400% 14.600%,100% 50%,85.400% 85.400%,50% 100%,14.600% 85.400%,0 50%,14.600% 14.600%)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}input[type=range]:focus-visible{outline-offset:0}
+.preis{padding-top:28px;border-top:1px solid #2b3a45}.preis__zahl{font-size:clamp(2.6rem,2rem + 2.2vw,4rem);line-height:1;letter-spacing:-.02em;margin-bottom:14px}
+.preis__taten{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+@media (max-width:900px){.wahl{grid-template-columns:minmax(0,1fr);padding-top:0}.wahl__bild{top:0;z-index:3;height:min(46svh,100vw);min-height:0;margin-inline:calc(var(--rand)*-1);background:var(--nacht);box-shadow:0 18px 24px -8px var(--nacht)}.wahl .dreh{height:100%;--fy:.42;-webkit-mask:none;mask:none}.wahl__form{padding-top:28px;max-width:none}.wahl__anfang{margin:14px 0 26px}.schliffe label{min-height:128px}.metalle label{min-height:92px}}
+@media (max-width:420px){.schliffe label,.metalle label{font-size:.9375rem;padding-inline:3px}}
+@media (max-width:900px) and (max-height:560px){.wahl__bild{position:relative}}
+
+/* Der Ring an der Hand, randlos */
+.hand{position:relative;background:#33455c;color:var(--weiss)}.hand img{width:100%;height:min(92svh,62.5vw);min-height:min(420px,112vw);object-fit:cover;object-position:62% 55%}
+.hand figcaption{position:absolute;left:var(--rand);top:clamp(28px,5vw,76px);max-width:11em;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+
+/* Fünf Ringe im selben Schneefeld */
+.ringe{background:var(--schnee);color:var(--tiefe);padding-top:var(--luft)}
+.ringe__kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24em) auto;align-items:end;gap:20px clamp(24px,4vw,64px);padding:0 var(--rand) clamp(36px,4.500vw,72px)}
+.ringe__blatt{display:flex;gap:10px}
+.feld{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--schatten) #0000;padding-bottom:28px;outline-offset:-4px}
+/* Auf ganze Bildpunkte gerundet, sonst zieht Safari zwischen zwei Bildern eine helle Linie */
+.feld article{flex:none;scroll-snap-align:center;width:min(74vw,calc(76svh*.768),620px);width:round(down,min(74vw,76svh*.768,620px),1px)}
+.feld article:is(:first-child,:last-child){width:min(88.6vw,calc(76svh*.920),742px);width:round(down,min(88.6vw,76svh*.920,742px),1px)}
+.feld img{width:calc(100% + 1px);-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.feld article>div{padding:6px clamp(16px,2.400vw,38px) 0 clamp(20px,3vw,48px);max-width:32em}.feld article:first-child>div{padding-left:max(var(--rand),26%)}
+.feld h3{font-size:clamp(2rem,1.6rem + 1.200vw,2.900rem)}.ringe__zeile{margin:4px 0 14px;color:var(--grau)}.ringe__masse{margin-top:12px;font-size:1rem;line-height:1.5;color:var(--grau)}.ringe__preis{margin-top:12px;font-size:1.200rem}
+@media (max-width:820px){.ringe__kopf{grid-template-columns:minmax(0,1fr) auto}.ringe__kopf p{grid-column:1/-1;order:3}.feld{scroll-snap-type:x mandatory}.feld article:first-child>div{padding-left:var(--rand)}}
+
+/* Werkstatt */
+.werkstatt{background:var(--schnee);color:var(--tiefe);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,32px);row-gap:clamp(40px,6vw,104px);padding:var(--luft) 0 var(--luft)}
+.werkstatt__gross{grid-column:1/9}.werkstatt__text{grid-column:9/13;align-self:end;padding-right:var(--rand)}.werkstatt__text p{margin-top:22px;max-width:28em}
+.werkstatt__haende{grid-column:3/9;align-self:end}.werkstatt__etui{grid-column:9/13;padding-right:var(--rand)}
+.werkstatt img{width:100%}.werkstatt figcaption{margin-top:14px;max-width:32em;color:var(--grau);font-size:1rem;line-height:1.5}
+@media (max-width:820px){.werkstatt{display:flex;flex-direction:column;gap:40px}.werkstatt__text{order:-1;padding:0 var(--rand)}.werkstatt__haende{padding-left:var(--rand)}.werkstatt__haende figcaption{padding-right:var(--rand)}.werkstatt__etui{padding-right:0;width:84%}.werkstatt__gross figcaption{padding:0 var(--rand)}.werkstatt__etui figcaption{padding-left:var(--rand)}}
+
+/* Termin */
+.termin{background:var(--weiss);color:var(--tiefe);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:clamp(32px,6vw,112px);padding:var(--luft) var(--rand)}
+.termin__text .gross{margin-top:26px;max-width:22em}.termin__text #termin-ring{margin-top:22px;max-width:28em;color:var(--grau)}
+.termin fieldset{padding-bottom:28px}.termin legend{float:left;width:100%;padding:0;font-size:1.300rem;line-height:48px}.termin legend+*,.tage__reihe{clear:both}
+.tage{position:relative}.tage__blatt{position:absolute;right:0;top:0;display:flex;gap:8px;background:var(--weiss)}
+.tage__reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}#zeiten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.wahlfeld{position:relative;display:grid;place-items:center;align-content:center;min-height:76px;padding:8px 2px;text-align:center;line-height:1.300;cursor:pointer}#zeiten .wahlfeld{min-height:56px}
+.wahlfeld::before{content:"";position:absolute;inset:0;background:#e9eff0;clip-path:polygon(var(--ecke) 0,100% 0,100% calc(100% - var(--ecke)),calc(100% - var(--ecke)) 100%,0 100%,0 var(--ecke));transition:background-color 160ms}
+.wahlfeld input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.wahlfeld span{position:relative;pointer-events:none}.wahlfeld span span{font-size:1rem}
+.wahlfeld:has(:checked){color:var(--weiss)}.wahlfeld:has(:checked)::before{background:var(--tiefe)}.wahlfeld:has(:focus-visible){outline:2px solid var(--tiefe);outline-offset:3px}
+.wahlfeld:has(:disabled){color:#5f7176}.wahlfeld:has(:disabled)::before{background:#f3f6f6}.wahlfeld:has(:disabled) input{cursor:default}
+.termin__stand{min-height:3.200em}.termin__stand+.hilfe{margin-bottom:14px}
+.termin__antwort{align-self:start}.termin__antwort:focus{outline:0}.termin__antwort p{margin-top:16px;max-width:32em}
+@media (max-width:820px){.termin{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.tage__reihe{gap:5px}.wahlfeld{min-height:70px;font-size:1rem}.wahlfeld span span{font-size:.9375rem}#zeiten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Fuss */
+.fuss{background:var(--tiefe);color:var(--schnee);padding:var(--luft) var(--rand) 112px;display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:end}
+.fuss__logo{width:min(100%,640px);fill:currentColor}.fuss__text>p+p{margin-top:16px}.fuss__text p:not(.gross){color:var(--eis);max-width:36em}.fuss__wege{display:flex;flex-wrap:wrap;gap:8px 26px}.fuss__klein{font-size:1rem}
+@media (max-width:820px){.fuss{grid-template-columns:minmax(0,1fr)}.fuss__logo{width:62%}}
+
+/* Ringgrösse messen */
+.messen{width:min(100%,900px);max-width:none;height:min(100dvh,760px);max-height:none;margin:auto;padding:clamp(20px,3.400vw,40px);border:0;background:#16222c;color:var(--schnee);overflow:auto;overscroll-behavior:contain}
+.messen::backdrop{background:rgb(8 13 18/.72)}
+.messen__kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}.messen h2{font-size:clamp(1.700rem,1.300rem + 1.600vw,2.600rem)}
+.messen__schritt{display:grid;gap:18px}.messen__text{display:grid;gap:8px;max-width:38em}
+.messen__flaeche{display:grid;place-items:center;min-height:min(38dvh,300px);margin-inline:calc(clamp(20px,3.400vw,40px)*-1);background:var(--weiss);overflow:hidden}
+.karte{position:relative;width:var(--b,324px);aspect-ratio:85.600/53.980;border:2px solid var(--tiefe);border-radius:3.700% / 5.900%;touch-action:none;cursor:ew-resize}.messen--hoch .karte{aspect-ratio:53.980/85.600;border-radius:5.900% / 3.700%}
+.karte i{position:absolute;right:-22px;top:50%;width:44px;height:64px;margin-top:-32px}.karte i::before{content:"";position:absolute;left:17px;top:6px;width:10px;height:52px;background:var(--tiefe);border-radius:5px}
+.kreis{width:var(--d,65px);height:var(--d,65px);border-radius:50%;background:var(--tiefe)}
+.messen__regler{display:grid;gap:0}.messen__stand{font-size:1.300rem}.messen__taten{display:flex;flex-wrap:wrap;gap:10px}
+.messen summary{padding:8px 0;cursor:pointer}.messen details p{max-width:38em;color:#b9c9ce}
+.messen:not(.messen--hoch) [data-karte=hoch],.messen--hoch [data-karte=quer]{display:none}
+
+/* Ruhig: Das Gerät verlangt weniger Bewegung, oder jemand hat sie angehalten (src/js/ruhe.js) */
+html.ruhig{scroll-behavior:auto}html.ruhig *,html.ruhig ::before,html.ruhig ::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}}
+@media print{.eis,.frei__taten,.frei__hinweis,.kopf__menue,.wahl__form,.termin__form,#blatt{display:none!important}.eisbuehne{height:12cm;min-height:0}.eisbuehne .dreh{--bw:16;--bh:10;--fx:.72;--fy:.62}h2,h3{break-after:avoid}.ringe{break-before:page}.frei{width:7cm!important}figure,.feld article{break-inside:avoid}[data-eis] .frei{opacity:1;visibility:visible}.stein--faehrt{height:auto}.stein--faehrt .stein__buehne{position:static;height:auto}.stein--faehrt .stein__schritte li{grid-area:auto;opacity:1;visibility:visible;transform:none}.wahl__bild{position:static;height:10cm}.feld{flex-wrap:wrap}.feld article,.feld article:is(:first-child,:last-child){width:33%}.feld img{height:6.4cm;object-fit:cover;-webkit-mask:none;mask:none}.feld article:first-child img{object-position:100% 50%}.feld article:last-child img{object-position:0 50%}.feld article:first-child>div{padding-left:clamp(20px,3vw,48px)}}

@@ -1,0 +1,268 @@
+/* Studio-Repo-Mix. The copper reflection and the two cuts of type stay with the studio. */
+:root{--mix-sans:Manrope,sans-serif;--wasser:#071b1d;--kupfer:#ffc296;--grund:var(--paper);--schrift:var(--ink);--klein:clamp(.88rem,1.04vw,1.1rem);--rand:var(--pad);--rein:var(--ease);--hin:cubic-bezier(.42,0,.25,1);--pt:var(--accent)}
+html[data-page=index]{--paper:#0c1111;--grund:var(--paper);--accent:var(--kupfer)}
+header nav a{white-space:nowrap}
+/* Beim Zurückgehen darf sich WebKit nicht an einem gerade einblendenden Bild
+   orientieren. Die Höhe der Bedienelemente steht schon vor dem ersten Klick fest. */
+.seen{overflow-anchor:none}
+@media screen and (scripting:enabled){
+ /* Die Bus-Taste belegt in der schmalen Spalte schon vor dem Laden eine eigene Zeile. */
+ html:not(.ruhig) .es-mass .knopf[hidden],
+ .explain .cta[hidden]{display:inline-flex!important;visibility:hidden}
+ .levels[hidden]{display:flex!important;visibility:hidden}
+}
+@media screen and (scripting:enabled) and (max-width:700px){
+ .levels[hidden]{display:grid!important}
+}
+html[data-page=index] body>header{position:absolute;top:0;inset-inline:0;z-index:4}
+html[data-page=index] .home{background:var(--paper)}
+.teich.lichtbild{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+ min-height:max(100svh,620px);overflow:hidden;
+ padding-block:calc(var(--head) + 1.9vw) max(8.5vw,94px);
+ background:var(--wasser) url(src/bilder/teich/grund.webp) center/cover;
+ touch-action:pan-y pinch-zoom
+}
+.teich.lichtbild:before{background:linear-gradient(180deg,#02121944 0%,transparent 42%,var(--paper) 99%);z-index:-2}
+.teich.lichtbild:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#01121585 0%,transparent 28%,transparent 78%,#0c111147)}
+.teich .standbild{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.teich .standbild img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.teich.an .standbild{visibility:hidden}
+@media (max-width:760px) and (orientation:portrait){.teich .standbild img{object-position:center}}
+.teich .wasser{position:absolute;inset:0;z-index:-2;width:100%;height:100%;opacity:0}
+.teich.an .wasser{opacity:1}
+.teich .intro{width:max-content;max-width:100%;pointer-events:none;cursor:default}
+.teich .intro a{pointer-events:auto}
+.teich .intro>p{color:var(--kupfer);font-size:clamp(1rem,1.25vw,1.6rem);letter-spacing:-.025em;margin:0}
+.teich .intro h1{--nf:#fffdf8;font-size:clamp(3.8rem,min(8.4vw,14svh),14rem);width:max-content;max-width:100%;margin:.26em 0 .32em;letter-spacing:-.058em;font-weight:550;line-height:1}
+.teich .punkt{--nf:var(--kupfer);color:var(--kupfer)}
+.teich.an h1,.teich.an .punkt{color:transparent;transition:none}
+.teich .weg{width:min(38vw,40ch)}
+.teich .weg p{font-size:clamp(1rem,1.42vw,1.8rem);color:#f4f5ef;letter-spacing:-.02em;line-height:1.52;margin:0;max-width:35ch;text-wrap:pretty}
+.teich .act{gap:clamp(20px,2.1vw,36px);margin-top:clamp(22px,2.4vw,50px)}
+.teich .act .cta{background:var(--kupfer);color:#20130b}
+.teich .act .line{text-decoration-color:#fff9}
+.am-wasser{position:absolute;right:var(--pad);bottom:clamp(20px,4vh,56px);display:flex;align-items:center;gap:1.5em;font-size:clamp(.875rem,1.06vw,1.16rem)}
+.fisch,.still{display:flex;align-items:center;justify-content:center;gap:.8em;min-height:44px;color:#fffdf8}
+.still{width:44px;border:1px solid #fff6;border-radius:50%;background:#0010102b}
+.still:before{content:"";box-sizing:border-box;display:block;width:10px;height:13px;border:solid;border-width:0 3px}
+.ruhig .still:before{width:0;height:0;margin-left:3px;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor}
+.kreise{position:relative;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor}
+.kreise:before,.kreise:after{content:"";position:absolute;width:58%;height:58%;border-radius:50%;border:1px solid}
+.kreise:after{width:14%;height:14%;background:currentColor}
+.fisch:hover,.still:hover{color:var(--kupfer)}
+@media(prefers-reduced-motion:no-preference){
+ .fisch:hover .kreise:before{animation:kreis 1.2s var(--ease) infinite}
+ @keyframes kreis{from{transform:scale(.45)}to{transform:scale(2.3);opacity:0}}
+}
+@media(max-width:1000px) and (orientation:landscape){
+ .teich .weg{width:min(46vw,28em)}
+ .teich .act{gap:16px}
+ .teich .act .cta{padding-inline:1.1em}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .teich.lichtbild{padding-block:0;min-height:0;align-items:stretch}
+ .teich .intro{display:grid;align-items:start;grid-template-rows:auto auto minmax(clamp(105px,23svh,310px),1fr) auto;width:100%;min-height:100svh;padding:clamp(86px,13svh,150px) 0 clamp(108px,15svh,170px)}
+ .teich .intro>p{font-size:clamp(.93rem,3.8vw,1.25rem)}
+ .teich .intro h1{font-size:min(16.15vw,9.3svh);margin:.22em 0 0;line-height:1}
+ .teich .weg{grid-row:4;width:auto;justify-self:start}
+ .teich .weg p{font-size:clamp(1rem,4.32vw,1.38rem);line-height:1.42;max-width:36ch}
+ .teich .act{margin-top:1.22em;gap:1.26em;flex-wrap:nowrap}
+ .am-wasser{bottom:max(12px,env(safe-area-inset-bottom));left:var(--pad);justify-content:space-between;font-size:.9rem}
+ .teich.lichtbild:after{background:linear-gradient(180deg,#06181e69 0%,transparent 27%,transparent 50%,#030e104d 72%,transparent 98%)}
+}
+@media(max-width:390px){
+ header .logo{width:18.5vw}
+ header nav{gap:2.65vw;font-size:clamp(.81rem,3.62vw,.94rem)}
+ .teich .act{gap:1.05em}
+ .teich .act .cta{padding-inline:1.06em}
+ .teich .act a{font-size:.91rem}
+}
+@media(max-width:340px){
+ header .logo{width:17.5vw}
+ header nav{gap:2.33vw}
+ .teich .act a{font-size:.855rem}
+ .teich .act{gap:.84em}
+ .teich .intro{padding-top:76px;padding-bottom:82px}
+ .teich .weg p{font-size:.97rem}
+}
+@media (min-width:761px) and (orientation:portrait){
+ .teich .intro h1{font-size:8.35vw}
+ .teich .weg{width:45vw}
+}
+@media (max-height:585px) and (orientation:landscape){
+ .teich.lichtbild{min-height:max(100svh,372px);padding-block:76px 32px}
+ .teich .intro h1{font-size:min(8.5vw,13svh);margin:.18em 0 .25em}
+ .teich .intro>p{font-size:.86rem}
+ .teich .weg{width:min(50vw,27em)}
+ .teich .weg p{font-size:.93rem;line-height:1.35}
+ .teich .act{margin-top:13px;gap:12px;font-size:.88rem}
+ .teich .act .cta{font-size:inherit;min-height:44px}
+ .am-wasser{font-size:.82rem;gap:16px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+
+/* Two independent identity studies open the portfolio. */
+.home>.film{margin-top:clamp(40px,5vw,105px)}
+.entwuerfe{margin-bottom:clamp(48px,6vw,120px)}
+.work.frei .legend h3{font-size:clamp(1.68rem,3.3vw,4.5rem);font-weight:530}
+.work.frei .legend p{max-width:none;display:flex;align-items:baseline;justify-content:space-between;gap:.4em 1em;flex-wrap:wrap;grid-column:1/-1;color:#dfdfd8;margin:0}
+.frei .legend p span{font-size:.88em;color:var(--accent)}
+.entwurfsbild{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.54;background:#1d313e}
+.entwurfsbild picture,.entwurfsbild picture img{width:100%;height:100%;object-fit:cover;object-position:72% 62%}
+[data-cover=endstation] .es-bild img{object-position:94% 12%}
+.wappen{position:absolute;color:white;left:7%;top:44%;width:32%;transform:translateY(-50%)}
+.wappen svg{display:block;width:100%;height:auto}
+.entwurfsbild[data-cover=firn]:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06122582,transparent 54%);z-index:0;pointer-events:none}
+.entwurfsbild .wappen{z-index:2;transition:color .48s var(--ease)}
+.entwurfsbild .lichtwechsel,.entwurfsbild .riss{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;object-fit:cover;object-position:72% 62%;transition:opacity .46s var(--ease)}
+.entwurfsbild .riss{z-index:1;transition-duration:.54s}
+.entwurfsbild .riss.sichtbar{opacity:.68;transition-duration:.08s}
+.entwurfsbild[data-cover=endstation] .lichtwechsel{object-position:94% 12%}
+.entwurfsbild.ahnung .lichtwechsel{opacity:1;transition-duration:.96s}
+.entwurfsbild.ahnung[data-cover=firn] .lichtwechsel{transition-delay:.2s}
+.entwurfsbild.ahnung[data-cover=endstation] .wappen{color:#fff8eb}
+@media(max-aspect-ratio:4/5){
+ .entwurfsbild[data-cover=firn] :is(.lichtwechsel,picture img){object-position:50% 60%}
+}
+@media(max-aspect-ratio:78/100){
+ .entwurfsbild[data-cover=endstation] :is(.lichtwechsel,picture img){object-position:62% 34%}
+}
+@media(prefers-reduced-motion:reduce){
+ .entwurfsbild :is(.lichtwechsel,.riss,.wappen){transition:none}
+}
+.entwurfsbild[data-cover=endstation] .wappen{color:#0c1733;top:17%;width:49%}
+@media(max-aspect-ratio:4/5){
+ .entwurfsbild[data-cover=firn]{aspect-ratio:4/5}
+ .entwurfsbild[data-cover=firn] .wappen{top:17%;width:39%}
+}
+@media(max-aspect-ratio:78/100){.entwurfsbild[data-cover=endstation]{aspect-ratio:4/5}}
+@media(min-width:761px) and (max-width:1030px){
+ .work.frei .legend{grid-template-columns:1fr auto}
+ .work.frei .legend p{font-size:.94rem}
+}
+@media(max-width:760px){
+ .work.frei .legend p{font-size:.96rem}
+ .work.frei .legend h3{font-size:clamp(1.5rem,6.1vw,2.4rem)}
+}
+
+/* Das Blatt hat dasselbe Seitenverhältnis wie die Karte, 85 × 55 mm. */
+.home>.perlmutt{
+ --blatt:min(66vw,95svh,1130px);
+ --tinte:#07191b;
+ position:relative;isolation:isolate;
+ margin-top:clamp(76px,10vw,194px);padding-bottom:clamp(22px,3.5vw,70px);
+ background:linear-gradient(180deg,var(--paper),#0a1517 48%,var(--tinte) 97%);
+ scroll-margin-top:max(0px,calc(34svh - var(--blatt)*.32353));
+}
+.perlmutt::before{
+ content:"";position:absolute;z-index:-1;inset:-12% 0 0;pointer-events:none;
+ background:radial-gradient(ellipse 57% 51% at 52% 48%,#103f4959,transparent);
+}
+.seide{width:var(--blatt);max-width:100%;margin-inline:auto}
+.poster{
+ --mischung:100%;--reflex:72%;
+ isolation:isolate;position:relative;overflow:hidden;display:grid;place-items:center;
+ width:100%;aspect-ratio:85/55;touch-action:pan-y pinch-zoom;user-select:none;
+ background-color:#103441;
+ background-image:linear-gradient(117deg,transparent 8%,#8ab2c30c calc(var(--reflex) - 19%),#c9e9f527 var(--reflex),transparent calc(var(--reflex) + 17%)),
+  linear-gradient(36deg,#0004,transparent 55%,#0003);
+ box-shadow:0 1px 1px #0008,0 9px 17px -12px #000a,0 36px 75px -36px #0009;
+}
+.poster::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ box-shadow:inset 0 1px #fffa, inset 1px 0 #d9f8ff31,inset 0 -1px #001116b8;
+ opacity:.34
+}
+.poster[tabindex]{cursor:ew-resize}
+@media(scripting:enabled){html:not(.ruhig) .perlmutt .poster{--mischung:0%;--reflex:20%}}
+.poster:focus-visible{outline:2px solid #e0e9ec;outline-offset:6px}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.poster.glanz canvas{opacity:1}
+.papierlogo{width:60%;color:#e1ecf1;filter:drop-shadow(0 1px .5px #031317cc)}
+.papierlogo svg{width:100%;height:auto}
+.poster.glanz .papierlogo{visibility:hidden}
+.poster:not(.glanz)::before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:repeating-radial-gradient(ellipse 74% 61% at 0 -17%,#b7d1d923 0 1px,transparent 1.6px 6px),
+ repeating-radial-gradient(ellipse 71% 65% at 100% 119%,#bdd1da1c 0 1px,transparent 1.6px 6px);
+ mask-image:linear-gradient(143deg,#000b,transparent 36% 66%,#000b)
+}
+@supports(color:color-mix(in srgb,red,blue)){
+ .poster{background-color:color-mix(in srgb,#113948 var(--mischung),#161616)}
+ .papierlogo{color:color-mix(in srgb,#e1ecf1 var(--mischung),#f1ad79)}
+}
+.seide figcaption{display:flex;max-width:none;justify-content:center;margin-top:clamp(12px,1.5vw,26px)}
+.seide .line{
+ display:inline-flex;align-items:center;gap:.55em;min-height:44px;
+ font-size:clamp(1rem,1.32vw,1.45rem);text-decoration:none;color:#e0ebec
+}
+.seide .line::after{
+ content:"";width:.76em;height:.76em;
+ background:linear-gradient(currentColor,currentColor) top right / 82% 1.5px no-repeat,
+ linear-gradient(currentColor,currentColor) top right / 1.5px 82% no-repeat,
+ linear-gradient(135deg,transparent calc(50% - .8px), currentColor calc(50% - .65px) calc(50% + .65px), transparent calc(50% + .8px));
+ transition:translate .36s var(--ease)
+}
+.seide .line:is(:hover,:focus-visible)::after{translate:.12em -.12em}
+@media(max-width:960px){.home>.perlmutt{--blatt:min(86vw,96svh)}}
+@media(max-width:700px){.home>.perlmutt{--blatt:min(90vw,105svh)}.papierlogo{width:70%}}
+@media(forced-colors:active){
+ .poster{outline:1px solid CanvasText}
+ .poster.glanz canvas{visibility:hidden}
+ .poster .papierlogo{visibility:visible;color:CanvasText}
+}
+html[data-page=perlmutt]{--accent:#c1dce4;--paper:#08191d}
+.studie{padding-inline:var(--pad);isolation:isolate;position:relative}
+.studie .anfang{gap:12px;padding-block:clamp(10px,1.4vw,25px) clamp(22px,2.6vw,48px)}
+.studie .anfang h1{font-size:clamp(2rem,min(5.6vw,7.8svh),7.2rem)}
+.studie .anfang .line{font-size:clamp(.95rem,1.22vw,1.3rem)}
+.studie .poster{max-width:min(1130px,95svh);margin-inline:auto}
+.studie #bedienung{
+ max-width:60ch;margin:clamp(18px,2.4svh,40px) auto 0;text-align:center;text-wrap:balance;
+ font-size:clamp(.95rem,1.18vw,1.35rem);color:#cadde2
+}
+.studie .schluss{max-width:1340px;margin:clamp(56px,7vw,120px) auto 0;gap:3vw}
+.studie .schluss a{justify-self:end}
+@media(max-width:740px){
+ .studie .anfang h1{font-size:clamp(2rem,9.8vw,3.7rem)}
+ .studie .anfang .line{font-size:.875rem}
+ .studie .schluss{gap:22px}
+ .studie .schluss a{justify-self:start}
+}
+@media(max-height:520px) and (orientation:landscape){
+ html[data-page=perlmutt] header{height:60px}
+ .studie .anfang{padding-block:0 14px}
+ .studie .anfang h1{font-size:2rem}
+ .studie .poster{max-width:92svh}
+}
+
+/* A second view through the same water. */
+.blick{
+ isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:5vw;align-items:center;overflow:hidden;background:#07282b url(src/bilder/teich/grund.webp) center/cover;
+ padding-block:clamp(70px,7.25vw,168px);touch-action:pan-y pinch-zoom
+}
+.blick:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#07191b,transparent 20%),linear-gradient(90deg,#02191ecd,transparent 66%)}
+.home>.blick{margin-top:0}
+.blick canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.blick.an canvas{opacity:1}
+.blick .portraittext h2{font-family:Baskerville,serif;font-weight:400;font-size:clamp(3.1rem,5.4vw,9rem);letter-spacing:-.044em;line-height:1.01;margin-bottom:.54em}
+.persoenlich{max-width:44ch;font-size:clamp(1.05rem,1.35vw,1.7rem);letter-spacing:-.02em;line-height:1.5;color:#f5f3eb}
+.persoenlich .quiet{color:var(--kupfer)}
+.persoenlich .line{margin-top:1.5em}
+.blick__fenster{position:relative;width:min(100%,78svh);aspect-ratio:1;justify-self:center;margin:0}
+.blick__fenster img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.blick.an .blick__fenster img{opacity:0}
+.blick .still{position:absolute;right:var(--pad);bottom:clamp(18px,3vw,58px)}
+.home>.studio{margin:0;padding-block:clamp(68px,8vw,140px)}
+.studio .angebot{padding-top:0;border-top:0}
+@media(max-width:810px){
+ .blick{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:70px}
+ .portraittext{display:contents}
+ .blick .portraittext h2{font-size:clamp(2.45rem,9vw,4.9rem);margin-bottom:0;max-width:17ch}
+ .blick__fenster{grid-row:2;width:min(87%,50svh);margin-bottom:4px}
+ .persoenlich{font-size:1.03rem;max-width:54ch}
+ .blick:before{background:linear-gradient(#07191b,transparent 18% 43%,#042023b0 63%)}
+}
+@media(prefers-reduced-motion:reduce){.blick canvas{transition:none}}
+@media(forced-colors:active){.teich.an h1,.teich.an .punkt{color:CanvasText}.blick.an .blick__fenster img{opacity:1}.teich canvas,.blick canvas{display:none}}

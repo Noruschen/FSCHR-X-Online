@@ -1,0 +1,22 @@
+/* Der Weg zurück zum Studio. Liegt auf jeder erfundenen Projektseite unten links, auf Handys unten rechts. Dunkel mit weissem Rand: So steht der Knopf auf hellem Schnee, auf Farbe und in der Nacht.
+   src/js/rueckweg.js kürzt den Text zwischen Anfang und Ende der Seite und schiebt das Schild mit --fx-hoch über alles Bedienbare, das darunter läge. */
+.fx-rueck{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;height:44px;padding:0 16px 0 12px;white-space:nowrap;background:#0d1819f0;color:#fff;box-shadow:0 0 0 1px #fff8,0 3px 15px rgb(0 0 0/.22);border-radius:99px;font:500 14px/1.3 system-ui,sans-serif;letter-spacing:0;text-decoration:none;translate:0 var(--fx-hoch,0px);transition:translate 260ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
+.fx-rueck svg{width:17px;height:17px;max-width:none;flex:none;fill:currentColor}
+.fx-text{display:flex}
+.fx-mehr{max-width:7em;overflow:hidden;white-space:pre;transition:max-width 260ms cubic-bezier(.23,1,.32,1),opacity 200ms cubic-bezier(.23,1,.32,1)}
+.fx-rueck.kurz:not(:focus-visible) .fx-mehr{max-width:0;opacity:0}
+.fx-rueck.fort{visibility:hidden}
+.fx-rueck:active{transform:scale(.97)}
+.fx-rueck:focus-visible{outline:3px solid #1d1d1b;outline-offset:4px;box-shadow:0 0 0 4px #fff}
+@media (hover:hover) and (pointer:fine){.fx-rueck:hover{background:#102222;color:#ffc296}.fx-rueck.kurz:hover .fx-mehr{max-width:7em;opacity:1}}
+/* Auf Handys sitzt es rechts, dort liegt es beim Scrollen viel seltener auf Text */
+@media (max-width:480px){.fx-rueck{left:auto;right:max(12px,env(safe-area-inset-right))}}
+@media (prefers-reduced-motion:reduce){nav .fx-rueck,nav .fx-mehr{transition:none}}
+html.ruhig .fx-rueck,html.ruhig .fx-mehr{transition:none}
+@media print{.fx-rueck,.sprung{display:none!important}}
+/* Eigene Kontrastfarben des Systems: Die Logos bekommen eine Fläche, sonst liegen sie dunkel auf dunklen Bildern */
+@media (forced-colors:active){.kopf :is(.kopf__logo,.kopf-marke,.marke){background:Canvas}
+  /* Knöpfe und Felder verlieren ihre Fläche, darum eine Kante. Gewähltes bekommt die Auswahlfarbe des Systems */
+  :where(button,select,textarea,input:not([type=range],[type=radio],[type=checkbox])){outline:1px solid ButtonText;outline-offset:-1px}
+  :where(label:has(:checked),:checked+label,[aria-pressed=true],[aria-selected=true],[aria-checked=true]){outline:3px solid Highlight;outline-offset:1px}
+}

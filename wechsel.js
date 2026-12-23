@@ -1,4 +1,4 @@
-// Pair only the selected work with its detail image. No click interception or scroll override.
+// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
@@ -14,11 +14,15 @@
   vt.updateCallbackDone?.catch(()=>{})
   if(reduced.matches){vt.skipTransition();return}
   const nav=event.activation||window.navigation?.activation
+  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
   const from=key(nav?.from?.url),to=key(nav?.entry?.url)
   const before=event.type==='pageswap'
   const index=root.dataset.page==='index'
   let image
-  if(index){
+  const page=root.dataset.page
+  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+   image=document.querySelector('.poster')
+  }else if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(document.querySelector('.keyimage [data-cover]')){
@@ -34,8 +38,8 @@
   if(image){
    image.style.viewTransitionName='arbeit'
    // Only the incoming, still undecoded photo may hold the last frame.
-   const img=image.querySelector('img')
-   if(!before&&!img.complete&&vt.waitUntil){
+   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   if(!before&&img&&!img.complete&&vt.waitUntil){
     vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
    }
   }

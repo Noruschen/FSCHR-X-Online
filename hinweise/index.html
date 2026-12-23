@@ -7,12 +7,16 @@
  <meta property="og:title" content="Credits & Datenschutz · FSCHR X">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://fschrx.ch/hinweise/">
- <meta property="og:image" content="https://fschrx.ch/bilder/licht.webp">
+ <meta property="og:image" content="https://fschrx.ch/bilder/karten.webp">
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=b0ede14"><link rel="stylesheet" href="../lichtform.css?v=b0ede14">
- <script>// Pair only the selected work with its detail image. No click interception or scroll override.
+ <link rel="stylesheet" href="../basis.css?v=e1b09c7"><link rel="stylesheet" href="../studio.css?v=e1b09c7">
+ <link rel="stylesheet" href="../mix.css?v=e1b09c7">
+ 
+ 
+ 
+ <script>// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const root=document.documentElement
@@ -28,11 +32,15 @@
   vt.updateCallbackDone?.catch(()=>{})
   if(reduced.matches){vt.skipTransition();return}
   const nav=event.activation||window.navigation?.activation
+  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
   const from=key(nav?.from?.url),to=key(nav?.entry?.url)
   const before=event.type==='pageswap'
   const index=root.dataset.page==='index'
   let image
-  if(index){
+  const page=root.dataset.page
+  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+   image=document.querySelector('.poster')
+  }else if(index){
    const project=before?to:from
    if(project)image=document.querySelector('.work [data-cover="'+project+'"]')
   }else if(document.querySelector('.keyimage [data-cover]')){
@@ -48,8 +56,8 @@
   if(image){
    image.style.viewTransitionName='arbeit'
    // Only the incoming, still undecoded photo may hold the last frame.
-   const img=image.querySelector('img')
-   if(!before&&!img.complete&&vt.waitUntil){
+   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   if(!before&&img&&!img.complete&&vt.waitUntil){
     vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
    }
   }
@@ -60,8 +68,8 @@
  addEventListener('pagereveal',prepare)
 })()
 </script>
- <noscript><style>#bedienung,.material,.lupeIcon,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}.lupe{cursor:default}</style></noscript>
- <script defer src="../studio.js?v=b0ede14"></script>
+ <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
+ <script defer src="../studio.js?v=e1b09c7"></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -81,14 +89,14 @@
   </g>
 </svg>
 </a>
- <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#labor">Studien</a><a href="../#studio">Studio</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="notes"><h1>Credits & Datenschutz</h1><h2>FSCHR X</h2><p>Ich bin Alexander Fischer und für diese Website verantwortlich. Du erreichst mich unter <a class="line" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a>.</p>
-<h2>Werke</h2><p>Das Druckhaus · Freie Modellstudie in Blender.</p><p>FSCHR X · Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</p><p>PrintSim · Aufgaben, Bedienkonzept und Tests von Alexander Fischer. Für die Entwicklung habe ich Claude eingesetzt.</p>
+ <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#studio">Über mich</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="notes"><h1>Credits & Datenschutz</h1><h2>FSCHR X</h2><p>Ich bin Alexander Fischer und für diese Website verantwortlich. Du erreichst mich unter <a class="line" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a>.</p>
+<h2>Werke</h2><p>Firn · Freier Entwurf für eine fiktive Goldschmiede. Die Ringe sind in Blender gerendert. Die Bilder von Händen, Atelier und Etui sind mit KI entstanden.</p><p>Endstation · Freier Entwurf für eine fiktive Beiz. Die Bilder und Filmszenen mit den Gästen sind mit KI entstanden. Fahrplan, Menü und Reservation dienen der Demonstration.</p><p>Das Druckhaus · Freie Modellstudie in Blender.</p><p>FSCHR X · Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</p><p>PrintSim · Aufgaben, Bedienkonzept und Tests von Alexander Fischer. Für die Entwicklung habe ich Claude eingesetzt.</p>
 <p>Das Erdgeschoss im Druckhaus ist frei entworfen. Die Rechte an allen gezeigten Werken bleiben bei ihren jeweiligen Urheberinnen und Urhebern.</p>
-<h2>Gestaltung und Technik</h2><p>Idee, Marke, fachliche Vorgaben und Auswahl der Arbeiten stammen von mir. Für Entwürfe, Texte, das Druckhausmodell, die Programmierung der Website und der interaktiven Studien sowie für Tests habe ich OpenAI Codex eingesetzt.</p>
-<p>Schrift <a class="line" href="../manrope-lizenz.txt">Manrope, SIL Open Font License</a> und <a class="line" href="../baskervville-lizenz.txt">Baskervville, SIL Open Font License</a>.</p>
-<h2>Daten</h2><p>Diese Website liegt bei GitHub Pages. Beim Aufrufen erhält der Hostingdienst technische Daten wie die IP-Adresse und die angeforderte Datei. Im Portfolio verwende ich keine Analyse- oder Werbedienste. Für die kurze Logoanimation merkt sich der Browser nur im aktuellen Tab, ob du die Startseite schon besucht hast. Bilder, Filme und Schriftdateien kommen von derselben Adresse.</p><p>Instagram öffnet sich erst, wenn du dem Link folgst. Der E-Mail-Link öffnet dein Mailprogramm. Erst wenn du eine Nachricht sendest, erhalte ich deine Angaben zur Bearbeitung der Anfrage.</p><a class="line" href="../">Zur Startseite</a></article></main>
+<h2>Gestaltung und Technik</h2><p>Idee, Marke, fachliche Vorgaben und Auswahl der Arbeiten stammen von mir. Für Gestaltung, Code, Texte und Tests habe ich mit Claude und OpenAI Codex gearbeitet. Das Unterwasserporträt basiert auf einem Foto von mir. Die Forellenhaut, der Teich und das Porträt wurden mit KI gestaltet. Die Bewegung der Forelle und die Wellen werden im Browser berechnet.</p>
+<p>Schrift <a class="line" href="../manrope-lizenz.txt">Manrope, SIL Open Font License</a> und <a class="line" href="../baskervville-lizenz.txt">Baskervville</a>. Für die fiktiven Betriebe wurden eigene Schriften gewählt. <a class="line" href="../live/firn/schrift/OFL.txt">Faculty Glyphic</a> für Firn und <a class="line" href="../live/endstation/schrift/OFL.txt">Sofia Sans Semi Condensed</a> für Endstation, jeweils unter der SIL Open Font License.</p>
+<h2>Daten</h2><p>Diese Website liegt bei GitHub Pages. Beim Aufrufen erhält der Hostingdienst technische Daten wie die IP-Adresse und die angeforderte Datei. Im Portfolio verwende ich keine Analyse- oder Werbedienste. Für die kurze Logoanimation merkt sich der Browser nur im aktuellen Tab, ob du die Startseite schon besucht hast. Die Einstellung für Bewegung gilt für diesen Tab. Bilder, Filme und Schriftdateien kommen von derselben Adresse.</p><p>Die Kursnachweise öffnen sich lokal. «Online prüfen» führt zur Claude Academy. Auch Instagram und PrintSim werden erst beim Anklicken des jeweiligen Links aufgerufen. Der E-Mail-Link öffnet dein Mailprogramm. Erst wenn du eine Nachricht sendest, erhalte ich deine Angaben zur Bearbeitung der Anfrage.</p><a class="line" href="../">Zur Startseite</a></article></main>
  <footer id="kontakt">
- <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Schick mir eine Arbeit, die du gerne öfter machen würdest. Gemeinsam finden wir den richtigen Einstieg für deine Website.</p>
+ <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Erzähl mir kurz, was du machst und wen du erreichen möchtest. Ein Foto oder ein Link ist ein guter Anfang.</p>
  <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
  <div class="foot"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>

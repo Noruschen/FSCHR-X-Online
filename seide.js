@@ -1,29 +1,22 @@
-// FSCHR X — pearlescent stock and a recessed silver die.
-// The mask uses the original vector outlines at a fixed aspect ratio.
-(() => {
+// Ein Lichtweg vom Kupfer auf Schwarz zum Silber im Blau des Porträts.
+import {ruhe} from './src/js/ruhe.js'
 const sheet=document.querySelector('.poster')
-if(!sheet)return
-if(sheet.closest('.labor')&&'IntersectionObserver' in window){
- const prewarm=new IntersectionObserver(entries=>{
-  if(!entries.some(e=>e.isIntersecting))return
-  prewarm.disconnect()
-  begin()
- },{rootMargin:'760px 0px'})
- prewarm.observe(sheet)
-}else begin()
-function begin(){
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const canvas=document.createElement('canvas')
-canvas.setAttribute('aria-hidden','true')
-const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'})
-function fallback(){
- sheet.classList.remove('glanz')
- sheet.removeAttribute('tabindex')
- const label=document.getElementById('bedienung')
- if(label)label.textContent='Silber trifft auf cremefarbenes Papier. Die feinen Linien am Rand sind der Struktur einer Prägung nachempfunden.'
+if(sheet){
+ if(sheet.closest('.perlmutt')&&'IntersectionObserver' in window){
+  const prewarm=new IntersectionObserver(entries=>{
+   if(!entries.some(e=>e.isIntersecting))return
+   prewarm.disconnect()
+   begin(sheet)
+  },{rootMargin:'920px 0px'})
+  prewarm.observe(sheet)
+ }else begin(sheet)
 }
-if(!gl)return fallback()
-sheet.tabIndex=0
+
+function renderer(sheet,wake){
+ const canvas=document.createElement('canvas')
+ canvas.setAttribute('aria-hidden','true')
+ const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'})
+ if(!gl)return
 const program=gl.createProgram()
 function attach(kind,source){
  const shader=gl.createShader(kind)
@@ -71,126 +64,194 @@ void main(){
  float beam=x+tilt*v.y-light.x+.032*sin(4.*y-2.*x);
  float pearl=stripe(beam,19.);
  float edge=stripe(beam-.33,38.)+stripe(beam+.48,17.);
- float fill=.68+.26*cos(6.3*x+1.3*y-.7)+.11*sin(7.*y+4.*x);
- vec3 base=mix(vec3(.784,.772,.728),vec3(.952,.922,.862),fill);
- base+=vec3(.114,.126,.149)*pearl+vec3(.044,.035,.027)*edge;
- base+=vec3(-.005,.011,.028)*sin(8.*beam+.8*y);
- base+=fine*.053+flake*.028+fibers*.022+dust*.028;
- base+=max(.0,flake-.375)*pearl*.38;
- // Blind-embossed contour lines growing from two opposite corners.
- float k1=y+.235*sin(4.9*x+.75)+.43*x-.215;
- float k2=1.-y+.235*sin(4.9*(1.-x)+.75)+.43*(1.-x)-.215;
+ // A dark pearlescent stock picks up the blue of the water as the light crosses it.
+ float facing=.5+.5*cos(5.3*x+2.1*y-.46);
+ float sheen=stripe(beam+.015,6.8);
+ float narrow=stripe(beam-.06,98.);
+ vec3 mica=vec3(.024,.036,.05)*sin(7.9*beam+.64*y);
+ float paper=fine*.038+flake*.025+fibers*.023+dust*.018;
+ float shimmer=pow(max(0.,flake*2.),6.)*(.024+.105*pearl);
+ vec3 base=mix(vec3(.029,.115,.149),vec3(.061,.218,.266),.26+.74*facing);
+ base+=vec3(.065,.098,.129)*sheen+vec3(.032,.054,.055)*edge;
+ base+=vec3(.052,.058,.07)*narrow+mica*.52+paper+shimmer;
+ // Blind-embossed lines pick up the surface ripples from opposite corners.
+ float k1=y+.21*sin(4.85*x+.715)+.42*x-.198;
+ float k2=1.-y+.21*sin(4.85*(1.-x)+.715)+.42*(1.-x)-.198;
  float curve=min(k1,k2);
- float ribbon=(1.-smoothstep(.08,.40,curve))*smoothstep(.15,.58,abs(x-.5)+abs(y-.5));
- float count=clamp(size.y/px/7.,38.,104.);
+ float ribbon=(1.-smoothstep(.05,.42,curve))*smoothstep(.12,.54,abs(x-.5)+abs(y-.5));
+ float count=clamp(size.y/px/6.3,34.,108.);
  float wave=curve*count;
- float lines=hair(wave);
- float lit=hair(wave+.21);
- base+=ribbon*(lit*.126-lines*.134)*(.65+.6*pearl);
- // The milled edges catch a narrow highlight opposite the darker shoulder.
+ float lines=hair(wave),lit=hair(wave+.20);
  float shoulder=(b-a)*.22+(d-c)*.14;
- base+=shoulder;
+ base+=ribbon*vec3(.75,.95,1.)*(lit*.132-lines*.098)*(.57+.9*pearl)+shoulder*.52;
+ // The foil reflects two broad softboxes and a narrow silvery edge.
  float r=(q.x*.95+.18*q.y)+.18*light.y-.88*light.x;
- float mirror=.16+.25*stripe(r+.18,37.)+.43*stripe(r-.26,86.)+.32*stripe(r-.58,33.);
- mirror+=.085*sin(20.*r+q.y*2.)+.068*cos(8.*r-.3);
+ float mirror=.24+.25*stripe(r+.18,37.)+.43*stripe(r-.26,86.)+.32*stripe(r-.58,33.);
+ mirror+=.071*sin(20.*r+q.y*2.)+.064*cos(8.*r-.3);
  mirror+=.15*stripe(r+.08,540.)+.24*stripe(r-.19,340.);
- mirror+=.093*grain(floor(vec2(u.x*.074,u.y)))+.098*fine;
- vec3 silver=vec3(.965,.976,1.)*mirror+vec3(.046,.043,.032);
- silver+=(a-b)*.59+(c-d)*.10;
- // A band of reflected light changes the substrate as it crosses the logo.
- float track=1.74*progress-.37-uv.x-.14*v.y-.045*sin(4.7*y+3.*x);
- float exposed=smoothstep(-.24,.24,track);
- vec3 charcoal=vec3(.078,.068,.059)+.054*pearl+.024*edge;
- charcoal+=fine*.028+fibers*.012+shoulder*.38+ribbon*(lit*.036-lines*.041);
- vec3 copper=vec3(.47,.194,.083)+vec3(.94,.71,.56)*mirror;
- copper+=vec3(.39,.32,.3)*stripe(track,112.)+(a-b)*.38+(c-d)*.143;
+ mirror+=.075*grain(floor(vec2(u.x*.074,u.y)))+.076*fine;
+ vec3 silver=vec3(.225,.275,.304)+vec3(.94,.94,.945)*mirror;
+ silver+=(a-b)*.54+(c-d)*.14;
+ vec3 charcoal=mix(vec3(.048,.049,.05),vec3(.093,.091,.087),facing);
+ charcoal+=vec3(.068,.066,.062)*sheen+vec3(.036,.034,.031)*edge+paper*.78+shimmer*.64;
+ charcoal+=shoulder*.42+ribbon*(lit*.081-lines*.064)*(.58+.76*pearl);
+ vec3 copper=vec3(.405,.143,.048)+vec3(.984,.769,.563)*mirror;
+ copper+=(a-b)*.49+(c-d)*.135;
+ float track=1.77*progress-.385-uv.x-.235*v.y-.038*sin(4.7*y+3.*x);
+ float exposed=smoothstep(-.23,.23,track);
+ float flash=stripe(track,92.);
+ vec3 glint=mix(vec3(1.,.78,.62),vec3(.78,.94,1.),exposed);
  vec3 color=mix(mix(charcoal,copper,m),mix(base,silver,m),exposed);
- color+=.085*vec3(.98,.78,.52)*stripe(track,32.);
+ color+=glint*(.032*stripe(track,24.)+.039*flash+m*(.34*flash+.22*stripe(track,560.)));
  frag=vec4(color,1.);
 }`)
 gl.linkProgram(program)
-if(!gl.getProgramParameter(program,gl.LINK_STATUS))return fallback()
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))return
 gl.useProgram(program)
 const uniforms=['size','light','logoWidth','px','progress'].map(n=>gl.getUniformLocation(program,n))
 const texture=gl.createTexture()
 gl.bindTexture(gl.TEXTURE_2D,texture)
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
-const band=sheet.closest('.labor')
-let progress=1,manual=false
-function scrollLight(){
- if(!band||!visible||document.hidden)return
- const bounds=sheet.getBoundingClientRect()
- const t=(innerHeight*.92-bounds.top-bounds.height*.35)/(.59*innerHeight)
- progress=reduced.matches?1:Math.max(0,Math.min(1,t))
- if(!manual){tx=.18+progress*.57;ty=.35+progress*.33}
- wake()
-}
-let ready=false,visible=true,x=.30,y=.58,tx=x,ty=y,scheduled=0,last=0,until=0
-function wake(){
- if(visible&&ready&&!document.hidden&&!scheduled)scheduled=requestAnimationFrame(draw)
-}
-function draw(now){
- scheduled=0
- if(!ready||!visible||document.hidden)return
- const width=sheet.clientWidth,height=sheet.clientHeight
- if(!width||!height)return
- const scale=Math.min(devicePixelRatio*1.25,2.25,2440/width)
- const w=Math.round(width*scale),h=Math.round(height*scale)
- if(canvas.width!==w||canvas.height!==h){
-  canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)
+ let ready=false
+ canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault()
+  ready=false
+  sheet.classList.remove('glanz')
+  wake()
+ })
+ const original=sheet.querySelector('svg').cloneNode(true)
+ original.setAttribute('width',2298)
+ original.setAttribute('height',420)
+ const picture=new Image()
+ picture.onload=()=>{
+  if(gl.isContextLost())return
+  const raster=document.createElement('canvas')
+  raster.width=2330;raster.height=452
+  raster.getContext('2d').drawImage(picture,16,16)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,raster)
+  gl.generateMipmap(gl.TEXTURE_2D)
+  sheet.append(canvas)
+  ready=true;wake()
  }
- const f=reduced.matches?1:1-Math.exp(-Math.min(now-last,55)*.009)
- last=now
- const start=now<until&&!reduced.matches
- if(start){tx=.33+.55*Math.sin((1-(until-now)/2850)*Math.PI)**2;ty=.46}
- x+=(tx-x)*f;y+=(ty-y)*f
- gl.uniform2f(uniforms[0],w,h);gl.uniform2f(uniforms[1],x,y)
- gl.uniform1f(uniforms[2],Math.min(h*2.4,w*(width<600?.73:width<980?.59:.515)))
- gl.uniform1f(uniforms[3],scale);gl.uniform1f(uniforms[4],progress)
- gl.drawArrays(gl.TRIANGLES,0,3)
- sheet.classList.add('glanz')
- if(start||Math.abs(x-tx)+Math.abs(y-ty)>.0007)wake()
+ picture.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(original))
+ return (width,height,x,y,finish)=>{
+  if(!ready)return false
+  const scale=Math.min(devicePixelRatio*1.25,2.25,2440/width)
+  const w=Math.round(width*scale),h=Math.round(height*scale)
+  if(canvas.width!==w||canvas.height!==h){
+   canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)
+  }
+  gl.uniform2f(uniforms[0],w,h);gl.uniform2f(uniforms[1],x,y)
+  gl.uniform1f(uniforms[2],w*(innerWidth<=700?.70:.60))
+  gl.uniform1f(uniforms[3],scale);gl.uniform1f(uniforms[4],finish)
+  gl.drawArrays(gl.TRIANGLES,0,3)
+  if(!sheet.classList.contains('glanz'))sheet.classList.add('glanz')
+  return true
+ }
 }
-function move(e){
- const r=sheet.getBoundingClientRect()
- manual=true;until=0
- tx=.025+.95*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))
- ty=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))
- wake()
+
+function begin(sheet){
+ const band=sheet.closest('.perlmutt')
+ const limit=n=>Math.max(0,Math.min(1,n))
+ const automatic=(bounds=sheet.getBoundingClientRect())=>{
+  if(!band||ruhe.matches)return 1
+  const center=(bounds.top+bounds.height*.5)/innerHeight
+  return limit((.79-center)/.45)
+ }
+ let target=automatic(),finish=target,tx=.19+finish*.56,ty=.36+finish*.27,x=tx,y=ty
+ let frame=0,last=0,visible=true,pressed=false,draw
+ function wake(){
+  if(visible&&!document.hidden&&!frame)frame=requestAnimationFrame(paint)
+ }
+ function paint(now){
+  frame=0
+  if(!visible||document.hidden)return
+  const w=sheet.clientWidth,h=sheet.clientHeight
+  if(!w||!h)return
+  const ease=ruhe.matches?1:1-Math.exp(-Math.min(now-last,50)*.015)
+  last=now
+  const follow=(from,to)=>Math.abs(to-from)<.0009?to:from+(to-from)*ease
+  x=follow(x,tx);y=follow(y,ty);finish=follow(finish,target)
+  if(!draw?.(w,h,x,y,finish)){
+   sheet.style.setProperty('--mischung',(finish*100).toFixed(1)+'%')
+   sheet.style.setProperty('--reflex',(x*100).toFixed(1)+'%')
+  }
+  if(x!==tx||y!==ty||finish!==target)wake()
+ }
+ function position(n){
+  target=limit(n)
+  const value=String(Math.round(100*target))
+  if(sheet.getAttribute('aria-valuenow')!==value){
+   sheet.setAttribute('aria-valuenow',value)
+   sheet.setAttribute('aria-valuetext',value==='0'?'Kupfer auf Schwarz':value==='100'?'Silber auf Blau':value+' Prozent Silber')
+  }
+  tx=.19+target*.56;ty=.36+target*.27
+  wake()
+ }
+ function scrollLight(){
+  if(!band||document.hidden)return
+  // A viewport change and a hash jump can arrive in the same frame.
+  // Use the current sheet bounds, including when it has just come back into view.
+  const r=sheet.getBoundingClientRect()
+  const entered=!visible
+  visible=r.bottom>=-120&&r.top<=innerHeight+120
+  if(!visible)return
+  const n=automatic(r)
+  if(!entered&&n===target)return
+  position(n)
+  if(entered){finish=target;x=tx;y=ty}
+ }
+ function move(e){
+  if(!e.isPrimary||e.pointerType==='touch'&&!pressed)return
+  const r=sheet.getBoundingClientRect()
+  const left=limit((e.clientX-r.left)/r.width)
+  if(!band||pressed)position((left-.095)/.81)
+  tx=.025+.95*left;ty=limit((e.clientY-r.top)/r.height)
+  wake()
+ }
+ sheet.tabIndex=0
+ sheet.setAttribute('role','slider')
+ sheet.setAttribute('aria-describedby','bedienung')
+ sheet.setAttribute('aria-label','FSCHR X auf Perlmuttpapier, von Kupfer zu Silber')
+ sheet.setAttribute('aria-valuemin','0')
+ sheet.setAttribute('aria-valuemax','100')
+ sheet.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  const n={ArrowLeft:target-.08,ArrowRight:target+.08,ArrowDown:target-.08,ArrowUp:target+.08,Home:0,End:1}[e.key]
+  if(typeof n!=='number')return
+  e.preventDefault();position(n)
+ })
+ sheet.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button)return
+  pressed=true
+  if(sheet.setPointerCapture)sheet.setPointerCapture(e.pointerId)
+  move(e)
+ })
+ sheet.addEventListener('pointermove',move)
+ for(const name of ['pointerup','pointercancel','lostpointercapture']){
+  sheet.addEventListener(name,()=>{pressed=false})
+ }
+ sheet.addEventListener('pointerleave',e=>{
+  if(pressed||e.pointerType!=='mouse')return
+  tx=.19+target*.56;ty=.36+target*.27;wake()
+ })
+ if(band){
+  addEventListener('scroll',scrollLight,{passive:true})
+  addEventListener('pageshow',scrollLight)
+  addEventListener('resize',scrollLight)
+  ruhe.addEventListener('change',scrollLight)
+ }
+ new ResizeObserver(()=>{scrollLight();wake()}).observe(sheet)
+ document.addEventListener('visibilitychange',()=>{scrollLight();wake()})
+ function mount(){
+  try{draw=renderer(sheet,wake)}catch{draw=null}
+ }
+ sheet.addEventListener('webglcontextrestored',()=>{
+  sheet.querySelector('canvas')?.remove()
+  mount()
+ },true)
+ mount()
+ position(target)
+ scrollLight()
 }
-sheet.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
- const direction={ArrowLeft:[-.075,0],ArrowRight:[.075,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key]
- if(!direction)return
- e.preventDefault();manual=true;until=0
- tx=Math.max(0,Math.min(1,tx+direction[0]));ty=Math.max(0,Math.min(1,ty+direction[1]));wake()
-})
-if(band){
- addEventListener('scroll',scrollLight,{passive:true})
- addEventListener('resize',scrollLight)
- reduced.addEventListener('change',scrollLight)
-}
-sheet.addEventListener('pointermove',move)
-sheet.addEventListener('pointerdown',move)
-sheet.addEventListener('pointerleave',e=>{manual=false;if(band)scrollLight();else if(e.pointerType==='mouse'){tx=.33;ty=.46;wake()}})
-new ResizeObserver(wake).observe(sheet)
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)scrollLight();wake()}).observe(sheet)
-document.addEventListener('visibilitychange',wake)
-canvas.addEventListener('webglcontextlost',()=>{ready=false;fallback()})
-const original=sheet.querySelector('svg').cloneNode(true)
-original.setAttribute('width',2298)
-original.setAttribute('height',420)
-const picture=new Image()
-picture.onload=()=>{
- const raster=document.createElement('canvas');raster.width=2330;raster.height=452
- raster.getContext('2d').drawImage(picture,16,16)
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,raster)
- gl.generateMipmap(gl.TEXTURE_2D)
- sheet.append(canvas)
- ready=true;until=band?0:performance.now()+2850;scrollLight();wake()
-}
-picture.onerror=fallback
-picture.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(original))
-}
-})()
