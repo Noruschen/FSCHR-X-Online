@@ -37,15 +37,28 @@ export function baueNetz(nu = 116, nv = 40) {
   // Flossen: Rechtecke mit freigestelltem Foto. art 1 senkrecht, 2 Brust, 3 Bauch. r wächst vom Ansatz nach aussen.
   const flosse = (name, art, seite, na = 14, nr = 10) => {
     const f = FORM.flossen[name], st = P.length / 3
-    for (let i = 0; i <= na; i++) for (let j = 0; j <= nr; j++) {
-      const a = i / na, b = j / nr, s = mix(f.s0, f.s1, a), q = mix(f.q0, f.q1, b)
-      const uv = [f.uv[0] + f.uv[2] * a, f.uv[1] + f.uv[3] * b]
-      if (art === 1) {
-        const rand = q > 0 ? an(FORM.oben, s) : an(FORM.unten, s), r = Math.max(0, q > 0 ? q - rand : rand - q)
-        P.push(s, q, 0); N.push(0, 0, 1); U.push(...uv); A.push(1, r)
-      } else {
-        const w = an(FORM.breite, s), r = Math.max(0, q - w * .9)
-        P.push(s, art === 2 ? -0.05 : -0.066, q * seite); N.push(0, 1, 0); U.push(...uv); A.push(art, r * seite)
+    for (let i = 0; i <= na; i++) {
+      const a = i / na, s = mix(f.s0, f.s1, a)
+      // Im Foto beginnt der Fächer an der breitesten Stelle. Im Modell sitzt
+      // die Wurzel tiefer, auf dem gleichen Querschnitt wie die Rumpfhaut.
+      const brust = art === 2
+      const wurzel = art === 1 ? null : punkt(s, brust ? -.47 : -.58)
+      const saum = halbeBreite(s) + .004
+      const naht = (f.q0 - saum) / (f.q0 - f.q1)
+      for (let j = 0; j <= nr; j++) {
+        // Die vorletzte Reihe liegt auf der Haut, die letzte verdeckt im
+        // Rumpf. So bleibt die Naht auch bei ganz angelegten Flossen fest.
+        const b = wurzel && j < nr ? naht * j / (nr - 1) : j / nr
+        const q = mix(f.q0, f.q1, b)
+        const uv = [f.uv[0] + f.uv[2] * a, f.uv[1] + f.uv[3] * b]
+        if (!wurzel) {
+          const rand = q > 0 ? an(FORM.oben, s) : an(FORM.unten, s), r = Math.max(0, q > 0 ? q - rand : rand - q)
+          P.push(s, q, 0); N.push(0, 0, 1); U.push(...uv); A.push(1, r)
+        } else {
+          const d = (q - saum) * (brust ? 1.08 : 1.8)
+          P.push(s, wurzel[1], (wurzel[2] + d) * seite); N.push(0, 1, 0)
+          U.push(...uv); A.push(art, Math.max(0, d))
+        }
       }
     }
     for (let i = 0; i < na; i++) for (let j = 0; j < nr; j++) { const a = st + i * (nr + 1) + j, b = a + nr + 1; I.push(a, b, a + 1, b, b + 1, a + 1) }

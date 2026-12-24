@@ -81,11 +81,17 @@ void main(){
   vec3 p=aP,n=aN; int art=int(aA.x+.5); float r=aA.y;
   if(art==1){ // Rücken-, Fett- und Afterflosse wehen etwas nach
     float s=sign(p.y); p.z+=r*(uWeich.x*(1.+3.*(aP.x-.4))+.10*sin(uZeit*2.1-aP.x*9.+r*18.)); n=normalize(vec3(0.,-s*uWeich.x,1.));
-  } else if(art>=2){ // Brust- und Bauchflossen: Fächer am Körper, anlegen und schlagen
-    float se=sign(r),rr=abs(r); bool br=art==2; float spr=br?(se>0.?uBrust.x:uBrust.y):.55+.3*uBrust.x, sch=br?(se>0.?uBrust.z:uBrust.w):.25*uBrust.z;
-    vec2 wu=br?vec2(.178,.066):vec2(.44,.05); vec2 d=vec2(aP.x,abs(aP.z))-wu; float an=(1.-spr)*(br?1.15:.7); float ca=cos(an),sa=sin(an);
-    d=vec2(ca*d.x+sa*d.y,-sa*d.x*.35+ca*d.y); float fl=sch*(.55+rr*5.)+.10*sin(uZeit*2.6-rr*26.+se);
-    p.x=wu.x+d.x; p.z=se*(wu.y+d.y*cos(fl)); p.y=aP.y-max(d.y,0.)*sin(fl)-rr*(br?.22:.35); n=normalize(vec3(0.,1.,se*sin(fl)*.8));
+  } else if(art>=2){
+    // Der Ansatz folgt der Wirbelsäule. Nur der freie Strahl der Länge r
+    // klappt nach hinten und schlägt auf und ab, ohne die Naht zu verschieben.
+    bool br=art==2; float se=sign(aP.z);
+    vec2 schlag=se>0.?uBrust.xz:uBrust.yw;
+    float spr=br?schlag.x:.55+.3*schlag.x;
+    float an=(1.-spr)*(br?1.08:.7);
+    float fl=(br?.19:.21)+(br?1.:.25)*schlag.y*(.55+r*4.)+.10*sin(uZeit*2.6-r*26.+se);
+    float quer=cos(an)*cos(fl);
+    p.x+=r*sin(an)*cos(fl); p.z+=se*r*(quer-1.); p.y-=r*sin(fl);
+    n=normalize(vec3(0.,quer,se*sin(fl)));
   }
   vec3 W=vec3(m,0.)+Q2*p.z*uL+O2*p.y*uL; W.z+=c.x; if(art>=2) W+=-F*(p.x-aP.x)*uL;
   vN=normalize(-F*n.x+O2*n.y+Q2*n.z); vL=aN; vP=aP; vU=aU; vArt=art;
