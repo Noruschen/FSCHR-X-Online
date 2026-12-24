@@ -74,7 +74,7 @@ if(range){
   if(!reduced.matches)pic.animate([{opacity:.6,transform:'scale(.992)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'})
  })
 }
-const clips=all('.gross.druckhaus .shot')
+const clips=all('.work.druckhaus .shot')
 function lowerFloor(){if(location.hash==='#unten')one('[data-level="unten"]')?.click()}
 if(range){lowerFloor();addEventListener('hashchange',lowerFloor)}
 if('IntersectionObserver' in window){

@@ -121,7 +121,7 @@ async function portrait(el){
 if(intro){
  near(intro,water,60)
  near(one('.blick'),portrait)
- near(one('.entwuerfe'),()=>import('./vorschau.js').catch(()=>{}),180)
+ near(one('#arbeiten'),()=>import('./vorschau.js'+new URL(import.meta.url).search).catch(()=>{}),180)
 }
 
 const movie=one('.mini-film video')

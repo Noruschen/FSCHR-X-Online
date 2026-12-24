@@ -79,4 +79,4 @@ function vorschau(link){
  ruhe.addEventListener('change',bereit)
  bereit()
 }
-document.querySelectorAll('.entwuerfe .work').forEach(vorschau)
+document.querySelectorAll('.work.frei').forEach(vorschau)

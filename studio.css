@@ -165,10 +165,10 @@ details>div{overflow:hidden}
 .intro h1{letter-spacing:-.073em;word-spacing:.065em}
 h2,h3{word-spacing:.045em}
 .intro .baseline+.baseline{margin-top:-.23em}
-.gross .shot{--lift:1}
-.gross.druckhaus .shot .roof{position:absolute;inset:0;pointer-events:none;translate:0 calc(var(--lift) * -33%);opacity:clamp(0,4.9 - var(--lift) * 5,1)}
+.work.druckhaus .shot{--lift:1}
+.work.druckhaus .shot .roof{position:absolute;inset:0;pointer-events:none;translate:0 calc(var(--lift) * -33%);opacity:clamp(0,4.9 - var(--lift) * 5,1)}
 @media(max-width:760px){.intro h1+p{max-width:38ch}}
-@media(prefers-reduced-motion:reduce){.gross .shot .roof{display:none}.intro h1 .baseline>span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.work.druckhaus .shot .roof{display:none}.intro h1 .baseline>span{animation:none!important}}
 @media(max-height:800px) and (max-width:600px){
  .lichtbild .act{margin-top:1em}
  .intro p:first-child{margin-bottom:.6em}
