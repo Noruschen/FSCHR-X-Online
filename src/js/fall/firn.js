@@ -1,6 +1,6 @@
 // Projektseite Firn. Oben liegt der Ring unter dem Eis, dasselbe Skript wie auf der Website. Unten schleift man das Logo aus einem Rohstein.
 import { ruhe } from '../ruhe.js'
-import { buehne } from '../../../live/firn/buehne.js'
+import { buehne } from '../../../live/firn/buehne.js?v=20261224-1'
 
 const $ = s => document.querySelector(s), klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), misch = (a, b, t) => a + (b - a) * t, weich = (a, b, x) => { x = klemm((x - a) / (b - a)); return x * x * (3 - 2 * x) }
 

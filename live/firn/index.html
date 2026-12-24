@@ -12,7 +12,7 @@
 <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <link rel="stylesheet" href="../../src/css/rueckweg.css">
 <link rel="stylesheet" href="../../src/css/drehbild.css">
-<link rel="stylesheet" href="./stil.css?v=20261223-3">
+<link rel="stylesheet" href="./stil.css?v=20261224-1">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
@@ -113,20 +113,78 @@
 <figure class="hand"><img src="./bilder/hand.webp" width="2400" height="1500" alt="Eine Hand liegt flach auf altem Schnee. Am Ringfinger sitzt der Ring Firn, der Brillant zeigt nach oben." loading="lazy" decoding="async"><figcaption>Ein Brillant mit 1&nbsp;Karat misst 6.5&nbsp;Millimeter.</figcaption></figure>
 
 <section class="ringe" id="ringe" aria-labelledby="ringe-titel">
-  <div class="ringe__kopf"><h2 id="ringe-titel">Fünf Ringe</h2><p>Sie heissen nach Schnee und Eis. Alle sind aus 750er Gelbgold.</p>
-    <div class="ringe__blatt" id="blatt" hidden><button type="button" class="rund" data-ring="-1" aria-label="Vorheriger Ring"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#z-links"/></svg></button><button type="button" class="rund" data-ring="1" aria-label="Nächster Ring"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#z-rechts"/></svg></button></div></div>
-  <div class="feld" id="feld" tabindex="0" role="region" aria-label="Fünf Ringe in einem Schneefeld, seitlich scrollen">
-    <article><img src="./bilder/feld-1.webp" width="1802" height="1960" alt="Goldener Ring mit einem Brillanten in vier Krappen. Er steht im Schnee, neben ihm liegen kleine Farbflecken." loading="lazy" decoding="async">
-      <div><h3>Firn</h3><p class="ringe__zeile">Solitär mit Brillant</p><p>Vier schmale Krappen heben den Brillanten über das Band. Zum Stein hin wird das Band schmaler und etwas höher.</p><p class="ringe__masse">Band 2.2&nbsp;mm breit, 1.6&nbsp;mm dick. Brillant mit 1&nbsp;Karat, 6.5&nbsp;mm.</p><p class="ringe__preis">CHF&nbsp;11'100, mit 0.5&nbsp;Karat CHF&nbsp;5'350</p><p><a class="text" href="#ring">Firn anpassen</a></p></div></article>
-    <article><img src="./bilder/feld-2.webp" width="1505" height="1960" alt="Goldener Bandring ohne Stein, aussen matt wie bereiftes Glas, er steht aufrecht im Schnee." loading="lazy" decoding="async">
-      <div><h3>Reif</h3><p class="ringe__zeile">Bandring ohne Stein</p><p>Reif ist Eis, das sich in kalten Nächten aus der Luft absetzt. Das Wort steht auch für einen Ring. Aussen ist das Gold matt wie eine bereifte Scheibe, innen und an den Kanten ist es poliert.</p><p class="ringe__masse">Band 3.4&nbsp;mm breit, 1.6&nbsp;mm dick.</p><p class="ringe__preis">CHF&nbsp;1'450</p></div></article>
-    <article><img src="./bilder/feld-3.webp" width="1505" height="1960" alt="Goldener Bandring aus vielen kleinen, schräg gebrochenen Flächen, er steht aufrecht im Schnee." loading="lazy" decoding="async">
-      <div><h3>Harsch</h3><p class="ringe__zeile">Bandring mit gebrochenen Flächen</p><p>Harsch ist Altschnee, der am Tag antaut und in der Nacht hart gefriert. Auf diesem Band stossen rund 70&nbsp;Flächen aneinander, jede in einem anderen Winkel.</p><p class="ringe__masse">Band 4.6&nbsp;mm breit, 2&nbsp;mm dick.</p><p class="ringe__preis">CHF&nbsp;2'250</p></div></article>
-    <article><img src="./bilder/feld-4.webp" width="1505" height="1960" alt="Goldener Bandring, rundum mit drei Reihen kleiner Brillanten besetzt, er steht aufrecht im Schnee." loading="lazy" decoding="async">
-      <div><h3>Griesel</h3><p class="ringe__zeile">Bandring mit kleinen Brillanten</p><p>Griesel heissen Schneekörner, die weniger als einen Millimeter messen. Die Steine auf diesem Band sind kaum grösser. Sie liegen in drei Reihen rundherum.</p><p class="ringe__masse">Band 4.3&nbsp;mm breit, 1.7&nbsp;mm dick. 147&nbsp;Brillanten zu 1.2&nbsp;mm, zusammen 0.9&nbsp;Karat.</p><p class="ringe__preis">CHF&nbsp;6'800</p></div></article>
-    <article><img src="./bilder/feld-5.webp" width="1803" height="1960" alt="Goldener Ring mit einem rechteckigen Diamanten. Auf einer Seite wächst das Band hoch und neigt sich über den Stein." loading="lazy" decoding="async">
-      <div><h3>Wächte</h3><p class="ringe__zeile">Ring mit Diamant im Smaragdschliff</p><p>Am Grat baut der Wind den Schnee über die Kante hinaus, bis er überhängt. Genauso wächst dieses Band auf einer Seite hoch und neigt sich über den Rand des Steins. Der Name folgt der alten Schreibweise, heute heisst es Wechte.</p><p class="ringe__masse">Band unten 2.8&nbsp;mm breit, oben 5.8&nbsp;mm. Smaragdschliff mit 0.82&nbsp;Karat, 6.3&nbsp;×&nbsp;4.5&nbsp;mm.</p><p class="ringe__preis">CHF&nbsp;9'800</p></div></article>
+  <div class="ringe__kopf">
+    <h2 id="ringe-titel">Fünf Ringe</h2>
+    <p>Aus 750er Gelbgold, benannt nach Schnee und Eis.</p>
   </div>
+  <div class="feld" id="feld">
+    <article>
+      <div class="ringe__bild ringe__bild--links"><img src="./bilder/feld-1.webp" width="1802" height="1960" alt="Goldener Ring mit einem Brillanten in vier Krappen. Er steht im Schnee, neben ihm liegen kleine Farbflecken." loading="lazy" decoding="async"></div>
+      <div class="ringe__info">
+        <h3>Firn</h3>
+        <p class="ringe__zeile">Brillant, 1&nbsp;Karat</p>
+        <p class="ringe__preis">CHF&nbsp;11'100</p>
+      </div>
+      <div class="ringe__detail">
+        <p>Vier schmale Krappen heben den Brillanten über das Band. Zum Stein hin wird das Band schmaler und etwas höher.</p>
+        <p class="ringe__masse">Band 2.2&nbsp;mm breit, 1.6&nbsp;mm dick. Brillant mit 1&nbsp;Karat, 6.5&nbsp;mm.</p>
+        <p>Mit einem halben Karat kostet der Ring CHF&nbsp;5'350.</p>
+        <p><a class="text" href="#ring">Firn anpassen</a></p>
+      </div>
+    </article>
+    <article>
+      <div class="ringe__bild"><img src="./bilder/feld-2.webp" width="1505" height="1960" alt="Goldener Bandring ohne Stein, aussen matt wie bereiftes Glas, er steht aufrecht im Schnee." loading="lazy" decoding="async"></div>
+      <div class="ringe__info">
+        <h3>Reif</h3>
+        <p class="ringe__zeile">Mattes Gold</p>
+        <p class="ringe__preis">CHF&nbsp;1'450</p>
+      </div>
+      <div class="ringe__detail">
+        <p>Reif ist Eis, das sich in kalten Nächten aus der Luft absetzt. Das Wort steht auch für einen Ring. Aussen ist das Gold matt wie eine bereifte Scheibe, innen und an den Kanten ist es poliert.</p>
+        <p class="ringe__masse">Band 3.4&nbsp;mm breit, 1.6&nbsp;mm dick.</p>
+      </div>
+    </article>
+    <article>
+      <div class="ringe__bild"><img src="./bilder/feld-3.webp" width="1505" height="1960" alt="Goldener Bandring aus vielen kleinen, schräg gebrochenen Flächen, er steht aufrecht im Schnee." loading="lazy" decoding="async"></div>
+      <div class="ringe__info">
+        <h3>Harsch</h3>
+        <p class="ringe__zeile">Facettiertes Gold</p>
+        <p class="ringe__preis">CHF&nbsp;2'250</p>
+      </div>
+      <div class="ringe__detail">
+        <p>Harsch ist Altschnee, der am Tag antaut und in der Nacht hart gefriert. Auf diesem Band stossen rund 70&nbsp;Flächen aneinander, jede in einem anderen Winkel.</p>
+        <p class="ringe__masse">Band 4.6&nbsp;mm breit, 2&nbsp;mm dick.</p>
+      </div>
+    </article>
+    <article>
+      <div class="ringe__bild"><img src="./bilder/feld-4.webp" width="1505" height="1960" alt="Goldener Bandring, rundum mit drei Reihen kleiner Brillanten besetzt, er steht aufrecht im Schnee." loading="lazy" decoding="async"></div>
+      <div class="ringe__info">
+        <h3>Griesel</h3>
+        <p class="ringe__zeile">147 Brillanten</p>
+        <p class="ringe__preis">CHF&nbsp;6'800</p>
+      </div>
+      <div class="ringe__detail">
+        <p>Griesel heissen Schneekörner, die weniger als einen Millimeter messen. Die Steine auf diesem Band sind kaum grösser. Sie liegen in drei Reihen rundherum.</p>
+        <p class="ringe__masse">Band 4.3&nbsp;mm breit, 1.7&nbsp;mm dick. 147&nbsp;Brillanten zu 1.2&nbsp;mm, zusammen 0.9&nbsp;Karat.</p>
+      </div>
+    </article>
+    <article>
+      <div class="ringe__bild ringe__bild--rechts"><img src="./bilder/feld-5.webp" width="1803" height="1960" alt="Goldener Ring mit einem rechteckigen Diamanten. Auf einer Seite wächst das Band hoch und neigt sich über den Stein." loading="lazy" decoding="async"></div>
+      <div class="ringe__info">
+        <h3>Wächte</h3>
+        <p class="ringe__zeile">Smaragdschliff</p>
+        <p class="ringe__preis">CHF&nbsp;9'800</p>
+      </div>
+      <div class="ringe__detail">
+        <p>Am Grat baut der Wind den Schnee über die Kante hinaus, bis er überhängt. Genauso wächst dieses Band auf einer Seite hoch und neigt sich über den Rand des Steins. Der Name folgt der alten Schreibweise, heute heisst es Wechte.</p>
+        <p class="ringe__masse">Band unten 2.8&nbsp;mm breit, oben 5.8&nbsp;mm. Smaragdschliff mit 0.82&nbsp;Karat, 6.3&nbsp;×&nbsp;4.5&nbsp;mm.</p>
+      </div>
+    </article>
+  </div>
+  <dialog class="lupe" id="lupe" aria-labelledby="lupe-titel">
+    <form method="dialog"><button class="rund" aria-label="Grossansicht schliessen" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#z-zu"/></svg></button></form>
+    <div class="lupe__inhalt"></div>
+  </dialog>
 </section>
 
 <section class="werkstatt" id="werkstatt" aria-labelledby="werkstatt-titel">
@@ -173,7 +231,7 @@
     <div class="messen__taten"><button type="button" class="knopf knopf--linie" data-messen="1">Zurück</button><button type="button" class="knopf knopf--hell" data-messen="fertig" id="messen-fertig">Grösse 14 übernehmen</button></div></div>
 </dialog>
 
-<script type="module" src="./app.js?v=20261223-3"></script>
+<script type="module" src="./app.js?v=20261224-1"></script>
 <nav aria-label="Zum Studio"><a class="fx-rueck" aria-label="Entwurf verlassen und zurück zu FSCHR X" href="../../firn/"><svg viewBox="0 0 560 560" aria-hidden="true"><g><path d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/></g></svg><span class="fx-text">Zurück<span class="fx-mehr"> zu FSCHR X</span></span></a></nav>
 </body>
 </html>
