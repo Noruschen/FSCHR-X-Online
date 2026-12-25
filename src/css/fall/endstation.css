@@ -154,7 +154,9 @@ html:not(.es-da) .es-linie{pointer-events:none}
 .es-sagt{position:absolute;inset:clamp(56px,8vw,128px) 0 clamp(48px,6.4vw,104px);font-size:clamp(.9375rem,1.3vw,1.25rem);line-height:1.2;font-weight:640;pointer-events:none}
 .es-sagt span{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);white-space:nowrap;opacity:0;transition:opacity 500ms linear}
 .es-sagt span.da{opacity:1;transition-duration:160ms}
-.es-sagt span:nth-child(2){translate:-50% -100%}.es-sagt span:nth-child(3){translate:0 -50%}
+.es-sagt span:nth-child(1){--x:0;--y:114}
+.es-sagt span:nth-child(2){--x:49.6;--y:-3;translate:-50% -100%}
+.es-sagt span:nth-child(3){--x:70.4;--y:24.2;translate:0 -50%}
 .es-ring{fill:none;stroke:currentColor;stroke-width:3;opacity:0}
 .es-fahrt .es-regler:focus-visible~svg .es-ring{opacity:1}
 .es-mass{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:var(--klein)}

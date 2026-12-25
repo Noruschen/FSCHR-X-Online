@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="de-CH" data-page="endstation"><head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta charset="utf-8">
+ <meta name="referrer" content="same-origin">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'sha256-/t3Oavy8t1ll5NJyOeLxpGQuGYVK0Rz7lg3MbRz1rbY='; script-src-attr 'none'; style-src 'self' 'sha256-SeB0ip6fT3NbKA08d6nXemwYYXJWDPte/TRTx+QrRV8='; style-src-attr 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Endstation · FSCHR X</title>
  <meta name="description" content="Ein Abend am Wendeplatz. Beim Scrollen verschwindet die Sonne, in der Beiz geht das Licht an."><meta name="theme-color" content="#0d0c0b">
  <link rel="canonical" href="https://fschrx.ch/endstation/">
@@ -11,12 +14,12 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=2980a2c"><link rel="stylesheet" href="../studio.css?v=2980a2c">
- <link rel="stylesheet" href="../mix.css?v=2980a2c">
+ <link rel="stylesheet" href="../basis.css?v=eb0f0ae"><link rel="stylesheet" href="../studio.css?v=eb0f0ae">
+ <link rel="stylesheet" href="../mix.css?v=eb0f0ae">
  
- <link rel="stylesheet" href="../src/css/buehne.css"><link rel="stylesheet" href="../src/css/fall/endstation.css"><link rel="stylesheet" href="../ausstellung.css">
+ <link rel="stylesheet" href="../src/css/buehne.css"><link rel="stylesheet" href="../src/css/fall/endstation.css?v=eb0f0ae"><link rel="stylesheet" href="../ausstellung.css">
  <script type="module" src="../src/js/fall/endstation.js"></script>
- <script type="module" src="../mix.js?v=2980a2c"></script>
+ <script type="module" src="../mix.js?v=eb0f0ae"></script>
  <script>// Pair only the selected work with its detail image. Let the browser handle navigation and restore the viewport.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -70,7 +73,7 @@
 })()
 </script>
  <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
- <script defer src="../studio.js?v=2980a2c"></script>
+ <script defer src="../studio.js?v=eb0f0ae"></script>
  </head><body id="oben" class="fall fall--endstation">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header id="leiste" class="leiste"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -137,7 +140,7 @@
       <circle class="es-schein" cx="474.3" cy="18" r="92" fill="url(#es-warm)" stroke="none"/><circle class="es-lampe" cx="474.3" cy="18" r="8.6" stroke="none"/>
       <g class="es-wagen" id="es-wagen" stroke="none" transform="translate(684 100)"><g class="es-kegel" fill="url(#es-licht)"><path d="M15-5L124-52V52L15 5Z" opacity=".55"/><path d="M15-5L124-27V27L15 5Z"/></g><g class="es-kegel" fill="url(#es-licht)" transform="scale(-1 1)"><path d="M15-5L124-52V52L15 5Z" opacity=".55"/><path d="M15-5L124-27V27L15 5Z"/></g><rect class="es-ring" x="-25" y="-15.5" width="50" height="31" rx="9"/><rect x="-19" y="-8.6" width="38" height="17.2" rx="3.6" fill="#f0a94f"/><path fill="#14264b" d="M12.6-6.4H15.2Q17-3.6 17 0T15.2 6.4H12.6Q14 3 14 0T12.6-6.4ZM-12.6-6.4H-15.2Q-17-3.6-17 0T-15.2 6.4H-12.6Q-14 3-14 0T-12.6-6.4Z"/><path fill="none" stroke="#14264b" stroke-opacity=".5" stroke-width="1.1" d="M-9.6-3.1h6.2v6.2h-6.2zM3.4-3.1h6.2v6.2H3.4zM-11.6-6.1H11.6M-11.6 6.1H11.6"/></g>
     </svg>
-    <p class="es-sagt" id="es-sagt" aria-hidden="true"><span style="--x:0;--y:114">Wendeschlaufe</span><span style="--x:49.6;--y:-3">Dach des Wartehäuschens</span><span style="--x:70.4;--y:24.2">Lampe</span></p>
+    <p class="es-sagt" id="es-sagt" aria-hidden="true"><span>Wendeschlaufe</span><span>Dach des Wartehäuschens</span><span>Lampe</span></p>
   </div>
   <p class="es-mass"><button type="button" class="knopf knopf--linie" id="es-los" hidden>Bus losschicken</button><span id="es-hand">Schieb den Bus über die Linie.</span></p>
 </div></section>
