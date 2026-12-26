@@ -44,125 +44,219 @@ function stand(p){
  return {...p,x:p.x+Math.sin(p.a)*p.b*.24,y:p.y-Math.cos(p.a)*p.b*.24}
 }
 
-export function ort(reise,y,zeit,abheben=0){
- const {klein,w,v,start:s,zwischen:z,anflug:u,sitzen:a,start2:b,ende:c}=reise
- const l=stand(reise.bluete),d=stand(reise.deckel)
+// Der Weg hängt nur von der Lage der drei Motive ab. Er wird vor dem
+// ersten Flug festgelegt. Die Flügelschläge haben eine eigene Uhr.
+function bahn(r,y){
+ const {klein,w,start:s,zwischen:z,anflug:u,sitzen:a,start2:b,ende:c}=r
+ const l=stand(r.bluete),d=stand(r.deckel)
  let x,h,breite,blick,neigung=0,landung=0
- if(y<u){
-  const t=teil(y,0,u)
-  const flug=weich(t)
-  x=kurve(s.x,klein?w*.846:w*.387,klein?w*.937:w*.826,z.x,t)
-  h=kurve(s.y,s.y+u*.345,z.y-(z.y-s.y)*.36,z.y,t)
-  breite=mische(s.b,z.b,flug)*(1+Math.sin(t*pi)*(klein?-.31:.08))
-  blick=klein?.12+.7*Math.sin(t*pi):-.038-.65*Math.sin(t*2*pi)*Math.sin(t*pi)+.23*flug
-  neigung=.125*Math.sin(2*t*pi)
- }else if(y<a){
-  const t=teil(y,u,a)
-  x=kurve(z.x,w*(klein?.45:.60),l.x-w*(klein?.11:.063),l.x,weich(t))
-  h=kurve(z.y,z.y+(l.y-z.y)*.35,l.y-l.b*.31,l.y,t)
-  breite=mische(z.b,l.b,weich(t))
-  blick=mische(klein?.12:.192,1,weich(t*1.66))
-  neigung=mische(0,l.a,weich(t*1.28))
-  landung=weich(teil(t,.605,1))
+ if(y<a){
+  // Die beiden Bögen teilen sich am Wendepunkt dieselbe Tangente.
+  const v1=(z.y-s.y)/u,v2=(l.y-z.y)/(a-u)
+  const vy=v1>0&&v2>0?2*v1*v2/(v1+v2):0
+  const rechts=w*(klein?.937:.826)
+  if(y<u){
+   const t=teil(y,0,u),an=weich(t),bogen=Math.sin(t*pi)**2
+   x=kurve(s.x,w*(klein?.846:.387),rechts,z.x,t)
+   h=kurve(s.y,s.y+u*.345,z.y-vy*u/3,z.y,t)
+   breite=mische(s.b,z.b,an)*(1+bogen*(klein?-.286:.08))
+   blick=klein?.12+.7*bogen:-.038-.65*Math.sin(t*2*pi)*Math.sin(t*pi)+.23*an
+   neigung=.125*Math.sin(2*t*pi)*Math.sin(t*pi)
+  }else{
+   const t=teil(y,u,a)
+   const vx=3*(z.x-rechts)/u
+   x=kurve(z.x,w*(klein?.45:.60),l.x-w*(klein?.11:.063),l.x,weich(t))+vx*(a-u)*t*(1-t)**2
+   h=kurve(z.y,z.y+vy*(a-u)/3,l.y,l.y,t)
+   breite=mische(z.b,l.b,weich(t))
+   blick=mische(klein?.12:.192,1,weich(t*1.66))
+   neigung=mische(0,l.a,weich(t*1.28))
+   landung=weich(teil(t,.605,1))
+  }
  }else if(y<b){
   x=l.x;h=l.y;breite=l.b;blick=1;neigung=l.a;landung=1
  }else if(y<c){
-  const t=teil(y,b,c)
-  const piste=weich(t)
-  x=klein?kurve(l.x,w*.979,w*.963,d.x,piste):kurve(l.x,w*.87,w*.342,d.x,piste)
-  h=kurve(l.y,l.y,d.y-(d.y-l.y)*.058,d.y,t)-Math.sin(t*pi)*l.b*.245
-  breite=mische(l.b,d.b,piste)*(1+(klein?-.50:.047)*Math.sin(t*pi))
+  const t=teil(y,b,c),piste=weich(t),bogen=Math.sin(t*pi)**2
+  h=mische(l.y,d.y,piste)-bogen*l.b*.16
   if(klein){
-   const corridor=weich(teil(t,.16,.47))*(1-weich(teil(t,.814,1)))
-   x=mische(x,w*.864,corridor)
-   breite=mische(breite,w*.239,corridor)
+   // Rechts am Text vorbei, dann mit einem weiten Bogen über den Deckel.
+   // An beiden Auflagepunkten sind Geschwindigkeit und Grössenänderung null.
+   const weg=weich(t/.405),zurueck=weich(teil(t,.674,1))
+   x=mische(mische(l.x,w*.867,weg),d.x,zurueck)
+   breite=mische(mische(l.b,w*.231,weg),d.b,zurueck)
+  }else{
+   x=kurve(l.x,w*.87,w*.342,d.x,piste)
+   breite=mische(l.b,d.b,piste)*(1+.047*bogen)
   }
   blick=mische(1,-1,weich(teil(t,klein?.23:.1,klein?.705:.483)))
-  neigung=mische(l.a,0,weich(t*1.8))-.132*Math.sin(t*pi)
+  neigung=mische(l.a,0,weich(t*1.8))-.132*bogen
   landung=1-weich(t*5.8)+weich(teil(t,.81,1))
  }else{
   x=d.x;h=d.y;breite=d.b;blick=-1;landung=1
  }
- const hub=weich(abheben)*weich(teil(y,c-v*.29,c))
- landung*=1-hub
- h-=hub*d.b*.217
- const luft=1-landung
- x+=luft*breite*(.027*Math.sin(zeit*1.419)+.008*Math.sin(zeit*2.75))
- h+=luft*breite*(.023*Math.cos(zeit*2.375)+.006*Math.sin(zeit*4.85))
- blick+=luft*.043*Math.sin(zeit*1.251)
- neigung+=luft*.041*Math.sin(zeit*2.771)
- return {x:Math.min(w-breite*.461,Math.max(breite*.458,x)),y:h,b:breite,blick,neigung,landung}
+ // Sanft in den rechten Rand einlaufen. Eine harte Begrenzung gäbe einen Knick.
+ const rand=w-breite*.47,distanz=rand-x,puffer=breite*.065
+ if(distanz<puffer)x=rand-Math.max(0,distanz+puffer)**2/(4*puffer)
+ return {x,y:h,b:breite,blick,neigung,landung}
+}
+
+function beleben(p,r,y,zeit,abheben){
+ const hub=weich(abheben)*weich(teil(y,r.ende-r.v*.29,r.ende))
+ const landung=p.landung*(1-hub),luft=1-landung
+ const dx=luft*(.021*Math.sin(zeit*1.419)+.006*Math.sin(zeit*2.75))
+ const dy=luft*(.021*Math.cos(zeit*2.375)+.005*Math.sin(zeit*4.85))-hub*.217*r.deckel.b/p.b
+ return {x:p.x+dx*p.b,y:p.y+dy*p.b,b:p.b,blick:p.blick+luft*.043*Math.sin(zeit*1.251),
+  neigung:p.neigung+luft*.041*Math.sin(zeit*2.771),landung,dx,dy}
+}
+
+export function ort(reise,y,zeit,abheben=0){
+ return beleben(bahn(reise,y),reise,y,zeit,abheben)
+}
+
+const pixel=300
+function transform(p){
+ return 'translate3d('+(p.x-p.b*.5)+'px,'+(p.y-p.b*.5)+'px,0) scale('+p.b/pixel+')'
+}
+
+// Nur Translation und Skalierung auf dieser Ebene. Die Position bleibt
+// beim nativen Scrollen an die Seite gekoppelt, auch zwischen zwei JS-Bildern.
+function reiseplan(r){
+ const plan=[]
+ let anfang=0
+ function bis(ziel,schritte){
+  for(let i=plan.length?1:0;i<=schritte;i++){
+   const y=i===schritte?ziel:mische(anfang,ziel,i/schritte)
+   plan.push({offset:y/r.ende,transform:transform(bahn(r,y))})
+  }
+  anfang=ziel
+ }
+ bis(r.anflug,36)
+ bis(r.sitzen,48)
+ bis(r.start2,1)
+ bis(r.ende,72)
+ return plan
+}
+
+function koppeln(element,zug){
+ if(!window.ScrollTimeline||!window.Animation||!('rangeEnd' in Animation.prototype))return null
+ let animation
+ try{
+  const timeline=new ScrollTimeline({source:document.scrollingElement,axis:'y'})
+  animation=element.animate(reiseplan(zug),{
+   timeline,rangeStart:'0px',rangeEnd:zug.ende+'px',fill:'both',easing:'linear'
+  })
+  if(animation.timeline===timeline&&animation.rangeEnd!=='normal')return animation
+ }catch{ /* Teilimplementierungen nutzen den Weg ohne ScrollTimeline. */ }
+ animation?.cancel()
+ return null
+}
+
+// Ältere Browser halten die Biene während des Flugs im Fenster. Auf der
+// Blüte und dem Deckel haftet sie am Dokument, ohne träge nachzurutschen.
+function ausweichen(element){
+ let letzter=null
+ return (p,y,dt,hoehe)=>{
+  if(!hoehe){
+   letzter=null
+   element.classList.remove('in-der-luft')
+   element.style.transform=transform(p)
+   return
+  }
+  const neu={x:p.x,y:p.y-y,b:p.b}
+  if(letzter&&dt>0&&Math.abs(letzter.y-neu.y)<hoehe*.45){
+   const rest=Math.exp(-Math.min(dt,.034)/.028)*(1-p.landung)
+   for(const k of ['x','y','b'])neu[k]=mische(neu[k],letzter[k],rest)
+  }
+  letzter=neu
+  element.classList.add('in-der-luft')
+  element.style.transform=transform(neu)
+ }
 }
 
 export async function begleiten({ruht,dreht}){
  const flieger=q('.flieger'),fuss=q('.fussschatten'),steuerung=q('.steuerung')
  const c=flieger.querySelector('canvas'),tier=await biene(c)
  const titel=q('.titelglas'),ware=q('.glas'),sonne=q('.sonne'),wiese=q('.wiese .grund'),zitat=q('.zwischen'),text=q('.intro h1')
- let zug=null,id=0,zeit=0,dann=0,hub=0,steht=false,offen=false,gefroren=null
- const pixel=300
+ const verkauf=q('.verkauf'),kopf=q('header')
+ const weg=document.createElement('div'),mass=document.createElement('div')
+ weg.className='flugbahn'
+ mass.className='flugmass'
+ flieger.before(mass,weg)
+ weg.append(flieger)
+ const ersatz=ausweichen(weg)
+ let zug=null,bewegung=null,id=0,zeit=0,dann=0,hub=0
+ let steht=false,offen=false,pausiert=false,gefroren=false
  function start(){
-  if(!id&&!document.hidden)id=requestAnimationFrame(zeichnen)
+  if(!id&&!document.hidden&&!offen)id=requestAnimationFrame(zeichnen)
+ }
+ function verbinden(){
+  bewegung?.cancel()
+  bewegung=null
+  gefroren=false
+  steht=false
+  dann=0
+  ersatz(bahn(zug,Math.max(0,scrollY)),0,0,false)
+  pausiert=ruht()
+  if(!pausiert)bewegung=koppeln(weg,zug)
+  start()
  }
  function messen(){
-  const y=scrollY
-  const ort=el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top+y,left:r.left,right:r.right}}
-  const w=document.documentElement.clientWidth,v=innerHeight
+  // 100svh bleibt gleich, wenn Safari seine Adressleiste ein- oder ausklappt.
+  const w=document.documentElement.clientWidth,v=mass.getBoundingClientRect().height||innerHeight
   if(!w||!v)return
+  const y=scrollY
+  const rect=el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top+y,left:r.left,right:r.right}}
   const anker=parseFloat(getComputedStyle(wiese).objectPosition)/100
-  zug=stationen({w,v,glas:ort(ware),titel:ort(titel),tafel:ort(sonne),blume:ort(wiese),zeile:ort(text),seite:ort(zitat),anker,verkauf:ort(q('.verkauf')),kopf:q('header').offsetHeight})
-  const dim=Math.min(650,Math.max(310,Math.round(Math.max(zug.start.b,zug.bluete.b,zug.deckel.b)*Math.max(1.5,devicePixelRatio))))
+  const plan=stationen({w,v,glas:rect(ware),titel:rect(titel),tafel:rect(sonne),blume:rect(wiese),zeile:rect(text),seite:rect(zitat),anker,verkauf:rect(verkauf),kopf:kopf.offsetHeight})
+  if(zug&&JSON.stringify(zug)===JSON.stringify(plan)){start();return}
+  zug=plan
+  // Der Massstab folgt der grössten sichtbaren Biene, nicht der Bildschirmauflösung.
+  const dim=Math.round(Math.min(650,Math.max(300,Math.max(zug.start.b,zug.bluete.b,zug.deckel.b)*Math.min(2,Math.max(1.5,devicePixelRatio)))))
   if(c.width!==dim){c.width=dim;c.height=dim}
-  steht=false;gefroren=null
-  start()
+  verbinden()
  }
  function zeichnen(ms){
   id=0
   if(document.hidden||offen||!zug)return
-  const y=Math.max(0,scrollY)
+  const y=Math.max(0,scrollY),amGlas=y>=zug.ende
+  if(steuerung.hidden!==amGlas)steuerung.hidden=amGlas
   const still=ruht()
-  const dt=dann?Math.min(.046,(ms-dann)*.001):0
+  if(still&&gefroren)return
+  const dt=dann?Math.min(.046,Math.max(0,(ms-dann)*.001)):0
   dann=ms
   if(!still)zeit+=dt
-  const ohneSchalter=y>=zug.ende
-  if(steuerung.hidden!==ohneSchalter)steuerung.hidden=ohneSchalter
   const drehtJetzt=dreht()
   hub=still?0:klemme(hub+dt*(drehtJetzt?6.85:-3.11))
-  const p=gefroren||ort(zug,y,zeit,hub)
-  if(still)gefroren=p
-  const sichtbar=p.y+p.b*.53>y&&p.y-p.b*.53<y+innerHeight&&!(y>=zug.ende&&ware.classList.contains('ohne-foto'))
+  const unsichtbar=amGlas&&ware.classList.contains('ohne-foto')
+  if(flieger.hidden!==unsichtbar)flieger.hidden=unsichtbar
+  if(unsichtbar){steht=false;return}
+  const ziel=bahn(zug,y)
+  const p=beleben(ziel,zug,y,zeit,hub)
   const sitzt=p.landung===1&&!drehtJetzt
-  if(flieger.hidden===sichtbar)flieger.hidden=!sichtbar
-  if(!sichtbar){steht=false;return}
-  if(!sitzt||steht!==p.y){
-   tier.bild({zeit,blick:p.blick,neigung:p.neigung,landung:p.landung,ruhe:still})
-   flieger.style.transform='translate3d('+(p.x-p.b*.5)+'px,'+(p.y-p.b*.5)+'px,0) scale('+p.b/pixel+')'
-   fuss.style.opacity=String(.86*weich(teil(p.landung,.625,1)))
-   fuss.style.transform='translate('+-Math.sin(p.neigung)*pixel*.24+'px,'+((Math.cos(p.neigung)-1)*pixel*.24)+'px) rotate('+p.neigung+'rad)'
-  }
+  if(sitzt&&steht===p.y)return
+  if(!bewegung)ersatz(ziel,y,dt,!still&&ziel.landung<1?zug.v:0)
+  tier.bild({zeit,blick:p.blick,neigung:p.neigung,landung:p.landung,ruhe:still})
+  // Nur das Schweben und das Abheben beim Drehen sind zeitgesteuert.
+  flieger.style.transform='translate3d('+p.dx*pixel+'px,'+p.dy*pixel+'px,0)'
+  fuss.style.opacity=String(.86*weich(teil(p.landung,.625,1)))
+  if(p.landung>.625)fuss.style.transform='translate('+-Math.sin(p.neigung)*pixel*.24+'px,'+((Math.cos(p.neigung)-1)*pixel*.24)+'px) rotate('+p.neigung+'rad)'
   steht=sitzt?p.y:false
+  gefroren=still
   if(!sitzt&&!still)start()
  }
  function aendern(){
   offen=!!document.querySelector('dialog[open]')
-  steht=false;gefroren=null;dann=0
-  if(!offen)start()
+  if(offen||document.hidden)return
+  if(zug&&ruht()!==pausiert)verbinden()
+  else{dann=0;steht=false;start()}
  }
- // Nur beim Ändern der Geometrie messen. Beim Scrollen bleiben Layout und
- // Schriften unberührt. Mit gefalteten Flügeln gibt es keine Bildschleife.
  const beobachter=new ResizeObserver(messen)
- for(const el of [sonne,titel,ware,wiese,zitat,text])beobachter.observe(el)
+ for(const el of [mass,sonne,titel,ware,wiese,zitat,text,kopf])beobachter.observe(el)
  ware.addEventListener('glaswechsel',messen)
- // Der erste Umlauf kann erst nach Laden der 360°-Ansichten beginnen.
- // Auch nach einer Lücke zwischen Klick und Bewegung abheben.
- ware.addEventListener('glasbewegung',()=>{steht=false;start()})
+ ware.addEventListener('glasbewegung',()=>{steht=false;dann=0;start()})
  document.fonts.ready.then(messen)
  document.addEventListener('visibilitychange',aendern)
  addEventListener('pageshow',messen)
- addEventListener('resize',messen)
  addEventListener('scroll',start,{passive:true})
- for(const n of ['pointerdown','pointerup','pointercancel','click','keydown']){
-  q('.buehne').addEventListener(n,()=>{steht=false;start()},{passive:true})
- }
  messen()
  return {messen,aendern}
 }

@@ -12,10 +12,11 @@ let gestoppt=leise.matches
 let flug
 const ruhig=()=>gestoppt||leise.matches
 const glas=drehscheibe(ruhig)
-let fest=false
+let fest=false,grenze=kopf.offsetHeight*.28
+new ResizeObserver(()=>{grenze=kopf.offsetHeight*.28;seitenstand()}).observe(kopf)
 function seitenstand(){
  if(!flug&&gestoppt)q('.steuerung').hidden=scrollY>laden.offsetTop-kopf.offsetHeight-30
- const neu=scrollY>kopf.offsetHeight*.28
+ const neu=scrollY>grenze
  if(fest!==neu){fest=neu;kopf.classList.toggle('fest',neu)}
 }
 addEventListener('scroll',seitenstand,{passive:true})
@@ -144,7 +145,7 @@ adresse()
 async function flugStart(){
  if(flug||gestoppt)return
  try{
-  const {begleiten}=await import('./reise.js')
+  const {begleiten}=await import('./reise.js'+new URL(import.meta.url).search)
   flug=await begleiten({ruht:()=>gestoppt,dreht:glas.bewegt})
   wurzel.classList.add('aktivflug')
   flug.aendern()

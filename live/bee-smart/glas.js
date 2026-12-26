@@ -213,7 +213,8 @@ export function drehscheibe(ruhig){
     }
    })
   },
-  bewegt:()=>aktiv||!!zieh,
+  // Ein senkrechter Wisch über das Glas ist noch keine Drehung.
+  bewegt:()=>aktiv,
   pause(){zieh=null;startet++;if(aktiv)sitzen();else if(!retry)anzeige(position)}
  }
 }
