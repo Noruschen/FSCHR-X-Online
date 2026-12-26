@@ -1,0 +1,66 @@
+/* Diese Illustration ist auf der Projektkarte, im Auftakt und am Schluss
+   des vorausgehenden Projekts identisch. Die Biene sitzt auf dem Blütenboden. */
+.bs-szene{
+ position:relative;container-type:size;isolation:isolate;overflow:hidden;
+ display:block;--dunkel:#161d0b;background:var(--dunkel);color:#fff8e3;
+}
+.entwurfsbild.bs-szene{aspect-ratio:1.6}
+.fall--bee-smart .fx.bs-szene{min-height:0;height:clamp(40vw,calc(100svh - 64px - var(--leg)),68vw)}
+.bs-szene .bs-makro{
+ position:absolute;top:50%;left:clamp(71%,45cqw + 48cqh,79%);
+ width:max(105cqw,181cqh);aspect-ratio:1672/941;
+ transform:translate(-71.8%,-50.2%);isolation:isolate;
+}
+.bs-szene .bs-wiese,.bs-szene .bs-tier :is(img,canvas){
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+}
+.bs-szene .bs-makro::after{
+ content:"";position:absolute;inset:0;background:linear-gradient(to right,#0b150145,transparent 62%);pointer-events:none;
+}
+.bs-szene .bs-wort{position:absolute;left:6.25%;top:50%;transform:translateY(-50%);width:31.75%;height:auto;z-index:2;pointer-events:none;user-select:none}
+.bs-tier{
+ position:absolute;left:71.8%;top:50.2%;width:min(22.4%,40cqw);aspect-ratio:1;
+ transform:translate(-55.145%,-73.44%);transform-origin:55.145% 73.44%;z-index:2;pointer-events:none;
+}
+.bs-tier::before{content:"";position:absolute;left:18%;right:7%;top:67%;height:13%;border-radius:50%;transform:rotate(-12.375deg);background:radial-gradient(ellipse closest-side,#2f0e00a1,#32160650 58%,transparent);opacity:var(--schatten,.87)}
+.bs-tier .bs-foto[hidden]{display:none}
+.bs-szene .bs-spielen{
+ position:absolute;inset:0;width:100%;height:100%;z-index:3;
+ background:none;border:none;border-radius:0;cursor:pointer;touch-action:manipulation;
+}
+.bs-szene .bs-spielen:focus-visible{outline:3px solid white;outline-offset:-7px}
+.bs-szene .bs-spielen[hidden]{display:none}
+.fall--bee-smart .bs-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.bs-band a{padding:15% 7% 6%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3.5vw;color:#201307;background:#f8cc6b;text-decoration:none}
+.bs-band a:nth-child(2){background:#dbe5a7}
+.bs-band a:nth-child(3){background:#a0c8bf}
+.bs-band a:focus-visible{outline:3px solid #281700;outline-offset:-7px}
+.bs-band img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px .34vw #24190425)}
+.bs-band span{display:flex;align-items:center;justify-content:space-between;gap:1em;width:100%;font-weight:620}
+.bs-band i{font-style:normal;font-size:1.35em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .bs-band img,.work.bee-smart .bs-makro{transition:scale .82s cubic-bezier(.15,.75,.24,1)}
+ .bs-band a:hover img{scale:1.04}
+ .work.bee-smart .bs-makro{transform-origin:71.8% 50.2%}
+ .work.bee-smart:hover .bs-makro{scale:1.044}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .film .entwurfsbild.bs-szene{aspect-ratio:4/5}
+}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .fall--bee-smart .fx.bs-szene{height:clamp(120vw,calc(100svh - 64px - var(--leg)),182vw)}
+}
+/* Das tatsächliche Bildformat entscheidet, auch bei zwei Karten auf dem Tablet. */
+@container (aspect-ratio < 1/1){
+ :is(.film,.keyimage) .bs-szene .bs-makro{left:54%;top:63%;width:max(166cqw,144cqh);mask-image:linear-gradient(transparent 0%,black 34%)}
+ :is(.film,.keyimage) .bs-szene .bs-wort{top:20%;left:50%;width:61%;transform:translate(-50%,-50%)}
+ :is(.film,.keyimage) .bs-szene .bs-tier{width:min(22%,52cqw)}
+}
+@media(max-width:760px){
+ .fall--bee-smart .bs-band{display:grid;grid-template-columns:1fr}
+ .bs-band a{padding:10% 7% 5%;gap:6vw}
+ .bs-band img{max-width:430px}
+}
+@media(scripting:none) and (max-width:590px){
+ .fall.fall--bee-smart .bs-leg:has(.projekt-start) .fall__wer{display:block}
+}

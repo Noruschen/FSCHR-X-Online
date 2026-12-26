@@ -80,4 +80,5 @@ function vorschau(link){
  ruhe.addEventListener('change',bereit)
  bereit()
 }
-document.querySelectorAll('.work.frei').forEach(vorschau)
+// Bee smart hat eine eigene Bewegung in marke.css und braucht kein zweites Bild.
+document.querySelectorAll('.work.frei:not(.bee-smart)').forEach(vorschau)

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+ <meta charset="utf-8">
+ <meta name="referrer" content="same-origin">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-PeuQIPqN8/czYGIq6iWh8k4es/Y8TnZzvCBeixBKSWE='; style-src-attr 'none'">
+
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#f9d46b">
+ <meta name="robots" content="noindex,nofollow">
+ <title>Bee smart – Honig vom Pilatus</title>
+ <meta name="description" content="Mit einer Biene von der Blüte bis zum Glas. Eine fiktive Imkerei in Kriens und drei Sorten Schweizer Honig. Ein Entwurf von FSCHR X.">
+ <link rel="icon" href="bild/siegel.svg" type="image/svg+xml">
+ <link rel="preload" href="schrift/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="schrift/hanken.woff2" as="font" type="font/woff2" crossorigin>
+ <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+ <link rel="stylesheet" href="honig.css?v=bb5443f021bd" integrity="sha256-rzNR6KeJBPPa3w/ehdI1ETSlT8C7Mw3e2f56bcMuq38=">
+ <link rel="modulepreload" href="ernte.js?v=bb5443f021bd" integrity="sha256-03EPXiPOgXW13rebrQ4BBnk3hcABXtjFkSBIXyUEta8=">
+ <script src="imkerei.js?v=bb5443f021bd" type="module" integrity="sha256-1x06U11zUfZgXm0hmU6blhaNnUpLkgaxO83G2SSbf2k="></script>
+</head>
+<body>
+<a href="#honig" class="sprung">Direkt zur Sortenwahl</a>
+<header>
+ <div class="leiste">
+  <button class="hand rund aktiv" aria-label="Menü öffnen" aria-haspopup="dialog" data-menue><svg aria-hidden="true" class="icon i-menue" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button>
+  <a class="logo" href="#oben"><img width="58" height="46" alt="" src="bild/siegel.svg">Bee smart</a>
+  <nav aria-label="Hauptmenü"><a href="#honig">Honig</a><a href="#imkerei">Imkerei</a><a href="#rezepte">Rezepte</a><a href="#fragen">Fragen</a><a class="zur-studie" href="../../bee-smart/" aria-label="Zurück zum Projekt bei FSCHR X" hidden><svg aria-hidden="true" class="icon i-zurueck" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Projekt</a></nav>
+  <button class="korb aktiv" aria-haspopup="dialog" data-korb><svg aria-hidden="true" class="icon i-korb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5ZM7.5 9 11 3m5.5 6-3.4-6M10 13v3m4-3v3"/></svg><span>Korb</span> <b>0</b></button>
+ </div>
+</header>
+<main>
+ <section class="sonne" id="oben" aria-labelledby="anfang">
+   <img class="grund" width="1672" height="941" fetchpriority="high" src="bild/sonne.webp" alt="">
+   <div class="intro">
+    <h1 id="anfang">Ein Löffel<br>Pilatus.</h1>
+    <p>Schweizer Honig aus Kriens. Von der ersten Blüte bis in den Tannenwald.</p>
+    <a href="#honig" class="taste">Honig entdecken <svg aria-hidden="true" class="icon i-unten" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+   </div>
+   <a class="titelglas" href="#linde" aria-label="Zum Lindenhonig">
+     <span class="schatten"></span>
+     <img src="glas/linde.webp" alt="Lindenhonig im Glas mit goldfarbenem Deckel vor einer Honigwabe." width="1200" height="1200" fetchpriority="high">
+   </a>
+   <img class="ruhend" src="flug/ruhe.webp" width="420" height="420" alt="">
+   <a class="folgen" href="#flug"><span class="pfeil"><svg aria-hidden="true" class="icon i-unten" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></span>Der Biene nach</a>
+ </section>
+ <div id="flug" class="zwischen">
+   <p>Was du auf dem Brot schmeckst, entscheidet sich hier draussen.</p>
+   <svg aria-hidden="true" class="spur" viewBox="0 0 570 218" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path stroke-dasharray="4 9" d="M26 87C101 93 245 177 301 99C366 7 173 2 231 106C284 200 489 19 552 195"/>
+    <path d="M537 186L553 198L555 176"/>
+   </svg>
+ </div>
+ <section id="wiese" class="wiese" aria-labelledby="ziel">
+  <img src="bild/wiese.webp" class="grund" width="1672" height="941" alt="Eine weiss blühende Margerite im warmen Licht der Wiese." loading="lazy">
+  <div class="feld">
+   <h2 id="ziel">Von Blüte<br>zu Blüte.</h2>
+   <p>Den Pollen trägt die Biene an den Hinterbeinen. Den Nektar bringt sie im Honigmagen nach Hause. Erst in der Wabe reift daraus Honig.</p>
+   <a class="link" href="#honig">Zu den drei Sorten <svg aria-hidden="true" class="icon i-unten" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
+ </section>
+ <section class="verkauf" id="honig" aria-labelledby="kaufen" data-sorte="bluete">
+  <h2 id="kaufen" class="lesbar">Unsere drei Honigsorten</h2>
+  <div class="laden">
+   <div class="buehne aktiv">
+    <div class="glas" aria-hidden="true">
+     <span class="schatten"></span>
+     <img src="glas/bluete.webp" alt="" width="1200" height="1200" loading="lazy">
+     <canvas width="480" height="480" hidden></canvas>
+    </div>
+    <div class="drehhilfe">
+     <button data-drehen="-1" aria-label="Glas nach links drehen" class="rund"><svg aria-hidden="true" class="icon i-zurueck" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+     <button class="dreh" data-runde><svg aria-hidden="true" class="icon i-drehen" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 5 9l3 3M5 9c10-3.9 18 .2 17 4.7C21 18.6 6 20 2 14"/></svg><span>Glas drehen</span></button>
+     <button data-drehen="1" aria-label="Glas nach rechts drehen" class="rund"><svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <p class="lesbar" role="status" data-ansicht></p>
+   </div>
+   <div class="sorten" role="group" aria-label="Honigsorte auswählen">
+    <button data-wahl="bluete" aria-pressed="true">Blüte</button><button data-wahl="linde" aria-pressed="false">Linde</button><button data-wahl="wald" aria-pressed="false">Wald</button>
+   </div>
+   <div class="beschreibung"><div class="wahl" id="bluete" data-ernte="bluete">
+  <img src="glas/bluete.webp" class="sorte" loading="lazy" decoding="async" alt="Blütenhonig von Bee smart im 350-Gramm-Glas" width="1200" height="1200">
+  <div>
+   <h3>Blütenhonig</h3><p class="charakter">Mild und cremig · Schweiz</p>
+   <p class="info">Wenn unten im Tal die Apfelbäume blühen, beginnt unsere erste Ernte. Der helle Honig schmeckt nach Frühlingsblumen und bleibt auch auf dem warmen Zopf da, wo er soll.</p><p class="preis"><strong>CHF 14.00</strong><span>350 g · CHF 4.00 / 100 g</span></p>
+   <button class="taste kauf aktiv" data-kaufen="bluete">In den Korb <svg aria-hidden="true" class="icon i-korb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5ZM7.5 9 11 3m5.5 6-3.4-6M10 13v3m4-3v3"/></svg></button>
+   <button class="link aktiv" data-rezept="bluete">Zum Rezept <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div><div class="wahl" id="linde" data-ernte="linde">
+  <img src="glas/linde.webp" class="sorte" loading="lazy" decoding="async" alt="Lindenhonig von Bee smart im 350-Gramm-Glas" width="1200" height="1200">
+  <div>
+   <h3>Lindenhonig</h3><p class="charakter">Frisch und würzig · Schweiz</p>
+   <p class="info">Im Juni duftet schon der Weg zum Bienenstand nach Lindenblüten. Im Glas bleibt davon eine überraschend frische Note, fast wie Minze. Ein kleiner Löffel reicht für eine ganze Scheibe Brot.</p><p class="preis"><strong>CHF 16.00</strong><span>350 g · CHF 4.57 / 100 g</span></p>
+   <button class="taste kauf aktiv" data-kaufen="linde">In den Korb <svg aria-hidden="true" class="icon i-korb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5ZM7.5 9 11 3m5.5 6-3.4-6M10 13v3m4-3v3"/></svg></button>
+   <button class="link aktiv" data-rezept="linde">Zum Rezept <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div><div class="wahl" id="wald" data-ernte="wald">
+  <img src="glas/wald.webp" class="sorte" loading="lazy" decoding="async" alt="Waldhonig von Bee smart im 350-Gramm-Glas" width="1200" height="1200">
+  <div>
+   <h3>Waldhonig</h3><p class="charakter">Dunkel und malzig · Schweiz</p>
+   <p class="info">Weiter oben am Pilatus sammeln die Bienen Honigtau von Zweigen und Nadeln. Unser dunkelster Honig schmeckt ein wenig nach Malz und bleibt lange auf der Zunge. Besonders gut zu reifem Bergkäse.</p><p class="preis"><strong>CHF 17.00</strong><span>350 g · CHF 4.86 / 100 g</span></p>
+   <button class="taste kauf aktiv" data-kaufen="wald">In den Korb <svg aria-hidden="true" class="icon i-korb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5ZM7.5 9 11 3m5.5 6-3.4-6M10 13v3m4-3v3"/></svg></button>
+   <button class="link aktiv" data-rezept="wald">Zum Rezept <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div></div>
+  </div>
+  <div class="set">
+   <div class="trio" aria-hidden="true"><img src="glas/bluete.webp" class="sorte" loading="lazy" decoding="async" alt="Blütenhonig von Bee smart im 350-Gramm-Glas" width="1200" height="1200"><img src="glas/linde.webp" class="sorte" loading="lazy" decoding="async" alt="Lindenhonig von Bee smart im 350-Gramm-Glas" width="1200" height="1200"><img src="glas/wald.webp" class="sorte" loading="lazy" decoding="async" alt="Waldhonig von Bee smart im 350-Gramm-Glas" width="1200" height="1200"></div>
+   <div><h3>Alle drei im Set</h3><p>Je ein Glas Blüten-, Linden- und Waldhonig.</p></div>
+   <p class="preis"><strong>CHF 44.00</strong><span>3 × 350 g · CHF 4.19 / 100 g</span></p>
+   <button class="aktiv taste" data-kaufen="trio">Set in den Korb <svg aria-hidden="true" class="icon i-korb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5ZM7.5 9 11 3m5.5 6-3.4-6M10 13v3m4-3v3"/></svg></button>
+  </div>
+  <p class="demo">Shopdemo von FSCHR X · Alle Preise sind Beispiele.</p>
+ </section>
+ <section id="imkerei" class="stand" aria-labelledby="arbeit">
+  <div class="nah"><img src="bild/stand.webp" alt="Ein Imker hebt eine Wabe voller Bienen aus dem Kasten. Dahinter liegen die Voralpen." width="1240" height="1240" loading="lazy" decoding="async"></div>
+  <div class="lesetext">
+    <h2 id="arbeit">Am Fuss<br>des Pilatus.</h2>
+    <p>In Kriens, wo die letzten Häuser den Wiesen Platz machen, stehen unsere Bienenkästen. Geht man den Weg ein Stück weiter, ist man schon zwischen den Tannen.</p>
+    <p>Am Bienenstand verrät ein dünner Wachsdeckel, welche Zellen die Bienen schon verschlossen haben. Ist der Honig reif, nehmen wir die Waben heraus, heben das Wachs ab und schleudern den Honig aus den Zellen.</p>
+    <a class="link" href="#rezepte">Und dann aufs Brot <svg aria-hidden="true" class="icon i-unten" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
+ </section>
+ <section class="rezepte" id="rezepte" aria-labelledby="brot">
+  <h2 id="brot">Was gibt’s zum Zmorge?</h2>
+  <div class="gerichte"><article>
+  <a href="#rezept-bluete" data-rezept="bluete" aria-label="Zopf mit Erdbeeren mit Blütenhonig · 5 Min. – Rezept öffnen">
+   <div class="teller"><img width="1080" height="720" src="bild/brot-bluete.webp" alt="Ein Zopf mit Quark, frischen Erdbeeren und einem Faden Blütenhonig." loading="lazy" decoding="async"></div>
+   <span class="brottitel"><span>Zopf mit Erdbeeren</span><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
+   <span>Mit Blütenhonig · 5 Min.</span>
+  </a>
+  <section class="anleitung" id="rezept-bluete">
+   <h3>Zopf mit Erdbeeren</h3>
+   <p>Für zwei Personen · 5 Minuten</p>
+   <h4>Das brauchst du</h4>
+   <ul><li>2 Scheiben Butterzopf</li><li>4 EL Rahmquark</li><li>6 Erdbeeren</li><li>2 TL Blütenhonig</li></ul>
+   <h4>So geht’s</h4><p>Den Zopf kurz toasten, bis die Kanten knusprig werden. Die Erdbeeren vierteln.</p><p>Den Quark dick aufstreichen und die Beeren darauflegen. Den Blütenhonig mit einem warmen Löffel über die Beeren ziehen.</p>
+   <a class="taste" href="#bluete">Zum Blütenhonig <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </section>
+ </article><article>
+  <a href="#rezept-linde" data-rezept="linde" aria-label="Birne und Thymian mit Lindenhonig · 8 Min. – Rezept öffnen">
+   <div class="teller"><img width="1080" height="720" src="bild/brot-linde.webp" alt="Auf Sauerteigbrot liegen Ziegenfrischkäse und feine Birnenscheiben mit Thymian und Lindenhonig." loading="lazy" decoding="async"></div>
+   <span class="brottitel"><span>Birne und Thymian</span><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
+   <span>Mit Lindenhonig · 8 Min.</span>
+  </a>
+  <section class="anleitung" id="rezept-linde">
+   <h3>Birne und Thymian</h3>
+   <p>Für zwei Personen · 8 Minuten</p>
+   <h4>Das brauchst du</h4>
+   <ul><li>2 Scheiben Sauerteigbrot</li><li>60 g Ziegenfrischkäse</li><li>1 kleine, reife Birne</li><li>2 Zweige Thymian</li><li>2 TL Lindenhonig</li></ul>
+   <h4>So geht’s</h4><p>Das Brot in einer trockenen Pfanne rösten. Die Birne vierteln, entkernen und dünn aufschneiden.</p><p>Ziegenfrischkäse aufs Brot streichen. Birne und Thymianblättchen darauf verteilen. Lindenhonig darüberträufeln.</p>
+   <a class="taste" href="#linde">Zum Lindenhonig <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </section>
+ </article><article>
+  <a href="#rezept-wald" data-rezept="wald" aria-label="Käse und Nuss mit Waldhonig · 7 Min. – Rezept öffnen">
+   <div class="teller"><img width="1080" height="720" src="bild/brot-wald.webp" alt="Auf dunklem Roggenbrot liegen Bergkäse, Baumnüsse und Waldhonig." loading="lazy" decoding="async"></div>
+   <span class="brottitel"><span>Käse und Nuss</span><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
+   <span>Mit Waldhonig · 7 Min.</span>
+  </a>
+  <section class="anleitung" id="rezept-wald">
+   <h3>Käse und Nuss</h3>
+   <p>Für zwei Personen · 7 Minuten</p>
+   <h4>Das brauchst du</h4>
+   <ul><li>2 Scheiben Roggenbrot</li><li>60 g reifer Bergkäse</li><li>1 Handvoll Baumnüsse</li><li>2 TL Waldhonig</li></ul>
+   <h4>So geht’s</h4><p>Die Baumnüsse grob brechen und in einer Pfanne ohne Fett rösten, bis sie duften. Den Käse mit dem Sparschäler in Späne hobeln.</p><p>Das Roggenbrot mit den Käsespänen belegen. Warme Nüsse darüberstreuen und den Waldhonig langsam vom Löffel laufen lassen.</p>
+   <a class="taste" href="#wald">Zum Waldhonig <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </section>
+ </article></div>
+  <div class="heft"><a class="link" href="zmorge.pdf" download="Bee-smart-Zmorge.pdf">Alle drei Rezepte als PDF <svg aria-hidden="true" class="icon i-laden" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+ </section>
+ <section id="fragen" class="fragen" aria-labelledby="antworten">
+  <h2 id="antworten">Häufige Fragen</h2>
+  <div><details><summary>Was unterscheidet die drei Sorten?<svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Die Bienen sammeln, was gerade Saison hat. Im Frühling ist es der Nektar verschiedener Blüten. Zur Lindenblüte kommt der frische, kräftige Geschmack der Linde dazu. Für Waldhonig sammeln die Bienen Honigtau, den kleine Insekten auf Nadeln und Blättern hinterlassen.</p></details><details><summary>Warum wird mein Honig fest?<svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Im Honig bilden sich mit der Zeit feine Zuckerkristalle. Wie schnell das geht, hängt unter anderem vom Verhältnis von Trauben- und Fruchtzucker ab. Unseren Blütenhonig rühren wir beim Kristallisieren, damit er cremig wird.</p></details><details><summary>Wie bewahre ich das Glas auf?<svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Der Küchenschrank abseits vom Herd ist ein guter Ort. Lagere den Honig kühl und dunkel. Dreh nach dem Frühstück den Deckel wieder gut zu, damit der Honig keine Feuchtigkeit aufnimmt.</p></details><details><summary>Kann ich den Honig bestellen?<svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Bee smart ist ein Entwurf von FSCHR X für eine fiktive Imkerei in Kriens. Du kannst den Korb füllen und den ganzen Ablauf mit Beispieldaten ausprobieren. Dabei wird weder Geld abgebucht noch eine Bestellung übermittelt.</p></details></div>
+ </section>
+ <div class="flugraum"><div class="flieger" aria-hidden="true" hidden>
+ <div class="fussschatten"></div>
+ <canvas width="560" height="560"></canvas>
+</div></div>
+</main>
+<aside class="steuerung" hidden>
+ <button type="button" class="schalter" data-pause aria-label="Flug anhalten"><svg aria-hidden="true" class="icon i-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12"/></svg><svg aria-hidden="true" class="icon i-spiel" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7Z"/></svg><span>Flug anhalten</span></button>
+</aside>
+<footer>
+ <div class="ende">
+  <nav aria-label="Fussbereich"><a href="#honig">Honig</a><a href="#imkerei">Imkerei</a><a href="#rezepte">Rezepte</a><a href="#fragen">Fragen</a></nav>
+  <a class="rund" href="#oben" aria-label="Nach oben"><svg aria-hidden="true" class="icon i-oben" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+ </div>
+ <div class="wort" aria-hidden="true"><img width="58" height="46" alt="" src="bild/siegel.svg">Bee smart</div>
+ <div class="abschluss"><p>Fiktive Imkerei · Ein Entwurf von FSCHR X</p><a class="link" href="../../bee-smart/" data-projekt>Zum Projekt <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+</footer>
+<dialog id="menue" aria-labelledby="mobil">
+ <div class="kopf"><h2 id="mobil">Menü</h2><button class="rund" data-zu aria-label="Schliessen"><svg aria-hidden="true" class="icon i-zu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button></div>
+ <nav aria-label="Mobiles Menü"><a href="#honig">Honig</a><a href="#imkerei">Imkerei</a><a href="#rezepte">Rezepte</a><a href="#fragen">Fragen</a></nav>
+ <a class="link" href="../../bee-smart/" data-projekt>Zum Projekt <svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+</dialog>
+<dialog id="tasche" aria-labelledby="einkauf">
+ <div class="kopf"><h2 id="einkauf" tabindex="-1">Dein Korb</h2><button class="rund" data-zu aria-label="Schliessen"><svg aria-hidden="true" class="icon i-zu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button></div>
+ <div class="inhalt"></div>
+ <p data-meldung class="lesbar" role="status"></p>
+</dialog>
+<dialog id="rezept" aria-label="Rezept">
+ <button class="rund" data-zu aria-label="Schliessen"><svg aria-hidden="true" class="icon i-zu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+ <div class="kochbuch"></div>
+</dialog>
+</body></html>
