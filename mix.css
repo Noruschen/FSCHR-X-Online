@@ -18,7 +18,7 @@ html[data-page=index] body>header{position:absolute;top:0;inset-inline:0;z-index
 html[data-page=index] .home{background:var(--paper)}
 .teich.lichtbild{
  position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
- min-height:max(100svh,620px);overflow:hidden;
+ min-height:clamp(620px,100svh,max(1400px,170vw));overflow:hidden;
  padding-block:calc(var(--head) + 1.9vw) max(8.5vw,94px);
  background:var(--wasser) url(src/bilder/teich/grund.webp) center/cover;
  touch-action:pan-y pinch-zoom
@@ -36,7 +36,7 @@ html[data-page=index] .home{background:var(--paper)}
 .teich .intro>p{color:var(--kupfer);font-size:clamp(1rem,1.25vw,1.6rem);letter-spacing:-.025em;margin:0}
 .teich .intro h1{--nf:#fffdf8;font-size:clamp(3.8rem,min(8.4vw,14svh),14rem);width:max-content;max-width:100%;margin:.26em 0 .32em;letter-spacing:-.058em;font-weight:550;line-height:1}
 .teich .punkt{--nf:var(--kupfer);color:var(--kupfer)}
-.teich.an h1,.teich.an .punkt{color:transparent;transition:none}
+.teich.an.schrift-im-wasser h1,.teich.an.schrift-im-wasser .punkt{color:transparent;transition:none}
 .teich .weg{width:min(38vw,40ch)}
 .teich .weg p{font-size:clamp(1rem,1.42vw,1.8rem);color:#f4f5ef;letter-spacing:-.02em;line-height:1.52;margin:0;max-width:35ch;text-wrap:pretty}
 .teich .act{gap:clamp(20px,2.1vw,36px);margin-top:clamp(22px,2.4vw,50px)}
@@ -62,7 +62,13 @@ html[data-page=index] .home{background:var(--paper)}
 }
 @media(max-width:760px) and (orientation:portrait){
  .teich.lichtbild{padding-block:0;min-height:0;align-items:stretch}
- .teich .intro{display:grid;align-items:start;grid-template-rows:auto auto minmax(clamp(105px,23svh,310px),1fr) auto;width:100%;min-height:100svh;padding:clamp(86px,13svh,150px) 0 clamp(108px,15svh,170px)}
+ /* Bei sehr langen Fenstern bleibt der Einstieg zusammenhängend. */
+ .teich .intro{
+  --hoehe:min(100svh,240vw);
+  display:grid;align-items:start;width:100%;min-height:var(--hoehe);
+  grid-template-rows:auto auto minmax(clamp(105px,calc(var(--hoehe)*.23),310px),1fr) auto;
+  padding:clamp(86px,calc(var(--hoehe)*.13),150px) 0 clamp(108px,calc(var(--hoehe)*.15),170px)
+ }
  .teich .intro>p{font-size:clamp(.93rem,3.8vw,1.25rem)}
  .teich .intro h1{font-size:min(16.15vw,9.3svh);margin:.22em 0 0;line-height:1}
  .teich .weg{grid-row:4;width:auto;justify-self:start}
@@ -281,4 +287,4 @@ html[data-page=perlmutt]{--accent:#c1dce4;--paper:#08191d}
  .blick:before{background:linear-gradient(#07191b,transparent 18% 43%,#042023b0 63%)}
 }
 @media(prefers-reduced-motion:reduce){.blick canvas{transition:none}}
-@media(forced-colors:active){.teich.an h1,.teich.an .punkt{color:CanvasText}.blick.an .blick__fenster img{opacity:1}.teich canvas,.blick canvas{display:none}}
+@media(forced-colors:active){.teich.an.schrift-im-wasser h1,.teich.an.schrift-im-wasser .punkt{color:CanvasText}.blick.an .blick__fenster img{opacity:1}.teich canvas,.blick canvas{display:none}}

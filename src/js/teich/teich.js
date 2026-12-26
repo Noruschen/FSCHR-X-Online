@@ -20,6 +20,8 @@ export async function starteTeich(canvas, { wurzel, saat = 7, ruhig = false, pla
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false })
   if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('WebGL2 mit Gleitkommazielen fehlt')
   gl.getExtension('OES_texture_float_linear')
+  // Das Gerät begrenzt die Pixelmasse. Diese Abfrage gehört ausserhalb der Bildschleife.
+  const grenze = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), ...gl.getParameter(gl.MAX_VIEWPORT_DIMS))
   const zufall = zufallAus(saat), P = {}, seitenGrund = stilFarbe('--grund', canvas)
   const LISTE = [['gitter', SH.VS_BILD, SH.FS_GITTER], ['neigung', SH.VS_BILD, SH.FS_NEIGUNG], ['flaeche', SH.VS_BILD, SH.FS_OBERFLAECHE], ['ring', SH.VS_RING, SH.FS_RING], ['kaustik', SH.VS_KAUSTIK, SH.FS_KAUSTIK], ['fisch', SH.VS_FISCH, SH.FS_FISCH], ['wasser', SH.VS_BILD, SH.FS_WASSER]]
   const [bilder] = await Promise.all([Promise.all([seite, oben, flossen, grund, himmel].map(ladeBild)), uebersetze(gl, LISTE.map(([, v, f]) => [v, f])), trennTafelBald()]), T = {}
@@ -36,7 +38,8 @@ export async function starteTeich(canvas, { wurzel, saat = 7, ruhig = false, pla
   const klein = () => W < 760
 
   function masse() {
-    const r = canvas.getBoundingClientRect(), w = Math.max(200, Math.round(r.width)), h = Math.max(200, Math.round(r.height)), d = Math.min(window.devicePixelRatio || 1, 2) * guete
+    const r = canvas.getBoundingClientRect(), w = Math.max(200, Math.round(r.width)), h = Math.max(200, Math.round(r.height))
+    const d = Math.min(Math.min(window.devicePixelRatio || 1, 2) * guete, grenze / w, grenze / h, Math.sqrt(12582912 / (w * h)))
     if (w === W && h === H && d === dpr) return
     const neu = w !== W || h !== H; W = w; H = h; dpr = d; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
     if (neu) {
@@ -74,7 +77,20 @@ export async function starteTeich(canvas, { wurzel, saat = 7, ruhig = false, pla
   function male() {
     gl.bindVertexArray(leer); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE)
     if (nass && nassNeu) {
-      nassNeu = false; const c = nass.zeichne(W, H, dpr), ta = wurzel.querySelector('.teich__halt')?.getBoundingClientRect(), wr = canvas.getBoundingClientRect(); tastenPlatz = ta?.width ? [ta.left - wr.left + ta.width / 2, ta.top - wr.top + ta.height / 2, Math.max(0, ta.width / 2 - 10), Math.max(0, ta.height / 2 - 6)] : [0, 0, 0, 0]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.schrift); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+      nassNeu = false
+      const c = nass.zeichne(W, H, dpr)
+      const ta = wurzel.querySelector('.teich__halt')?.getBoundingClientRect(), wr = canvas.getBoundingClientRect()
+      tastenPlatz = ta?.width ? [ta.left - wr.left + ta.width / 2, ta.top - wr.top + ta.height / 2, Math.max(0, ta.width / 2 - 10), Math.max(0, ta.height / 2 - 6)] : [0, 0, 0, 0]
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, T.schrift)
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c)
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+      // Erst nach einem erfolgreichen Upload ersetzt die Spiegelung den HTML-Titel.
+      // Bei Speichermangel auch eine frühere, anders grosse Textur zurücksetzen.
+      const bereit = gl.getError() === gl.NO_ERROR && !gl.isContextLost()
+      wurzel.classList.toggle('schrift-im-wasser', bereit)
+      if (!bereit) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
       for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v)
       if (zusatz) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const a = gl.getExtension('EXT_texture_filter_anisotropic'); if (a) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, 8) }
     } else if (!nass && nassNeu) { nassNeu = false; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.schrift); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR) }
