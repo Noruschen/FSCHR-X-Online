@@ -87,10 +87,6 @@ footer{background:#282521;color:var(--coated);border:none}
 .anfang span,.projectintro h2,.notes h2{color:var(--accent)}
 .cover figcaption{color:var(--warm)}
 .film .shot,.portrait,.cover .keyimage{background:#24201d}
-@media(max-aspect-ratio:4/5){
- .druckhaus .explain video{aspect-ratio:750/1246;max-width:100%;max-height:77svh;width:min(100%,46.3svh);height:auto;object-fit:contain;margin:auto}
-}
-.druckhaus .explain video[style]{object-fit:contain;margin-inline:auto;width:auto;max-width:100%}
 @media(max-width:960px){
  .act{gap:1.25em}.lichtbild{min-height:min(90svh,84vw)}
  .intro h1{font-size:8.15vw}.intro h1+p{max-width:38vw}
@@ -140,7 +136,7 @@ details>div{overflow:hidden}
 @keyframes develop{0%,20%{opacity:0}100%{opacity:1}}
 @keyframes dim{to{opacity:0}}
 @keyframes print-in{
- 0%{opacity:.3;transform:translateY(.43em);clip-path:inset(0 -3% 62% -3%)}
+ 0%{opacity:.58;transform:translateY(.43em);clip-path:inset(0 -3% 62% -3%)}
  100%{opacity:1;transform:none;clip-path:inset(-30% -3% -30% -3%)}
 }
 @keyframes einblenden{from{opacity:.55}to{opacity:1}}
@@ -165,10 +161,8 @@ details>div{overflow:hidden}
 .intro h1{letter-spacing:-.073em;word-spacing:.065em}
 h2,h3{word-spacing:.045em}
 .intro .baseline+.baseline{margin-top:-.23em}
-.work.druckhaus .shot{--lift:1}
-.work.druckhaus .shot .roof{position:absolute;inset:0;pointer-events:none;translate:0 calc(var(--lift) * -33%);opacity:clamp(0,4.9 - var(--lift) * 5,1)}
 @media(max-width:760px){.intro h1+p{max-width:38ch}}
-@media(prefers-reduced-motion:reduce){.work.druckhaus .shot .roof{display:none}.intro h1 .baseline>span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.intro h1 .baseline>span{animation:none!important}}
 @media(max-height:800px) and (max-width:600px){
  .lichtbild .act{margin-top:1em}
  .intro p:first-child{margin-bottom:.6em}
@@ -221,4 +215,3 @@ nav a{display:inline-flex;align-items:center;min-height:44px}
 .foot a,.act a,.schluss a,.anfang a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:345px){.act{gap:.85em}.act .cta{padding-inline:.95em}.foot{gap:8px 0}}
 @media(max-width:319px){header{flex-wrap:wrap}nav{flex-wrap:wrap;margin:0}.levels,.duo{grid-template-columns:1fr}}
-@media(max-width:700px){.druckhaus .explain video,.printsim .explain video{scroll-margin-block:1em}}

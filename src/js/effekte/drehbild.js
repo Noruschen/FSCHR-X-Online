@@ -31,7 +31,7 @@ async function hole(url, kopfDa, bildDa, halt) {
 
 export function drehbild(el, { paket, rund = true, je = .24, ziehbar = true, start = 0, halt = 14 } = {}) {
   const feld = el.querySelector('.dreh__feld') || el, c = document.createElement('canvas'), x = c.getContext('2d'); c.setAttribute('aria-hidden', 'true'); feld.append(c)
-  let n = 0, da = [], lager = new Map(), p = start, v = 0, lauf = 0, fahrt = null, taktet = false, sicht = true, vorher = 0, gemalt = '', tot = false, abbruch = null, weg = 1, fertig, platz = halt // ausgepackte Bilder, höchstens rund 60 MB und kurz das Doppelte
+  let nachmalen = 0, n = 0, da = [], lager = new Map(), p = start, v = 0, lauf = 0, fahrt = null, taktet = false, sicht = true, vorher = 0, gemalt = '', tot = false, abbruch = null, weg = 1, fertig, platz = halt // ausgepackte Bilder, höchstens rund 60 MB und kurz das Doppelte
   const d = { get n() { return n }, get p() { return p }, bereit: null, geh, laufe, wechsle, stups: k => { fahrt = null; v = k; weck() }, ende, el }
   const mod = i => rund ? ((i % n) + n) % n : klemm(i, 0, n - 1)
 
@@ -39,7 +39,7 @@ export function drehbild(el, { paket, rund = true, je = .24, ziehbar = true, sta
   const abstand = (i, q = p) => { const a = Math.abs(i - (rund ? mod(q) : q)); return rund ? Math.min(a, n - a) : a }
   function packAus(i) {
     if (lager.has(i) || !da[i]) return; lager.set(i, null); const meins = da
-    createImageBitmap(da[i]).then(b => { if (tot || meins !== da || !lager.has(i)) return b.close(); lager.set(i, b); if (lager.size > platz * 2) aufraeumen(); if (abstand(i) < 2.5) { gemalt = ''; taktet || requestAnimationFrame(male) } }, () => lager.delete(i))
+    createImageBitmap(da[i]).then(b => { if (tot || meins !== da || !lager.has(i)) return b.close(); lager.set(i, b); if (lager.size > platz * 2) aufraeumen(); if (abstand(i) < 2.5) { gemalt = ''; if (!taktet && !nachmalen) nachmalen = requestAnimationFrame(() => { nachmalen = 0; if (!taktet) male() }) } }, () => lager.delete(i))
   }
   function aufraeumen() { for (const [i] of [...lager].sort((a, b) => abstand(b[0]) - abstand(a[0])).slice(0, lager.size - platz)) { lager.get(i)?.close(); lager.delete(i) } }
   function vorrat() { const m = Math.round(p), s = Math.sign(weg) || 1; for (const o of [0, s, 2 * s, -s, 3 * s, 4 * s, -2 * s, 5 * s, 6 * s, 7 * s]) { const i = mod(m + o); if (!da[i]) continue; packAus(i) } }
@@ -51,7 +51,8 @@ export function drehbild(el, { paket, rund = true, je = .24, ziehbar = true, sta
     const w = a === null ? b : a, z = a === null || b === null ? 0 : (p - a) / (b - a), eng = b !== null && a !== null && b - a < 3.5, t = eng ? z : z > .5 ? 1 : 0, art = `${mod(w)}|${b === null ? '' : mod(b)}|${t.toFixed(3)}`; if (art === gemalt) return; gemalt = art
     x.globalAlpha = 1; x.drawImage(lager.get(mod(t === 1 ? b : w)), 0, 0); if (t > .01 && t < 1) { x.globalAlpha = t; x.drawImage(lager.get(mod(b)), 0, 0) }
     // Genau am Anfang liegt das feinere Standbild frei
-    c.style.opacity = !d.fremd && Math.abs(p - start) < .02 ? 0 : 1
+    const deckung = !d.fremd && Math.abs(p - start) < .02 ? '0' : '1'
+    if (c.style.opacity !== deckung) c.style.opacity = deckung
   }
 
   // ---- Takt: Hand, Schwung, Fahrt und langsames Drehen ----
@@ -91,18 +92,18 @@ export function drehbild(el, { paket, rund = true, je = .24, ziehbar = true, sta
 
   // ---- Laden ----
   function wechsle(neu, { behalte = false } = {}) {
-    abbruch?.abort(); abbruch = new AbortController(); const meins = [], halt2 = abbruch.signal, alt = lager; paket = neu; let auf1; const b = new Promise(r => auf1 = r)
+    abbruch?.abort(); abbruch = new AbortController(); const meins = [], halt2 = abbruch.signal, alt = lager; paket = neu; let auf1, zahl = 0; const b = new Promise(r => auf1 = r)
     const url = typeof neu === 'function' ? neu() : neu; if (!url) { auf1(false); return b }
     hole(url, k => {
       if (tot || halt2.aborted) return; for (const [, z] of alt) z?.close(); lager = new Map(); da = meins; n = k.n; gemalt = ''; const [fx, fy, fw, fh] = k.feld; platz = Math.max(9, Math.min(halt, Math.round(6e7 / (fw * fh * 4))))
       c.width = fw; c.height = fh; c.style.cssText = `left:${fx / k.b * 100}%;top:${fy / k.h * 100}%;width:${fw / k.b * 100}%;height:${fh / k.h * 100}%;opacity:0`; c.classList.toggle('dreh__weich', fw < k.b || fh < k.h); if (!behalte) p = start; p = rund ? p : klemm(p, 0, n - 1); fertig?.(k)
     }, (i, bild, teil) => {
-      if (tot || halt2.aborted) return; meins[i] = bild; if (abstand(i) < 9) packAus(i)
-      const zahl = meins.reduce(a => a + 1, 0); if (zahl === Math.min(n, 12)) { auf1(true); weck() } el.dispatchEvent(new CustomEvent('serie', { detail: teil })); if (teil === 1) { gemalt = ''; auf1(true); weck() }
+      if (tot || halt2.aborted) return; if (!meins[i]) zahl++; meins[i] = bild; if (abstand(i) < 9) packAus(i)
+      if (zahl === Math.min(n, 12)) { auf1(true); weck() } el.dispatchEvent(new CustomEvent('serie', { detail: teil })); if (teil === 1) { gemalt = ''; auf1(true); weck() }
     }, halt2).catch(e => { if (e.name !== 'AbortError') console.info('Die Bildserie ist nicht angekommen, das Standbild bleibt.', e.message); auf1(false) })
     return d.bereit = b
   }
   const io = new IntersectionObserver(es => { const e = es.at(-1); sicht = e.isIntersecting; weck() }); io.observe(el); const wach = () => weck(); document.addEventListener('visibilitychange', wach); const still = () => { if (ruhe.matches) { lauf = 0; v = 0; fahrt = null; p = Math.round(p); gemalt = ''; male() } }; ruhe.addEventListener('change', still)
-  function ende() { tot = true; abbruch?.abort(); io.disconnect(); document.removeEventListener('visibilitychange', wach); ruhe.removeEventListener('change', still); for (const [, b] of lager) b?.close(); lager.clear(); da = []; c.remove(); for (const [a, f] of [['pointerdown', ab], ['pointermove', zieh], ['pointerup', auf], ['pointercancel', auf], ['keydown', taste]]) el.removeEventListener(a, f) }
+  function ende() { tot = true; cancelAnimationFrame(nachmalen); abbruch?.abort(); io.disconnect(); document.removeEventListener('visibilitychange', wach); ruhe.removeEventListener('change', still); for (const [, b] of lager) b?.close(); lager.clear(); da = []; c.remove(); for (const [a, f] of [['pointerdown', ab], ['pointermove', zieh], ['pointerup', auf], ['pointercancel', auf], ['keydown', taste]]) el.removeEventListener(a, f) }
   wechsle(paket); return d
 }

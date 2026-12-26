@@ -45,6 +45,7 @@ function vorschau(link){
  async function an(){
   if(aktiv||ruhe.matches||navigator.connection?.saveData)return
   aktiv=true
+  if(['no-fixed-hours','kates-cake'].includes(bild.dataset.cover)){bild.classList.add('ahnung');return}
   const pfad=(eis?'./live/firn/bilder/ring-':'./bilder/wendeplatz-')+(hoch.matches?'hoch':'quer')+'.webp'
   if(licht.getAttribute('src')!==pfad)licht.src=pfad
   if(!licht.isConnected)bild.append(licht)

@@ -117,7 +117,7 @@ export function buehne(el, { beimBruch, beimFrieren, tempo = 5 } = {}) {
   ring.addEventListener('gedreht', e => {
     if (e.detail.hand && !steht) { steht = true; zeig() } // wer selbst dreht, hält das Drehen an
     const w = Math.round(e.detail.p / d.n * 180) % 180; if (!e.detail.hand && Math.abs(w - gesagt) < 6) return; gesagt = w; ring.setAttribute('aria-valuenow', w); ring.setAttribute('aria-valuetext', `${w} Grad`)
-    if (e.detail.hand && !ring.dataset.gedreht) { ring.dataset.gedreht = ''; const h = $('[data-hinweis]'); if (h) { h.style.opacity = 0; setTimeout(() => { h.textContent = 'Die Farben im Schnee kommen aus dem Stein.'; h.style.opacity = '' }, 320) } }
+    if (e.detail.hand && !ring.hasAttribute('data-gedreht')) { ring.dataset.gedreht = ''; const h = $('[data-hinweis]'); if (h) { h.style.opacity = 0; setTimeout(() => { h.textContent = 'Die Farben im Schnee kommen aus dem Stein.'; h.style.opacity = '' }, 320) } }
   })
   stelle(el.dataset.eis === '0'); if (el.dataset.eis === '0') hole()
   return { brich, friere, d, hole, get angefasst() { return angefasst }, ende() { removeEventListener('scroll', beimScrollen); abkuerzen?.(); d.ende(); scheibe?.then(g => g?.ende()) } }

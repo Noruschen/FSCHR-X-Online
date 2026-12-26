@@ -196,7 +196,7 @@ const flaeche = gl => gl.drawArrays(gl.TRIANGLES, 0, 3), belegt = (gl, i, t) => 
  * lauf(p, uhr): bei jeder Änderung. still: Stelle für das Standbild bei Ruhe. text: Block mit der Schrift im Himmel, sonst [data-himmel]. So weit er reicht, bleibt der Himmel ruhig genug zum Lesen.
  * format(): 'hoch' oder 'breit', wenn die Seite selbst entscheidet, welches Foto gilt. Sonst entscheidet das Seitenverhältnis der Bühne.
  */
-export async function abend(el, { bilder = {}, strecke = null, seite = [], lauf = null, still = .605, text = null, leinwand = null, format = null } = {}) {
+export async function abend(el, { bilder = {}, strecke = null, seite = [], lauf = null, still = .605, text = null, leinwand = null, format = null, inEtappen = false } = {}) {
   const orte = [el, ...[].concat(seite)], waehle = format || (() => el.clientWidth / Math.max(1, el.clientHeight) < .92 ? 'hoch' : 'breit'), URLS = { ...BILDER, ...bilder }
   let pZiel = 0, p = 0, gemeldet = -1, reise = 0, F = FASSUNG[waehle()], letzt = -1, stunde = '', stand = '', stufe = '', dunkel = null, kipp = 0, busS = 0, busV = 0, brems = 0, T = {}, G = {}, sterne, licht, z = null, tot = false, wechselt = false, blind = false, unten = 0, schritt = false, blick = F.blick
   const an = new Float32Array(15), anAlt = new Float32Array(15).fill(-1), fahrt = {};   // elf Lampen, vier Fenster mit Gästen
@@ -211,16 +211,33 @@ export async function abend(el, { bilder = {}, strecke = null, seite = [], lauf 
   }
 
   // ---------- Bilder laden und umpacken ----------
-  const hole = ({ name: n }) => Promise.all([n, n + '-maske', n + '-karten', n + '-licht', n + '-lampen', n + '-gaeste', 'bus', 'wolken'].map(k => ladeBild(URLS[k])))
+  const hole = ({ name: n }) => Promise.all([n, n + '-maske', n + '-karten', n + '-licht', n + '-lampen', n + '-gaeste', 'bus', 'wolken'].map(async k => {
+    // Beim Scrollen kann der Browser die deckenden Bilder asynchron
+    // dekodieren. Der Bus braucht die ursprünglichen Alpha-Werte.
+    if (!inEtappen || k === 'bus') return ladeBild(URLS[k])
+    const bild = new Image()
+    bild.decoding = 'async'
+    bild.src = URLS[k]
+    try { await bild.decode(); return bild }
+    catch { return ladeBild(URLS[k]) }
+  }))
   async function packe(gl, F, bilder) {
     const [foto, maske, karten, kacheln, lampen, gaeste, bus, wolken] = bilder
+    if (inEtappen) gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
     const art = (min, rand = gl.CLAMP_TO_EDGE) => { for (const [a, w] of [[gl.TEXTURE_MIN_FILTER, min], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, rand], [gl.TEXTURE_WRAP_T, rand]]) gl.texParameteri(gl.TEXTURE_2D, a, w) }
     const STUFEN = gl.LINEAR_MIPMAP_LINEAR, neu = () => { const t = gl.createTexture(); belegt(gl, 0, t); return t }
     const tex = (b, innen, stufen, rand, form = gl.RGBA) => { const t = neu(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, innen, form, gl.UNSIGNED_BYTE, b); if (stufen) gl.generateMipmap(gl.TEXTURE_2D); art(stufen ? STUFEN : gl.LINEAR, rand); return t }
     const leer = (b, h, innen, stufen) => { const t = neu(); gl.texStorage2D(gl.TEXTURE_2D, stufen ? 1 + Math.floor(Math.log2(Math.max(b, h))) : 1, innen, b, h); art(stufen ? STUFEN : gl.LINEAR); return t }
     const kb = Math.round(kacheln.width / 3), kh = Math.round(kacheln.height / 2), mb = Math.round(karten.width / 3), mh = Math.round(karten.height / 2)
-    // Ein Bild nach dem andern: Am Stück bliebe die Seite in WebKit beim Scrollen 150 ms stehen
-    const nacheinander = async (...a) => { const t = tex(...a); await new Promise(r => setTimeout(r)); return t }
+    // Auf der langen Seite höchstens ein Bild pro Frame an die GPU
+    // schicken. Die Projektseite baut ihre Titelansicht direkt auf.
+    const nacheinander = async (...a) => {
+      if (inEtappen) await new Promise(requestAnimationFrame)
+      const t = tex(...a)
+      if (inEtappen) gl.flush()
+      else await new Promise(r => setTimeout(r))
+      return t
+    }
     const N = {
       mass: [lampen.width, lampen.height], rand: [1.1 / kb, 1.1 / kh], rahmen: gl.createFramebuffer(), kacheln: await nacheinander(kacheln, gl.RGBA8), lampenbild: await nacheinander(lampen, gl.SRGB8_ALPHA8, true), gaeste: await nacheinander(gaeste, gl.SRGB8_ALPHA8), bus: await nacheinander(bus, gl.SRGB8_ALPHA8, true), wolken: await nacheinander(wolken, gl.R8, true, gl.MIRRORED_REPEAT, gl.RED),
       lampe: leer(lampen.width, lampen.height, gl.SRGB8_ALPHA8, true), land: leer(foto.width, foto.height, gl.SRGB8_ALPHA8, true), karte: leer(mb, mh, gl.RGBA8), zeit: leer(mb, mh, gl.R8)
@@ -229,6 +246,7 @@ export async function abend(el, { bilder = {}, strecke = null, seite = [], lauf 
     for (const [k, b, h] of [['licht', kb, kh], ['himmel', 144, 80]]) { let r = ziel(gl, b, h, 'halb'); if (!r.ok) { r.frei(); r = ziel(gl, b, h, 'acht') } N[k + 'ziel'] = r; N[k] = r.t }
     // Einmal umpacken: Karten in eine Textur, vom Foto den Himmel abziehen
     const f = await nacheinander(foto, gl.SRGB8_ALPHA8), m = await nacheinander(maske, gl.RGBA8), r = await nacheinander(karten, gl.RGBA8), auf = (t, b, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, N.rahmen); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, b, h); flaeche(gl) }
+    if (inEtappen) await new Promise(requestAnimationFrame)
     let u = G.karte.u; gl.useProgram(G.karte.p); belegt(gl, 0, r); gl.uniform1i(u('t'), 0); gl.uniform1f(u('uArt'), 0); auf(N.karte, mb, mh); gl.uniform1f(u('uArt'), 1); auf(N.zeit, mb, mh)
     u = G.land.u; gl.useProgram(G.land.p); belegt(gl, 1, m); belegt(gl, 0, f); gl.uniform1i(u('tFoto'), 0); gl.uniform1i(u('tMaske'), 1); gl.uniform1f(u('uHoch'), F.himmelhoch); gl.uniform3fv(u('uH'), F.himmel.B); auf(N.land, foto.width, foto.height)
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); belegt(gl, 0, N.land); gl.generateMipmap(gl.TEXTURE_2D); for (const t of [f, m, r]) gl.deleteTexture(t); bilder.forEach(b => b.close?.()); return N
@@ -241,12 +259,14 @@ export async function abend(el, { bilder = {}, strecke = null, seite = [], lauf 
     F = FASSUNG[waehle()]; const [bilder] = await Promise.all([hole(F), uebersetze(gl, Object.values(paare))])
     G = {}; for (const n in paare) G[n] = programm(gl, ...paare[n], n)
     const N = await packe(gl, F, bilder); anAlt.fill(-1); stand = ''
+    if (inEtappen) await new Promise(requestAnimationFrame)
     // Sterne: Katalog der hellen, dazu schwache aus dem Würfel. Ihre Zahl wächst je Grössenklasse um das Dreifache und zur Milchstrasse hin.
     const S = []; let s = 11; const w = () => (s = s * 16807 % 2147483647) / 2147483647, stern = (ra, de, v, f) => { const a = ra * 15 * GRAD, d = de * GRAD; S.push(Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d), v, f, w()) }
     for (const t of STERNE.split(' ')) { const [ra, de, v, f] = t.split(',').map(Number); stern(ra / 600, de / 100, v / 100, f) }
     for (let i = 0; i < 60000; i++) { const ra = w() * 24, de = Math.asin(w() * 2 - 1), b = Math.sin(de) * .456 + Math.cos(de) * .89 * Math.cos((ra * 15 - 192.86) * GRAD); if (w() < .3 + .7 * Math.exp(-b * b * 22)) stern(ra, de / GRAD, 7.7 + 2 * Math.log10(w() + 6e-3), w() * 2.6) }
     sterne = { va: gl.createVertexArray(), n: S.length / 6 }; gl.bindVertexArray(sterne.va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(S), gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 24, 16); gl.bindVertexArray(null); T = N
+    if (inEtappen) await new Promise(requestAnimationFrame)
   }
 
   // Bild füllt die Fläche, der Überstand fällt nach Schwerpunkt weg. Gegen die Nacht rückt die Kamera langsam an das Haus heran, am Schluss auf das letzte helle Fenster zu.
@@ -346,17 +366,18 @@ export async function abend(el, { bilder = {}, strecke = null, seite = [], lauf 
   // Ist die Bühne nicht zu sehen, wechselt nur die Seite, das Bild steht beim Wiederkommen schon an der richtigen Stelle
   const fern = () => { p = pZiel; kipp = p >= KIPP ? 1 : 0; letzt = -1; melde() }, io = new IntersectionObserver(es => { const e = es.at(-1); if (!e.isIntersecting && z) fern() }, { rootMargin: '80px' }); io.observe(el)
   function stelle(q) { pZiel = klemm(q); if (ruhe.matches) return z.einmal(); z.weck(); if (!z.laeuft) fern() }
-  const weg = () => strecke ? strecke.getBoundingClientRect().height - innerHeight : 0, lese = () => { const w = weg(); if (w > 1) stelle(-strecke.getBoundingClientRect().top / w) }, halt = () => { reise++ }
+  const weg = r => r ? r.height - innerHeight : 0, lese = () => { const r = strecke.getBoundingClientRect(), w = weg(r); if (w > 1) stelle(-r.top / w) }, halt = () => { reise++ }
   // Zu einer Stelle des Abends: Die Seite scrollt in ein bis drei Sekunden dorthin, jede Eingabe hält sie an. Mit sofort springt sie, das Licht zieht weich nach. Bei Ruhe oder ohne Strecke wechselt das Bild sofort.
   // Der Browser rundet die Scrollstelle ab, die Uhr stünde sonst eine Minute vor dem Halt
   function geh(q, sofort = false) {
-    const w = weg(), von = scrollY, nach = w > 1 ? Math.ceil(von + strecke.getBoundingClientRect().top + klemm(q) * w - .01) : 0; if (w <= 1) return stelle(q); if (sofort || ruhe.matches) { reise++; return scrollTo({ top: nach, behavior: 'instant' }) }
+    const r = strecke?.getBoundingClientRect(), w = weg(r), von = scrollY, nach = w > 1 ? Math.ceil(von + r.top + klemm(q) * w - .01) : 0; if (w <= 1) return stelle(q); if (sofort || ruhe.matches) { reise++; return scrollTo({ top: nach, behavior: 'instant' }) }
     const n = ++reise, t0 = performance.now(), dauer = 900 + 2600 * Math.min(1, Math.abs(nach - von) / w); requestAnimationFrame(function schritt(j) { if (n !== reise || tot) return; const t = klemm((j - t0) / dauer); scrollTo({ top: misch(von, nach, weich(0, 1, t)), behavior: 'instant' }); if (t < 1) requestAnimationFrame(schritt) })
   }
   const REGUNG = ['wheel', 'touchstart', 'pointerdown', 'keydown'], ruht = () => requestAnimationFrame(lese)
   if (strecke) { addEventListener('scroll', lese, { passive: true }); addEventListener('resize', lese); REGUNG.forEach(n => addEventListener(n, halt, { passive: true })); ruhe.addEventListener('change', ruht); lese() }
-  if (ruhe.matches && weg() <= 1) pZiel = still
-  document.fonts?.ready.then(() => { lot(); if (!tot) z.einmal() }); letzt = -1; z.einmal(); z.weck()
+  if (ruhe.matches && weg(strecke?.getBoundingClientRect()) <= 1) pZiel = still
+  if (!inEtappen || document.fonts?.status === 'loading') document.fonts?.ready.then(() => { lot(); if (!tot) z.einmal() })
+  letzt = -1; z.einmal(); z.weck()
   return { stelle, geh, get uhr() { return uhrzeit(p) }, get p() { return p }, z, ende() { tot = true; io.disconnect(); if (strecke) { removeEventListener('scroll', lese); removeEventListener('resize', lese); REGUNG.forEach(n => removeEventListener(n, halt)); ruhe.removeEventListener('change', ruht) } z.ende(); for (const e of orte) { e.classList.remove('hell', 'dunkel'); e.style.removeProperty('--abend') } } }
 }
 

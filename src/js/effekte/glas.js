@@ -252,7 +252,7 @@ vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 float fresnel(float c, float f0) { float x = 1. - clamp(c, 0., 1.); return f0 + (1. - f0)*x*x*x*x*x; }
 // Leuchte: weiches Rechteck am Himmel des Studios
 float leuchte(vec3 o, vec3 r, vec3 d, vec3 u, vec2 g, float w) { float z = dot(r, d); if (z < .02) return 0.; vec3 v = cross(d, u); o += r*(1. - dot(o, d))/z; vec2 p = vec2(dot(o, u), dot(o, v)), q = 1. - smoothstep(g - w, g + w, abs(p)); return q.x*q.y*(.5 + .5*clamp(p.x/g.x, -1., 1.)); }
-vec3 hinten(vec2 q, float l) { vec2 u = (q - uFeld.xy)/uFeld.zw; vec3 c = lin(textureLod(tHinten, clamp(u, .002, .998), l).rgb); if (u != clamp(u, 0., 1.)) c = mix(c, uRings.rgb, uRings.w); return c*(1. - .55*textureLod(tSchatten, vec2(q.x/uBild.x, 1. - q.y/uBild.y), 0.).a); }
+vec3 hinten(vec2 q, float l) { vec2 u = (q - uFeld.xy)/uFeld.zw; float sprung = textureSize(tHinten, 0).x < textureSize(tSeite, 0).x ? 1. : 0.; vec3 c = lin(textureLod(tHinten, clamp(u, .002, .998), max(0.,l - sprung)).rgb); if (u != clamp(u, 0., 1.)) c = mix(c, uRings.rgb, uRings.w); return c*(1. - .55*textureLod(tSchatten, vec2(q.x/uBild.x, 1. - q.y/uBild.y), 0.).a); }
 // Hinter klaren Stücken liegt bis zum Bersten noch die alte Scheibe
 vec3 dahinter(vec2 q, float l) { return uFlug < .3 ? lin(textureLod(tSeite, (q - uFeld.xy)/uFeld.zw, l).rgb) : hinten(q, l); }
 vec3 raum(vec3 r, vec3 p, float grob) {
@@ -379,11 +379,24 @@ export function glas(el, { wechsel: immer = null, grund = '', ohne = '', saat = 
   function lade(x, bild) { const { gl } = z; gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); const vor = performance.now(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, bild); bogenmass.set(x, bild.width + 'x' + bild.height); if (bild.width * bild.height > 1e6) { const ms = performance.now() - vor; teile = ms > 8 ? klemm(Math.ceil(ms / 4), 3, 8) : 1 } gl.generateMipmap(gl.TEXTURE_2D) }
   // Nachdruck während der Bewegung. Chromium kopiert die Leinwand fast gratis, Safari liest sie langsam aus: dort kommt sie in Streifen auf die Karte, einer je Bild, und gilt erst, wenn sie ganz ist
   function drucke(x, vorab) {
-    const bogen = bild(jetzt(), x === 'a' ? la : lb); auftrag = null; if (teile < 2) { lade(tex[x], bogen); return }
+    // Im fallenden Eis verwendet die Brechung ausschliesslich Mip-Stufen ab 1.
+    // Für diese Spiegelung genügt daher die halbe Kantenlänge. Die eigentliche
+    // Seite, die Vorderseite des Eises und das Zufrieren bleiben in voller Grösse.
+    const spiegelung = innen && x === 'b' && richtung > 0 && !hintenMalen && z.dpr > 1
+    const bogen = bild(jetzt(), x === 'a' ? la : lb, spiegelung ? z.dpr / 2 : z.dpr)
+    auftrag = null
+    // Der Ausschnitt wird erst beim Bersten benötigt. Malen und Hochladen
+    // auf zwei aufeinanderfolgende Bilder verteilen.
+    if (teile < 2) {
+      if (spiegelung) auftrag = { x, bogen, n: 1 }
+      else lade(tex[x], bogen)
+      return
+    }
     if (vorab) { ls.width = bogen.width >> 2; ls.height = bogen.height >> 2; ls.getContext('2d').drawImage(bogen, 0, 0, ls.width, ls.height); lade(tex[x], ls) } // fürs Erste ein kleines Bild
     auftrag = { x, bogen, i: 0, n: teile }
   }
   function streifen(alle) {
+    if (auftrag.n === 1) { lade(tex[auftrag.x], auftrag.bogen); auftrag = null; return }
     const { gl } = z, { x, bogen, n } = auftrag, B = bogen.width, H = bogen.height, h = Math.ceil(H / n), k = B + 'x' + H; gl.bindTexture(gl.TEXTURE_2D, tex.neu); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
     if (bogenmass.get(tex.neu) !== k) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, B, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); bogenmass.set(tex.neu, k) } if (ls.width !== B || ls.height !== h) { ls.width = B; ls.height = h }
     do { const o = Math.min(auftrag.i * h, H - h); ls.getContext('2d').drawImage(bogen, 0, -o); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, o, gl.RGBA, gl.UNSIGNED_BYTE, ls) } while (++auftrag.i < n && alle)
@@ -429,7 +442,7 @@ export function glas(el, { wechsel: immer = null, grund = '', ohne = '', saat = 
   const schattenton = f => { const [r, g, b] = zahlen(f), k = misch(.42, .28, weich(.1, .7, r * .3 + g * .59 + b * .11)); return [r * k, g * k, b * k] }, dunkel = r => { schattenfarbe = schattenton(grund || grundfarbe(el)); const u = grundfarbe(el.parentElement); umfeldfarbe = schattenton(u); rings = [...zahlen(u).map(x => x ** 2.2), innen || r.width > z.W - 2 && r.height > z.H - 2 ? 0 : 1] }
   // Der Maler rechnet im Fenster, die Ebene im Element
   const eck = () => { const q = innen && el.getBoundingClientRect(); return q ? [q.left, q.top] : [0, 0] }
-  const bild = (r, leinwand) => { const [l, o] = eck(); return seite(el, new DOMRect(r.x + l, r.y + o, r.width, r.height), z.dpr, leinwand, grund || grundfarbe(el), ohne) }
+  const bild = (r, leinwand, punkte = z.dpr) => { const [l, o] = eck(); return seite(el, new DOMRect(r.x + l, r.y + o, r.width, r.height), punkte, leinwand, grund || grundfarbe(el), ohne) }
   // Im Leerlauf ist die Leinwand ein Punkt gross, sonst hielte sie dauernd gegen 200 MB Bildspeicher
   const gross = (m = '100%') => { clearTimeout(leer); schicht.style.width = schicht.style.height = m; z.miss() }
   const leeren = () => { if (richtung || feld || tot || !z) return; gross('1px'); auftrag = null; bogenmass.clear(); for (const x of [tex.a, tex.b, tex.neu]) { z.gl.bindTexture(z.gl.TEXTURE_2D, x); z.gl.texImage2D(z.gl.TEXTURE_2D, 0, z.gl.RGBA8, 1, 1, 0, z.gl.RGBA, z.gl.UNSIGNED_BYTE, null) } la.width = lb.width = ls.width = 1 }

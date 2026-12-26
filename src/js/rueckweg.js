@@ -1,6 +1,6 @@
 // Das Schild für den Rückweg liegt auf jeder erfundenen Website fest in einer unteren Ecke. Ganz ausgeschrieben steht es am Anfang und am Ende der Seite,
 // dazwischen und nach den ersten Sekunden bleiben das Zeichen und «Zurück». Liegt etwas Bedienbares darunter, steigt es darüber. Weg ist es nur, solange eine Bildschirmtastatur offen ist.
-const BEDIENBAR = 'a[href], button, input, select, textarea, summary, label, [role=slider], [role=button], [tabindex="0"]', RAND = 2, LUFT = 8
+const BEDIENBAR = 'a[href], button, input, select, textarea, summary, label, [role=slider], [role=button], [tabindex="0"], [data-fx-frei]', RAND = 2, LUFT = 8
 
 export function rueckweg() {
   const schild = document.querySelector('.fx-rueck'), wurzel = document.documentElement; if (!schild) return
@@ -36,6 +36,7 @@ export function rueckweg() {
     }
   })
 
+  if (schild.hasAttribute('data-fx-kopf')) return
   const kuerze = () => { const k = performance.now() - seit > 6000 && scrollY > innerHeight * .4 && ende - scrollY > innerHeight * .25; if (k !== kurz) schild.classList.toggle('kurz', kurz = k) }
   // Was sichtbar ist und in der Spalte des Schilds liegt. Grosse Flächen zum Drehen und Ziehen zählen nicht: Daneben bleibt genug davon frei
   function darunter(l, o, r, u) {

@@ -45,20 +45,26 @@ export async function blick(el) {
     }
     masse.m = [f.left - r.left + f.width / 2, f.top - r.top + f.height / 2]; masse.r = f.width / 2
   }
+  const tropfen = new Float32Array(PLAETZE * 4)
   function male(dt) {
     if (weg) return
     zeit += dt; const n = ringe.schritt(dt); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height); gl.useProgram(P.p); const u = P.u
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tf); gl.uniform1i(u('uFoto'), 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tg); gl.uniform1i(u('uGrund'), 1)
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tp); gl.uniform1i(u('uP'), 2); if (n) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ringe.nr, n, gl.RG, gl.FLOAT, ringe.bild, 0)
-    const D = new Float32Array(PLAETZE * 4); ringe.liste.forEach((d, i) => D.set([d.x, d.y, 40 + 17 * 95 * Math.max(0, d.t), 0], i * 4)); gl.uniform4fv(u('uD'), D); gl.uniform1i(u('uN'), n); gl.uniform4fv(u('uW'), wind)
+    for (let i = 0; i < n; i++) {
+      const d = ringe.liste[i], j = i * 4
+      tropfen[j] = d.x; tropfen[j + 1] = d.y; tropfen[j + 2] = 40 + 17 * 95 * Math.max(0, d.t)
+    }
+    if (n) gl.uniform4fv(u('uD'), tropfen)
+    gl.uniform1i(u('uN'), n); gl.uniform4fv(u('uW'), wind)
     gl.uniform2f(u('uG'), W, H); gl.uniform1f(u('uDpr'), dpr); gl.uniform1f(u('uT'), zeit); gl.uniform1f(u('uR'), ringe.R); gl.uniform2f(u('uM'), ...masse.m); gl.uniform1f(u('uTiefe'), masse.r / 1.1339); gl.uniform1f(u('uWind'), .62); gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
-  let lang = 0
-  function takt(j) { if (!laeuft) return; const dt = Math.min(.05, (j - vorher) / 1000); vorher = j; ms += (dt * 1000 - ms) * .06; if (ms > 26 && guete > .55 && ++lang > 40) { guete = Math.max(.55, guete * .8); lang = 0; masse() } male(dt); requestAnimationFrame(takt) }
-  const los = () => { if (sicht && !document.hidden && !ruhig.matches && !weg) { if (!laeuft) { laeuft = true; vorher = performance.now(); requestAnimationFrame(takt) } } else laeuft = false }
+  let lang = 0, raf = 0
+  function takt(j) { if (!laeuft) return; const dt = Math.min(.05, (j - vorher) / 1000); vorher = j; ms += (dt * 1000 - ms) * .06; if (ms > 26 && guete > .55 && ++lang > 40) { guete = Math.max(.55, guete * .8); lang = 0; masse() } male(dt); raf = requestAnimationFrame(takt) }
+  const los = () => { if (sicht && !document.hidden && !ruhig.matches && !weg) { if (!laeuft) { laeuft = true; vorher = performance.now(); raf = requestAnimationFrame(takt) } } else { cancelAnimationFrame(raf); laeuft = false } }
   masse(); male(0); el.classList.add('an')
   // Nimmt der Browser die Grafikkarte weg, steht das gewöhnliche Bild da. Kommt sie zurück, wird alles neu angelegt.
-  c.addEventListener('webglcontextlost', e => { e.preventDefault(); weg = true; laeuft = false; el.classList.remove('an') })
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); weg = true; cancelAnimationFrame(raf); laeuft = false; el.classList.remove('an') })
   c.addEventListener('webglcontextrestored', () => { weg = false; P = programm(gl, VOLL, FS, 'blick'); lege(); ringe = null; masse(); male(0); el.classList.add('an'); los() })
   new ResizeObserver(() => { masse(); male(0) }).observe(el); new IntersectionObserver(es => { const e = es.at(-1); sicht = e.isIntersecting; los() }).observe(el); document.addEventListener('visibilitychange', los); ruhig.addEventListener('change', los)
   const ort = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }; let l = null, ab = null

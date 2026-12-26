@@ -22,61 +22,6 @@ if(!navigator.connection?.saveData){
   for(const event of ['pointerenter','focus','touchstart'])link.addEventListener(event,prepare,{once:true,passive:true})
  }
 }
-const film=one('.explain video')
-if(film){
- if(one('.druckhaus')){
-  const portrait=matchMedia('(max-aspect-ratio:4/5)')
-  const poster=film.poster
-  function adapt(){
-   // Never discard the current frame or playhead when the screen rotates mid-film.
-   if(!film.paused||film.currentTime>0)return
-   film.poster=portrait.matches?'../bilder/studio-mobil.webp':poster
-  }
-  adapt()
-  portrait.addEventListener('change',()=>{
-   if(!film.paused||film.currentTime>0)return
-   adapt()
-   film.load()
-  })
- }
- const play=one('.ride'),label=play.textContent
- play.hidden=false
- play.onclick=()=>{
-  if(film.paused){film.play().catch(()=>film.focus());film.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})}
-  else film.pause()
- }
- film.onplay=()=>play.textContent='Pause'
- film.onloadedmetadata=()=>film.style.aspectRatio=film.videoWidth+'/'+film.videoHeight
- film.onemptied=()=>film.style.removeProperty('aspect-ratio')
- film.onpause=()=>play.textContent=film.ended?'Noch einmal ansehen':film.currentTime?'Weiter ansehen':label
- film.onended=()=>play.textContent='Noch einmal ansehen'
- if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting)film.pause()}).observe(film)
-}
-const range=one('.range')
-if(range){
- range.hidden=one('.levels').hidden=false
- function split(){
- range.parentNode.style.setProperty('--at',range.value+'%')
- const w=range.clientWidth,x=w*range.valueAsNumber/100
- range.parentNode.style.setProperty('--grip',Math.max(23-x,Math.min(0,w-23-x))+'px')
- range.setAttribute('aria-valuetext',range.value+' Prozent Skizze')
- }
- range.oninput=split;split()
- new ResizeObserver(split).observe(range)
- let count=0
- all('[data-level]').forEach(b=>b.onclick=async()=>{
-  const n=++count,pic=one('.floor img')
-  const img=new Image();img.src='../bilder/'+b.dataset.level+'.webp'
-  try{await img.decode()}catch{return}
-  if(n!==count)return
-  pic.src=img.src;pic.alt=b.textContent+' des Druckhauses'
-  all('[data-level]').forEach(i=>i.setAttribute('aria-pressed',i===b))
-  if(!reduced.matches)pic.animate([{opacity:.6,transform:'scale(.992)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'})
- })
-}
-const clips=all('.work.druckhaus .shot')
-function lowerFloor(){if(location.hash==='#unten')one('[data-level="unten"]')?.click()}
-if(range){lowerFloor();addEventListener('hashchange',lowerFloor)}
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(!isIntersecting)return
@@ -86,33 +31,6 @@ if('IntersectionObserver' in window){
  for(const el of all('main h2,.legend,.wide,.explain>:last-child,.weiter,footer h2,.talk .mail')){
   if(el.getBoundingClientRect().top>innerHeight*.88&&!el.closest(':target'))reveal.observe(el)
  }
-}
-const inView=new Set()
-let frame=0
-function shift(){
- frame=0
- for(const clip of inView){
-  const r=clip.getBoundingClientRect()
-  const progress=Math.max(0,Math.min(1,(innerHeight*.83-r.top)/Math.min(innerHeight*.48,r.height*.58)))
-  const opened=reduced.matches?1:progress*progress*(3-2*progress)
-  clip.style.setProperty('--lift',opened.toFixed(3))
-  const template=one('template',clip)
-  if(template&&!reduced.matches&&opened<1){
-   const roof=template.content.firstElementChild
-   roof.loading='eager'
-   template.replaceWith(roof)
-  }
- }
-}
-function requestShift(){if(!frame&&inView.size)frame=requestAnimationFrame(shift)}
-if(clips.length&&'IntersectionObserver' in window){
- const watch=new IntersectionObserver(entries=>{
-  for(const e of entries)e.isIntersecting?inView.add(e.target):inView.delete(e.target)
-  requestShift()
- })
- clips.forEach(c=>watch.observe(c))
- addEventListener('scroll',requestShift,{passive:true})
- addEventListener('resize',requestShift);reduced.addEventListener('change',requestShift)
 }
 for(const details of all('details')){
  const head=one('summary',details),body=one('div',details)

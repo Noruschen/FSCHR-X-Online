@@ -23,12 +23,32 @@ export function dienstag({ glas = Promise.resolve(true) } = {}) {
   // Der Motor misst ab der Oberkante des Fensters, das Bild klebt aber unter dem Kopf
   const strecke = { getBoundingClientRect() { const r = teil.getBoundingClientRect(), k = parseFloat(getComputedStyle(halt).top) || 0; return { top: r.top - k, height: r.height + k }; } };
   async function beginne() {
-    begonnen = true; const { abend } = await import('../../src/js/effekte/abend.js'); a = await abend(el, { strecke, lauf, still: NACHT(), format: () => hoch.matches ? 'hoch' : 'breit' });
+    const { abend } = await import('../../src/js/effekte/abend.js'); a = await abend(el, { strecke, lauf, inEtappen: true, still: NACHT(), format: () => hoch.matches ? 'hoch' : 'breit' });
     if (!a) return starr(true); if (still()) a.stelle(NACHT());
     const wechsel = () => { starr(); if (still()) a.stelle(NACHT()); }; ruhe.addEventListener('change', wechsel); niedrig.addEventListener('change', wechsel);
   }
   starr(); if (navigator.connection?.saveData) { starr(true); return null; }
-  // Wer nur vorbeispringt, lädt nichts
-  glas.then(ok => { if (!ok) return starr(true); new IntersectionObserver((es, io) => { const e = es.at(-1); nah = e.isIntersecting; if (nah && !begonnen) setTimeout(() => { if (nah && !begonnen) { io.disconnect(); beginne().catch(f => { console.error('Dienstag:', f); starr(true); }); } }, 220); }, { rootMargin: '130% 0px' }).observe(teil); });
+  // Wer rasch zur Anfahrt wischt, überspringt den ganzen Tageslauf.
+  // Erst laden, wenn tatsächlich Zeit für die Überblendung bleibt.
+  glas.then(ok => {
+    if (!ok) return starr(true);
+    let timer = 0;
+    function pruefe(io) {
+      const y = scrollY, start = performance.now();
+      timer = setTimeout(() => {
+        if (!nah || begonnen) return;
+        const sekunden = Math.max(.001, (performance.now() - start) / 1000);
+        if (Math.abs(scrollY - y) > 2.5 * innerHeight * sekunden) return pruefe(io);
+        begonnen = true;
+        io.disconnect();
+        beginne().catch(f => { console.error('Dienstag:', f); starr(true); });
+      }, 120);
+    }
+    new IntersectionObserver((es, io) => {
+      nah = es.at(-1).isIntersecting;
+      clearTimeout(timer);
+      if (nah && !begonnen) pruefe(io);
+    }, { rootMargin: Math.round(innerHeight * 1.8) + 'px 0px' }).observe(teil);
+  });
   return { get a() { return a; }, strecke };
 }

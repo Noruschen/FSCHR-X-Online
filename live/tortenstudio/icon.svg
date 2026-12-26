@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" fill="none" role="img" aria-label="Cupcake mit Herz">
+ <rect width="120" height="132" rx="25" fill="#fff7ec"/><g stroke="#7a2734" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 77 Q10 76 10 67 Q11 56 27 51 Q22 39 40 34 Q38 24 54 21"/>
+  <path d="M72 16 C73 31 90 31 84 44 Q102 51 96 60 Q112 68 101 78"/>
+  <path d="M40 34 Q55 48 80 40 M27 51 Q44 68 91 55 M33 69 Q70 79 95 61"/>
+  <path d="M15 78 Q58 84 104 78 L91 121 Q60 129 28 121Z"/>
+  <path d="M28 80 L38 123 M42 82 L48 124 M58 82 L59 124 M75 82 L70 124 M91 81 L81 123"/>
+  <path d="M60 28 C22 16 55-7 61 10 C69-6 94 12 60 28Z" stroke-width="2" fill="#7a2734"/>
+ </g>
+</svg>

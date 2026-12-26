@@ -53,14 +53,16 @@ export function schlaufe(sektion, { zielX = () => null } = {}) {
   const sStart = 262, sEnde = L - 40;
   // Ohne WebGL bleibt das Foto stehen: die Linie endet dort, wo der Bus im Bild fährt
   let sBus = 0, nah = 1e9; for (let i = 0; i <= N; i++) { const a = Math.hypot(P[i * 2] - 700, P[i * 2 + 1] - 172); if (a < nah) { nah = a; sBus = L * i / N; } }
-  let gl, u, B = 0, H = 0, abb = [1, 1, 0, 0], schmal = false, starr = false, ziel = 0, ist = -1, sicht = false, raf = 0, fertig = false, zeit = 0, letzte = 0, Lw = 1, einheit = 1;
+  let gl, u, B = 0, H = 0, abb = [1, 1, 0, 0], schmal = false, starr = false, ziel = 0, ist = -1, sicht = false, raf = 0, fertig = false, zeit = 0, letzte = 0, Lw = 1, einheit = 1, letzteSpur = -1;
 
   async function gpu() { await uebersetze(gl, [[VS, FS]]); const p = programm(gl, VS, FS, 'Schlaufe'); gl.useProgram(p.p); gl.bindVertexArray(gl.createVertexArray()); u = p.u; }
   const textur = (n, bild) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, n === 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bild); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
 
   function messen() {
     B = rahmen.clientWidth; H = rahmen.clientHeight; if (!B) return; schmal = matchMedia('(max-width:640px),(max-aspect-ratio:1/1)').matches;
-    const d = Math.min(2, devicePixelRatio || 1); canvas.width = Math.round(B * d); canvas.height = Math.round(H * d);
+    const d = Math.min(2, devicePixelRatio || 1), w = Math.round(B * d), h = Math.round(H * d);
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
     // Ausschnitt: breit füllend, auf dem Telefon die Schlaufe oben und darunter Nacht für den Text
     if (schmal) { const platz = sektion.querySelector('.schlaufe-text').offsetTop - 6; einheit = Math.min(B / 800, platz / 905); const breit = B / einheit; abb = [breit / 1500, H / einheit / 1000, (722 - breit / 2) / 1500, -.012]; }
     else { const s = Math.min(Math.max(B / 1500 * 1.075, H / 1000 * 1.01), Math.max(H / 812, H / 1000 * 1.01)); einheit = s; const bx = B / s / 1500, by = H / s / 1000, mitte = bx > 1 ? (1 - bx) * .5 : B / H > 1.5 ? 1 - bx : (1 - bx) * .5; abb = [bx, by, Math.max(mitte, .68 - (sektion.querySelector('.schlaufe-text').offsetLeft - 22) / B * bx), klemm(.505 - by / 2, 0, 1 - by)]; }
@@ -71,7 +73,7 @@ export function schlaufe(sektion, { zielX = () => null } = {}) {
     const x = zielX(); if (x != null && !schmal) { const X = (x / B * abb[0] + abb[2]) * 1500, y = 840, unten = (abb[3] + abb[1]) * 1000 + 20, r = Math.min(70, unten - y - 10); const [sx, sy] = punkt(sAb); weiter.setAttribute('d', `M${sx} ${sy}L${X - r} ${y}Q${X} ${y} ${X} ${y + r}V${unten}`); } else weiter.setAttribute('d', '');
     Lw = weiter.getAttribute('d') ? weiter.getTotalLength() : 0;
     const [lx, ly] = [447, 470], qx = (lx / 1500 - abb[2]) / abb[0] * B, qy = (ly / 1000 - abb[3]) / abb[1] * H; stopp.style.top = Math.round(qy - 34) + 'px'; stopp.style.width = Math.max(120, Math.min(280, qx - 84 - 40)) + 'px'; stopp.style.left = Math.round(qx - 76 - parseFloat(stopp.style.width)) + 'px';
-    ist = -1; anstoss();
+    letzteSpur = ist = -1; anstoss();
   }
   function male() {
     const t = Math.min(1, Math.max(0, ist)), f = Math.min(1, t / .90), e = f; let s = sStart + (sEnde - sStart) * e; if (ruhe.matches) s = 1500; if (starr) s = sBus;
@@ -82,19 +84,21 @@ export function schlaufe(sektion, { zielX = () => null } = {}) {
       gl.uniform1f(u('uNacht'), nacht * nacht * (3 - 2 * nacht)); gl.uniform1f(u('uFlach'), flach * flach * (3 - 2 * flach)); gl.uniform1f(u('uRand'), schmal ? .11 : 0); gl.uniform1f(u('uZeit'), zeit); gl.uniform1f(u('uSchnee'), ruhe.matches ? 0 : 1); gl.uniform2f(u('uPx'), canvas.width, canvas.height); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     // Die Linie wächst hinter dem Bus her und biegt vor dem Ausgang ab
+    if (s === letzteSpur) return; // Im Stand bewegt sich nur der Schnee auf der Leinwand.
+    letzteSpur = s;
     const ende = Math.max(0, s - 84); const bis = Lw ? Math.min(sAb, ende) : ende; spur.style.strokeDasharray = `${bis} ${L + 50}`;
     if (Lw) { const q = Math.min(1, Math.max(0, (ende - sAb) / 420)); weiter.style.strokeDasharray = `${q * Lw} ${Lw + 50}`; weiter.style.visibility = q > 0 ? 'visible' : 'hidden'; }
   }
   function takt(t) {
     raf = 0; const dt = Math.min(.05, (t - letzte) / 1000 || .016); letzte = t; zeit += dt; const vor = ist; ist = ist < 0 || ruhe.matches ? ziel : ist + (ziel - ist) * (1 - Math.exp(-dt * 9)); if (Math.abs(ist - ziel) < .0004) ist = ziel; male();
-    if (sicht && !document.hidden && !ruhe.matches) anstoss(); else if (vor !== ist) anstoss();
+    if (!starr && ((sicht && !document.hidden && !ruhe.matches) || vor !== ist)) anstoss();
   }
   const anstoss = () => { if (!raf) raf = requestAnimationFrame(takt); };
   const rollt = () => { const r = sektion.getBoundingClientRect(), weg = r.height - H; ziel = weg > 10 ? Math.min(1, Math.max(0, (rahmen.offsetTop) / weg)) : .5; if (sicht) anstoss(); };
   const io = new IntersectionObserver(es => { const e = es.at(-1); sicht = e.isIntersecting; if (sicht) { rollt(); letzte = performance.now(); anstoss(); } }, { rootMargin: '80px' });
   // Luftbild und Bus kommen erst nach der Scheibe oder sobald jemand scrollt. Bis dahin liegt eine kleine Fassung da
   async function start({ nach } = {}) {
-    messen(); new ResizeObserver(() => { messen(); rollt(); }).observe(rahmen); addEventListener('scroll', rollt, { passive: true }); io.observe(sektion); document.addEventListener('visibilitychange', () => { if (!document.hidden) anstoss(); });
+    messen(); new ResizeObserver(() => { messen(); rollt(); }).observe(rahmen); addEventListener('scroll', () => { if (sicht && !starr) rollt(); }, { passive: true }); io.observe(sektion); document.addEventListener('visibilitychange', () => { if (!document.hidden) anstoss(); });
     // Angehalten ist der Abschnitt nur noch ein Bild hoch, der Bus steht in der Kurve
     ruhe.addEventListener('change', () => { rollt(); ist = -1; anstoss(); });
     const ohne = () => { gl = null; fertig = false; starr = true; sektion.classList.add('starr'); sektion.classList.remove('bereit'); luft.src = bildStand; messen(); };

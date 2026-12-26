@@ -11,16 +11,24 @@
   const vt=event.viewTransition
   if(!vt)return
   vt.ready.catch(()=>{})
+  vt.finished.catch(()=>{})
   vt.updateCallbackDone?.catch(()=>{})
-  if(reduced.matches){vt.skipTransition();return}
+  if(reduced.matches||root.classList.contains('ruhig')){vt.skipTransition();return}
   const nav=event.activation||window.navigation?.activation
-  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
+  const live=[nav?.from?.url,nav?.entry?.url].find(u=>u&&new URL(u).pathname.includes('/live/'))
   const from=key(nav?.from?.url),to=key(nav?.entry?.url)
   const before=event.type==='pageswap'
   const index=root.dataset.page==='index'
   let image
   const page=root.dataset.page
-  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+  if(live){
+   const ziel=new URL(live)
+   if(!['','#oben','#looks','#anfang'].includes(ziel.hash))return
+   const demo=document.querySelector('[data-uebernahme]')||document.querySelector('.keyimage [data-cover]')
+   const paar=demo?.dataset.uebernahme||demo?.dataset.cover
+   if(!['no-fixed-hours','kates-cake'].includes(paar)||!ziel.pathname.endsWith('/'+paar+'/'))return
+   if(!document.querySelector('#nfh-detail:not([hidden])'))image=demo
+  }else if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname===new URL('../',location.href).pathname)){
    image=document.querySelector('.poster')
   }else if(index){
    const project=before?to:from
@@ -38,7 +46,7 @@
   if(image){
    image.style.viewTransitionName='arbeit'
    // Only the incoming, still undecoded photo may hold the last frame.
-   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   const img=image.querySelector('.eis__bild img,.kc-foto img:not([hidden])')||image.querySelector('img')
    if(!before&&img&&!img.complete&&vt.waitUntil){
     vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
    }

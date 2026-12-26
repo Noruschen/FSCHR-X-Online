@@ -192,7 +192,7 @@ export function scheibe(canvas, { schnee = 1, onFund = () => {}, onBereit = () =
     if (spuren.length) {
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); ziel('nebel'); let u = nimm(pr.spur); gl.uniform2f(u.uFeld, B, H); lade('spur', spuren);
       // dieselbe Bahn räumt liegende Tropfen ab
-      ziel('fest'); gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA); const s2 = spuren.slice(); for (let i = 4; i < s2.length; i += 8) s2[i] *= .93; lade('spur', s2); spuren.length = 0;
+      ziel('fest'); gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA); for (let i = 4; i < spuren.length; i += 8) spuren[i] *= .93; lade('spur', spuren); spuren.length = 0;
     }
     if (!ruhe.matches && (trocken += dt) > .5) { trocken = 0; ziel('fest'); gl.blendFunc(gl.ZERO, gl.SRC_ALPHA); const u = nimm(pr.farbe); gl.uniform4f(u.uF, 0, 0, 0, .982); voll(); }
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -247,12 +247,12 @@ export function scheibe(canvas, { schnee = 1, onFund = () => {}, onBereit = () =
 
   // ---------- Zeiger ----------
   let letzte = null;
-  const ort = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const ort = (e, r = canvas.getBoundingClientRect()) => [e.clientX - r.left, e.clientY - r.top];
   function bewegt(e) {
     if (tot || !frei) return; if (e.pointerType === 'mouse' || e.pointerType === 'pen') blickZiel = [e.clientX / innerWidth * 2 - 1, klemm(e.clientY / H, 0, 1) * 2 - 1];
     const gedrueckt = e.buttons & 1 || e.pointerType === 'touch'; if (letzte && letzte.id !== e.pointerId) return;
-    const liste = e.getCoalescedEvents?.() || []; if (!liste.length) liste.push(e);
-    for (const c of liste) { const [x, y] = ort(c); if (letzte) { const l = Math.hypot(x - letzte.x, y - letzte.y); if (l < 1.2) continue; const v = l / Math.max(4, c.timeStamp - letzte.t);
+    const rect = canvas.getBoundingClientRect(), liste = e.getCoalescedEvents?.() || []; if (!liste.length) liste.push(e);
+    for (const c of liste) { const [x, y] = ort(c, rect); if (letzte) { const l = Math.hypot(x - letzte.x, y - letzte.y); if (l < 1.2) continue; const v = l / Math.max(4, c.timeStamp - letzte.t);
       const rz = e.pointerType === 'touch' ? 22 : gedrueckt ? 27 - Math.min(7, v * 2) : 16 - Math.min(4, v * 1.4); letzte.r += (rz - letzte.r) * .3; strich(letzte.x, letzte.y, x, y, letzte.r, gedrueckt ? 1 : .9, letzte.s); letzte.x = x; letzte.y = y; letzte.t = c.timeStamp; }
       else letzte = { id: e.pointerId, x, y, t: c.timeStamp, r: e.pointerType === 'touch' ? 19 : 13, s: z() }; }
     schrift = null; wecken();

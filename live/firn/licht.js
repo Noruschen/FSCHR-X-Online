@@ -13,7 +13,7 @@ export function licht(el) {
     const f = weich(teil(p, .62, .8)); bild.style.setProperty('--facher', f); bild.style.setProperty('--feuer', weich(teil(p, .60, .86))); let k = 0; SCHRITT.forEach((s, i) => { if (p >= s - .04) k = i }); schritte.forEach((s, i) => s.classList.toggle('an', i === k))
   }
   const ort = () => { const r = el.getBoundingClientRect(); return klemm(-r.top / Math.max(1, r.height - innerHeight)) }
-  const takt = () => { taktet = false; if (da && !still()) male(ort()) }, rolle = () => { if (!taktet) { taktet = true; requestAnimationFrame(takt) } }
+  const takt = () => { taktet = false; if (da && !still()) male(ort()) }, rolle = () => { if (da && !still() && !taktet) { taktet = true; requestAnimationFrame(takt) } }
   // Beim Umschalten wechselt der Abschnitt seine Höhe. Safari hält die Lesestelle nicht selbst: Wer weiter unten liest, bleibt dort
   function stelle(e) { const s = still(), nach = el.nextElementSibling, y = nach.getBoundingClientRect().top; el.classList.toggle('stein--faehrt', !s); if (e && y < innerHeight / 2) scrollBy({ top: nach.getBoundingClientRect().top - y, behavior: 'instant' }); ist = -1; if (s) { male(1); strahl.forEach(x => { x.style.visibility = '' }) } else male(ort()) }
   new IntersectionObserver(es => { const e = es.at(-1); da = e.isIntersecting; rolle() }, { rootMargin: '20% 0px' }).observe(el); addEventListener('scroll', rolle, { passive: true }); addEventListener('resize', rolle); ruhe.addEventListener('change', stelle); niedrig.addEventListener('change', stelle); stelle()

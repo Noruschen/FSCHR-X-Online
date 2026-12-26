@@ -1,0 +1,41 @@
+dialog.nfh-tasche{
+ --kante:clamp(16px,3.8vw,34px);margin:0 0 0 auto;width:min(100%,32rem);height:100dvh;
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+.nfh-tasche[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation-name:nfh-ein}
+.nfh-tasche .dialogzeile{padding:18px var(--kante);border-bottom:1px solid var(--linie);margin:0}
+.nfh-tasche h2{outline:0}
+.nfh-tasche .rund{font-size:30px;line-height:1}
+.nfh-tasche .einkauf{padding:0 var(--kante) 1.3em;overflow-y:auto;overscroll-behavior:contain;scroll-padding:.65rem}
+.nfh-tasche .einkauf>.betrag:first-of-type{margin-top:1.2rem}
+.nfh-tasche .leer{font:715 clamp(1.8rem,7vw,2.3rem)/1 var(--display);letter-spacing:-.048em;padding:2rem 0}
+.nfh-tasche ul{list-style:none;padding:0}
+.nfh-tasche .position{display:grid;grid-template-columns:min(26%,7rem) minmax(0,1fr);gap:clamp(10px,3vw,18px);padding:1.4em 0 .85em;border-bottom:1px solid var(--linie)}
+.position img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--sand);padding:6%}
+.nfh-tasche :is(.betrag,.einzelpreis,.gesamt,.wieder){display:flex;align-items:baseline;justify-content:space-between;gap:.6em}
+.nfh-tasche :is(.betrag,.einzelpreis,.gesamt)>:last-child{white-space:nowrap}
+.einzelpreis{font-weight:740}
+.einzelpreis+p,.einkauf fieldset+p,.kassenfuss p{font-size:.9rem;color:#534f47;margin-top:.4em}
+.zahlwahl{display:flex;flex-wrap:wrap;gap:.6em;margin-top:.85em}
+.zahlwahl select,.zahlwahl div{border:1px solid #9b9995;font-weight:680;height:46px;border-radius:0}
+.zahlwahl select{min-width:4.25em;padding:0 .5em;background:var(--papier)}
+.zahlwahl div{display:flex;align-items:center}
+.zahlwahl span{min-width:1.35em;text-align:center}
+.zahlwahl button{width:44px;height:44px;font-size:1.18rem}
+.zahlwahl button:disabled{opacity:.35}
+.nfh-tasche .sub{min-height:44px;font-size:.89rem;font-weight:620}
+.nfh-tasche .wieder{padding:.5em 0;border-bottom:1px solid var(--linie);font-size:.94rem}
+.wieder .sub{color:var(--signal)}
+.optionen{margin:1.3em 0 .6em;border:0;padding:0;min-width:0}
+.optionen legend{font-weight:760;margin-bottom:.3rem;padding:0}
+.optionen label{display:flex;align-items:center;gap:.7em;cursor:pointer;min-height:48px;border-bottom:1px solid var(--linie);font-size:.95rem}
+.optionen input{margin:0 .1em;width:18px;height:18px;accent-color:var(--tinte)}
+.optionen span+span{margin-left:auto;white-space:nowrap}
+.optionen label:has(:checked){font-weight:740}
+.betrag{font-size:.95rem;padding:.2rem 0}
+.kassenfuss{display:grid;gap:.15rem;padding:1.15rem var(--kante) max(.8rem,env(safe-area-inset-bottom));border-top:1px solid var(--tinte)}
+.gesamt{font-size:1.4rem;font-weight:780;letter-spacing:-.045em}
+.kassenfuss .direkt{width:100%;margin-top:.66rem}
+.kassenfuss .sub{justify-self:center}
+@media(max-width:360px){.nfh-tasche .position{grid-template-columns:21% minmax(0,1fr)}.zahlwahl{gap:.4em}.zahlwahl select{min-width:3.4rem}}
+@media(max-height:630px){.nfh-tasche[open]{display:block;overflow-y:auto}.nfh-tasche .einkauf{overflow:visible}}

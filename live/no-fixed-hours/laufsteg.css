@@ -1,0 +1,47 @@
+.galerie-schuhe{position:relative;isolation:isolate;background:#e3e4df;overflow:hidden;border-bottom:1px solid var(--linie)}
+.bogenkopf{position:absolute;top:clamp(29px,3.6vw,78px);left:var(--rand);pointer-events:none;z-index:4}
+.schuhstand{display:block;font-size:clamp(.87rem,1.08vw,1.2rem);font-variant-numeric:tabular-nums;margin-top:.8em}
+.laufsteg{position:relative;overflow:hidden;isolation:isolate;height:clamp(32vw,68svh,48vw);cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.laufsteg .leiste{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:4}
+.paarwahl{width:var(--leisten);height:calc(var(--leisten)*.55);position:absolute;top:0;left:0;translate:-50% -50%;cursor:pointer;touch-action:pan-y pinch-zoom}
+.paarwahl img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.paarwahl:before{content:'';display:block;position:absolute;left:4%;right:5%;bottom:-22%;height:19%;background:radial-gradient(ellipse at 50% 50%,#2a27223d 0%,#4947391c 37%,transparent 70%);transform:rotate(-2deg);pointer-events:none;z-index:-1}
+.schuhmodell .paarwahl img{visibility:hidden}
+.zieht .paarwahl{cursor:grabbing}
+.schuhfuss,.schuhwahl,.schuhton{display:flex;align-items:center;gap:1em}
+.schuhfuss{padding:1em var(--rand) clamp(30px,3.15vw,74px);gap:clamp(20px,2.5vw,56px)}
+.schuhwahl{gap:clamp(14px,2.6vw,54px);margin-right:auto;text-align:center}
+.schuhwahl div{min-width:7.9em;line-height:1.1;font-size:clamp(1.6rem,2.75vw,3.68rem);letter-spacing:-.055em}
+.schuhname,.schuhpreis{display:block}
+.schuhname{font:750 1em/1 var(--display);font-variation-settings:'wdth' 84}
+.schuhpreis{font-size:clamp(.94rem,1.13vw,1.22rem);letter-spacing:-.02em;margin-top:7px}
+.schuhfuss .farbwahl{margin:0}
+.schuhfuss .direkt{justify-content:space-between;min-width:clamp(152px,15vw,310px)}
+.schuhfuss .direkt svg{rotate:-45deg}
+.farbname{font-size:clamp(.94rem,1.09vw,1.2rem);font-weight:640}
+@media(max-width:960px){
+ .schuhfuss{gap:16px}
+ .schuhton{gap:.4em}
+ .schuhwahl{gap:1.5vw}
+ .schuhwahl div{min-width:6.9em}
+}
+@media(max-width:759px){
+ .bogenkopf{top:27px}
+ .bogenkopf h2{font-size:clamp(2rem,8.3vw,3rem)}
+ .schuhstand{margin-top:.3rem;font-size:.87rem}
+ .laufsteg{height:clamp(max(328px,76vw),60svh,99vw)}
+ .schuhfuss{padding:10px var(--rand) 29px;display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
+ .schuhwahl{grid-column:1/-1;justify-content:space-between;gap:8px;width:100%}
+ .schuhwahl div{font-size:clamp(1.56rem,6.9vw,2.6rem)}
+ .schuhfuss .direkt{min-width:0;min-height:50px;padding-inline:1.05em}
+ .schuhton{flex-direction:column-reverse;min-width:0;gap:0;align-items:start}
+ .schuhton .farbname{padding-left:5px;font-size:.81rem}
+ .schuhton .farbwahl{margin-left:-3px;gap:2px}
+ .schuhton .farbwahl button{width:44px;height:44px}
+ .schuhton .farbwahl button svg{width:35px}
+}
+@media(max-width:365px){
+ .schuhfuss .direkt{font-size:.87rem;gap:.45em}
+ .schuhton .farbwahl{gap:0}
+}
+@media(forced-colors:active){.paarwahl{outline:1px solid ButtonText}.schuhwahl button{background:Canvas;color:CanvasText}}

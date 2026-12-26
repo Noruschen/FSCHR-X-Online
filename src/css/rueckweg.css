@@ -20,3 +20,20 @@ html.ruhig .fx-rueck,html.ruhig .fx-mehr{transition:none}
   :where(button,select,textarea,input:not([type=range],[type=radio],[type=checkbox])){outline:1px solid ButtonText;outline-offset:-1px}
   :where(label:has(:checked),:checked+label,[aria-pressed=true],[aria-selected=true],[aria-checked=true]){outline:3px solid Highlight;outline-offset:1px}
 }
+
+/* Für Wechsel zwischen dem Projekt und der vollständigen Beispielwebsite.
+   Die Produktbühne darf sich bewegen, das Menü bleibt eine ruhige Ebene. */
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition{background:#0d0c0b}
+ ::view-transition-group(arbeit){animation-duration:.49s;animation-timing-function:cubic-bezier(.32,0,.15,1);z-index:2}
+ ::view-transition-image-pair(arbeit){isolation:isolate}
+ ::view-transition-old(arbeit),::view-transition-new(arbeit){width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+ ::view-transition-old(arbeit):not(:only-child){animation:none;opacity:1}
+ ::view-transition-new(arbeit):not(:only-child){animation:studio-foto .49s linear both}
+ ::view-transition-old(root){animation:studio-aus .2s ease-out both}
+ ::view-transition-new(root){animation:studio-ein .29s .075s ease-out both}
+ @keyframes studio-foto{0%,55%{opacity:0}100%{opacity:1}}
+ @keyframes studio-ein{from{opacity:0}to{opacity:1}}
+ @keyframes studio-aus{from{opacity:1}to{opacity:0}}
+}
+html.ruhig::view-transition-group(*),html.ruhig::view-transition-old(*),html.ruhig::view-transition-new(*){animation:none!important}

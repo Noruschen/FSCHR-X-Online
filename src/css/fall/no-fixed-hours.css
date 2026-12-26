@@ -1,0 +1,57 @@
+.fall--no-fixed-hours .fx.nfh-stage{min-height:0;height:clamp(36vw,calc(100svh - 64px - var(--leg)),60vw)}
+.nfh-motive{pointer-events:none;z-index:2}
+.nfh-motive[hidden],#nfh-detail[hidden],#nfh-detail figure[hidden]{display:none}
+.nfh-motive button{position:absolute;top:49%;left:24.5%;translate:-50% -50%;width:20%;height:58%;color:#161613;display:grid;place-items:center;pointer-events:auto;outline:none}
+.nfh-motive button:nth-child(2){left:49%}
+.nfh-motive button:nth-child(3){left:74.9%}
+.nfh-motive span{display:grid;position:relative;place-items:center;flex:none;background:#1a191633;color:#fff8e7;box-shadow:0 1px 6px #0004,0 0 0 1px #17140e44;border:1px solid #fff8e7e0;width:19px;height:19px;border-radius:50%;transition:scale .25s}
+.nfh-motive span:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 1px 3px #17140e60}
+.nfh-motive b{position:absolute;font-size:14px;left:50%;top:calc(50% + 32px);translate:-50% 0;font-weight:620;background:#0d0c0b;color:white;padding:.35em .75em;opacity:0;transition:opacity .2s}
+@media(min-aspect-ratio:1241/1000){
+ /* Gleiche Stoffstelle wie bei Heron, Eddy und Moth in der Shopdemo. */
+ .nfh-motive button{--stich-x:58.5%;--stich-y:56.9%}
+ .nfh-motive button:first-child{--stich-x:42.5%;--stich-y:49%}
+ .nfh-motive button:nth-child(2){--stich-x:50%;--stich-y:64%}
+ .nfh-motive button span,.nfh-motive button b{position:absolute;left:var(--stich-x);top:var(--stich-y);translate:-50% -50%}
+ .nfh-motive button b{top:calc(var(--stich-y) + 42px)}
+}
+.nfh-motive button:focus-visible span{scale:1.15}
+@media(hover:hover){.nfh-motive button:hover span{scale:1.18}}
+.nfh-motive button:focus-visible b{opacity:1}
+@media(hover:hover){.nfh-motive button:hover b{opacity:1}}
+.nfh-motive button:focus-visible span{outline:3px solid white;outline-offset:4px}
+#nfh-detail,#nfh-detail figure,#nfh-detail img,#nfh-detail figure:after{position:absolute;inset:0;width:100%;height:100%}
+#nfh-detail{z-index:4;background:#151719;color:#fff;overflow:hidden}
+#nfh-detail img{object-fit:cover}
+#nfh-detail figure:after{content:"";background:linear-gradient(0deg,#000c,transparent 50%)}
+#nfh-detail figcaption{position:absolute;left:var(--pad);bottom:6%;color:#fff;display:grid;gap:.65em;z-index:1;margin:0;right:5%;font-size:clamp(1.06rem,1.5vw,1.75rem);text-shadow:0 1px 7px #0006}
+#nfh-detail strong{font-size:clamp(2.3rem,5.8vw,9rem);letter-spacing:-.06em;line-height:1;font-weight:540}
+#nfh-detail button{position:absolute;right:var(--pad);top:6%;display:flex;align-items:center;gap:.5em;padding:.55em 1.24em;background:#0d0c0bde;color:white;border-radius:3em;font-size:1rem;min-height:46px;border:1px solid #fff9}
+#nfh-detail button span{font-size:1.6em;line-height:1}
+.fall--no-fixed-hours .nfh-leg .nfh-shop{background:var(--kupfer);color:#17100c;border-color:transparent;font-weight:680}
+.fall--no-fixed-hours .nfh-leg .nfh-shop:hover{background:#ffdfcb}
+.fall--no-fixed-hours .projekttext .anfang h1{font-size:clamp(1.24rem,6.12vw,9rem);letter-spacing:-.056em}
+.nfh-stange{margin-top:calc(var(--space) * .94)}
+.nfh-stange .muster a,.nfh-ansicht a{position:relative}
+.nfh-marker{display:inline-flex;position:absolute;right:2.6%;bottom:4.5%;border-radius:60px;background:#0d0c0b;color:#fff;font-size:clamp(.9rem,1.15vw,1.24rem);padding:.7em 1.3em}
+.nfh-identitaet{margin-bottom:var(--space)}
+@media(max-aspect-ratio:124/100),(max-width:740px) and (orientation:portrait){
+ .fall--no-fixed-hours .fx.nfh-stage{height:clamp(76vw,calc(100svh - 64px - var(--leg)),119vw)}
+ .nfh-motive button{width:23%;left:26%;top:60%}.nfh-motive button:nth-child(2){left:51%}.nfh-motive button:nth-child(3){left:74%}
+}
+@media(max-aspect-ratio:72/100) and (max-width:740px){
+ .fall--no-fixed-hours .fx.nfh-stage{height:clamp(115vw,calc(100svh - 64px - var(--leg)),187vw)}
+ .nfh-motive button{width:30%;left:19%;top:61%}.nfh-motive button:nth-child(2){left:50%}.nfh-motive button:nth-child(3){left:81%}
+}
+@media(max-width:820px){
+ .nfh-marker{position:static;display:block;width:fit-content;text-decoration:underline;text-underline-offset:.25em;padding:.7em 0 0}
+}
+@media(max-width:760px){
+ .nfh-leg .fall__wer{display:none}
+ .fall .nfh-leg .knopf{font-size:.94rem;padding-inline:.86em}
+ .fall--no-fixed-hours .projekttext .anfang{gap:.6em}
+ .fall--no-fixed-hours .projekttext .anfang h1{font-size:clamp(1.23rem,6.78vw,3.1rem);white-space:nowrap}
+ .fall--no-fixed-hours .projekttext .anfang .line{white-space:nowrap}
+}
+@media(max-width:388px){.nfh-leg .fall__tu{font-size:.8rem}.nfh-leg .fall__ab{width:46px}.nfh-leg .fall__ab span{display:none}}
+@media(prefers-reduced-motion:reduce){.nfh-motive span{transition:none}}

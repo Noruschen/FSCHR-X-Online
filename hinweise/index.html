@@ -2,7 +2,7 @@
 <html lang="de-CH" data-page="hinweise"><head>
  <meta charset="utf-8">
  <meta name="referrer" content="same-origin">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'sha256-1k2ySbrj8IDZX1iHVVWzQCiXaaLSDxcnDwLn4SmItz0=' 'sha256-/t3Oavy8t1ll5NJyOeLxpGQuGYVK0Rz7lg3MbRz1rbY='; script-src-attr 'none'; style-src 'self' 'sha256-SeB0ip6fT3NbKA08d6nXemwYYXJWDPte/TRTx+QrRV8='; style-src-attr 'none'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'sha256-1k2ySbrj8IDZX1iHVVWzQCiXaaLSDxcnDwLn4SmItz0=' 'sha256-I+BtRTSk1T9woI3erjOGctHspYe+o1v6vWKeCczO/jE='; script-src-attr 'none'; style-src 'self' 'sha256-1BNiCFdrj+66Lq3PiZ1PBx4Z8Omn4vXwfOpR27Mr4c0='; style-src-attr 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Credits &amp; Datenschutz · FSCHR X</title>
  <meta name="description" content="Alexander Fischer erklärt, wer an den gezeigten Arbeiten mitgewirkt hat, woher die Bilder und Schriften stammen und wie die Website mit Daten umgeht."><meta name="theme-color" content="#0d0c0b">
@@ -28,8 +28,10 @@
  <link rel="icon" href="../marke/FSCHR-X-Signet-Schwarz.svg">
  <link rel="icon" media="(prefers-color-scheme:dark)" href="../marke/FSCHR-X-Signet-Weiss.svg">
  <link rel="preload" as="font" type="font/woff2" href="../manrope.woff2" crossorigin>
- <link rel="stylesheet" href="../basis.css?v=adc3b48" integrity="sha256-rT4knWHHV94FKp6yzzMO1Cr0gjTh/Mdil3YLcBQr5GE="><link rel="stylesheet" href="../studio.css?v=adc3b48" integrity="sha256-ehOsSkN7VJk0aiwZzSCotJNHIjO90hiXTFrsVEM5iaM=">
- <link rel="stylesheet" href="../mix.css?v=adc3b48" integrity="sha256-NmnaGKfeSRo9vWxjsHkwoqsTNvCcl4cSlHKyoDGS/RM=">
+ <link rel="stylesheet" href="../basis.css?v=ea9843f0b57f" integrity="sha256-rT4knWHHV94FKp6yzzMO1Cr0gjTh/Mdil3YLcBQr5GE="><link rel="stylesheet" href="../studio.css?v=ea9843f0b57f" integrity="sha256-7V+v3mttFWWimu4wyS4xY+0I77P/9dphPVDT9Q0JT5g=">
+ <link rel="stylesheet" href="../mix.css?v=ea9843f0b57f" integrity="sha256-iX+ZjrLusubSY/wiciKfM5mhQqC5R9cGrHl7Lx8/fk0=">
+ 
+ 
  
  
  
@@ -46,16 +48,24 @@
   const vt=event.viewTransition
   if(!vt)return
   vt.ready.catch(()=>{})
+  vt.finished.catch(()=>{})
   vt.updateCallbackDone?.catch(()=>{})
-  if(reduced.matches){vt.skipTransition();return}
+  if(reduced.matches||root.classList.contains('ruhig')){vt.skipTransition();return}
   const nav=event.activation||window.navigation?.activation
-  if([nav?.from?.url,nav?.entry?.url].some(u=>u&&new URL(u).pathname.includes('/live/')))return
+  const live=[nav?.from?.url,nav?.entry?.url].find(u=>u&&new URL(u).pathname.includes('/live/'))
   const from=key(nav?.from?.url),to=key(nav?.entry?.url)
   const before=event.type==='pageswap'
   const index=root.dataset.page==='index'
   let image
   const page=root.dataset.page
-  if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname==='/')){
+  if(live){
+   const ziel=new URL(live)
+   if(!['','#oben','#looks','#anfang'].includes(ziel.hash))return
+   const demo=document.querySelector('[data-uebernahme]')||document.querySelector('.keyimage [data-cover]')
+   const paar=demo?.dataset.uebernahme||demo?.dataset.cover
+   if(!['no-fixed-hours','kates-cake'].includes(paar)||!ziel.pathname.endsWith('/'+paar+'/'))return
+   if(!document.querySelector('#nfh-detail:not([hidden])'))image=demo
+  }else if((index&&(before?to:from)==='perlmutt')||(page==='perlmutt'&&new URL((before?nav?.entry:nav?.from)?.url||location.href).pathname===new URL('../',location.href).pathname)){
    image=document.querySelector('.poster')
   }else if(index){
    const project=before?to:from
@@ -73,7 +83,7 @@
   if(image){
    image.style.viewTransitionName='arbeit'
    // Only the incoming, still undecoded photo may hold the last frame.
-   const img=image.querySelector('.eis__bild img')||image.querySelector('img')
+   const img=image.querySelector('.eis__bild img,.kc-foto img:not([hidden])')||image.querySelector('img')
    if(!before&&img&&!img.complete&&vt.waitUntil){
     vt.waitUntil(Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,180))]))
    }
@@ -85,8 +95,8 @@
  addEventListener('pagereveal',prepare)
 })()
 </script>
- <noscript><style>#bedienung,.split span,.ends{display:none}.split img+img{position:static;clip-path:none;margin-top:1em}</style></noscript>
- <script defer src="../studio.js?v=adc3b48" integrity="sha256-a5nWFs41BDvkidNsQs6WmxqBBfHSm3d7VtrnWYUqxQ4="></script>
+ <noscript><style>#bedienung{display:none}</style></noscript>
+ <script defer src="../studio.js?v=ea9843f0b57f" integrity="sha256-7XNEVl3IQrs4kPIOQYdkpeEU7nNMx12Q/k+upsRlpbg="></script>
  </head><body id="oben">
  <a class="skip" tabindex="0" href="#inhalt">Zum Inhalt</a><header><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
@@ -107,14 +117,16 @@
 </svg>
 </a>
  <nav aria-label="Hauptmenü"><a href="../#arbeiten">Arbeiten</a><a href="../#studio">Über mich</a><a href="#kontakt">Kontakt</a></nav></header><main tabindex="-1" id="inhalt" class="inner"><article class="notes"><h1>Credits & Datenschutz</h1><h2>FSCHR X</h2><p>Ich bin Alexander Fischer und für diese Website verantwortlich. Du erreichst mich unter <a class="line" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a>.</p>
-<h2>Werke</h2><p>Das Druckhaus · Freie Modellstudie in Blender.</p><p>Endstation · Freier Entwurf für eine fiktive Beiz. Die Bilder und Filmszenen mit den Gästen sind mit KI entstanden. Fahrplan, Menü und Reservation dienen der Demonstration.</p><p>Firn · Freier Entwurf für eine fiktive Goldschmiede. Die Ringe sind in Blender gerendert. Die Bilder von Händen, Atelier und Etui sind mit KI entstanden.</p><p>FSCHR X · Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</p><p>PrintSim · Aufgaben, Bedienkonzept und Tests von Alexander Fischer. Für die Entwicklung habe ich Claude eingesetzt.</p>
-<p>Das Erdgeschoss im Druckhaus ist frei entworfen. Die Rechte an allen gezeigten Werken bleiben bei ihren jeweiligen Urheberinnen und Urhebern.</p>
+<h2>Werke</h2><p>NO FIXED HOURS · NO FIXED HOURS ist ein fiktives Streetwear-Label. Die Bilder der Kollektion, der Stickereien und der Verpackung sind mit KI entstanden. Der Shop ist eine Demo ohne echte Bestellungen oder Zahlungen.</p><p>Endstation · Freier Entwurf für eine fiktive Beiz. Die Bilder und Filmszenen mit den Gästen sind mit KI entstanden. Fahrplan, Menü und Reservation dienen der Demonstration.</p><p>Firn · Freier Entwurf für eine fiktive Goldschmiede. Die Ringe sind in Blender gerendert. Die Bilder von Händen, Atelier und Etui sind mit KI entstanden.</p><p>FSCHR X · Marke und Kartenentwurf von Alexander Fischer. Visualisierung in Blender, Format 85 × 55 mm. Die Abbildungen zeigen einen Entwurf.</p><p>Kate’s Cakes · Torten, Fotos und Logo von Kate’s Cakes (@kates_cake.ch). Die Torten im Konfigurator sind 3D-Modelle.</p>
+<p>Die Rechte an allen gezeigten Werken bleiben bei ihren jeweiligen Urheberinnen und Urhebern.</p>
 <h2>Gestaltung und Technik</h2><p>Idee, Marke, fachliche Vorgaben und Auswahl der Arbeiten stammen von mir. Für Gestaltung, Code, Texte und Tests habe ich mit Claude und OpenAI Codex gearbeitet. Das Unterwasserporträt basiert auf einem Foto von mir. Die Forellenhaut, der Teich und das Porträt wurden mit KI gestaltet. Die Bewegung der Forelle und die Wellen werden im Browser berechnet.</p>
-<p>Schrift <a class="line" href="../manrope-lizenz.txt">Manrope, SIL Open Font License</a> und <a class="line" href="../baskervville-lizenz.txt">Baskervville</a>. Für die fiktiven Betriebe wurden eigene Schriften gewählt. <a class="line" href="../live/firn/schrift/OFL.txt">Faculty Glyphic</a> für Firn und <a class="line" href="../live/endstation/schrift/OFL.txt">Sofia Sans Semi Condensed</a> für Endstation, jeweils unter der SIL Open Font License.</p>
-<h2>Daten</h2><p>Diese Website liegt bei GitHub Pages. GitHub protokolliert die IP-Adresse beim Aufruf aus Sicherheitsgründen. Die Terminwahl bei Firn und die Reservation bei Endstation sind Demos. Deine Eingaben bleiben im Browser. Im Portfolio verwende ich keine Analyse- oder Werbedienste. Für die kurze Logoanimation merkt sich der Browser nur im aktuellen Tab, ob du die Startseite schon besucht hast. Die Einstellung für Bewegung gilt für diesen Tab. Bilder, Filme und Schriftdateien kommen von derselben Adresse.</p><p>Die Kursnachweise und Vorschaubilder liegen auf dieser Website. Erst mit «Online prüfen» öffnest du die Prüfseite der Claude Academy, von Credly oder von Accredible. Auch Instagram und PrintSim werden erst beim Anklicken des jeweiligen Links aufgerufen. Der E-Mail-Link öffnet dein Mailprogramm. Erst wenn du eine Nachricht sendest, erhalte ich deine Angaben zur Bearbeitung der Anfrage.</p><a class="line" href="../">Zur Startseite</a></article></main>
+<p>Schrift <a class="line" href="../manrope-lizenz.txt">Manrope, SIL Open Font License</a> und <a class="line" href="../baskervville-lizenz.txt">Baskervville</a>. Für die fiktiven Betriebe wurden eigene Schriften gewählt. <a class="line" href="../live/firn/schrift/OFL.txt">Faculty Glyphic</a> für Firn und <a class="line" href="../live/endstation/schrift/OFL.txt">Sofia Sans Semi Condensed</a> für Endstation und <a class="line" href="../live/no-fixed-hours/schrift/OFL.txt">Archivo</a> für NO FIXED HOURS, jeweils unter der SIL Open Font License.</p>
+<p>Das Tortenstudio auf <a class="line" href="https://fschrx.ch/live/tortenstudio/" rel="noreferrer noopener" target="_blank">Kates Website</a> zeichnet die Torte mit Three.js im Browser. Hier im Portfolio siehst du Aufnahmen der Website und ein Beispiel für das Anfragebild.</p>
+<h2>Daten</h2><p>Diese Website liegt bei GitHub Pages. GitHub protokolliert die IP-Adresse beim Aufruf aus Sicherheitsgründen. Die Terminwahl bei Firn und die Reservation bei Endstation sind Demos. Deine Eingaben bleiben im Browser. Im Portfolio verwende ich keine Analyse- oder Werbedienste. Für die kurze Logoanimation merkt sich der Browser nur im aktuellen Tab, ob du die Startseite schon besucht hast. Die Einstellung für Bewegung gilt für diesen Tab. Bei NO FIXED HOURS bleiben deine Farbwahl, die Merkliste und die Artikel in deiner Tasche bis zum Schliessen des Tabs im Browser. Die Grössenhilfe verwirft das eingegebene Mass beim Schliessen. Die Kasse zeigt Beispieldaten und löst keine Bestellung oder Zahlung aus. Bilder, Filme und Schriftdateien kommen von derselben Adresse.</p>
+<p>Kates Website öffnet sich in einem neuen Tab. Ein gewähltes Tortenmotiv kann dabei als Teil der Adresse mitgegeben werden. Das Anfragebild erzeugt dein Gerät. Du entscheidest selbst, ob du es über die Teilen-Funktion weitergibst oder bei Instagram einer Nachricht anhängst. Der Link zum Chat enthält keine Angaben zu deiner Anfrage.</p><p>Die Kursnachweise und Vorschaubilder liegen auf dieser Website. Erst mit «Online prüfen» öffnest du die Prüfseite der Claude Academy, von Credly oder von Accredible. Auch Instagram und PrintSim werden erst beim Anklicken des jeweiligen Links aufgerufen. Der E-Mail-Link öffnet dein Mailprogramm. Erst wenn du eine Nachricht sendest, erhalte ich deine Angaben zur Bearbeitung der Anfrage.</p><a class="line" href="../">Zur Startseite</a></article></main>
  <footer id="kontakt">
  <section class="talk"><h2>Was möchtest du zeigen?</h2><div><p>Erzähl mir kurz, was du machst und wen du erreichen möchtest. Ein Foto oder ein Link ist ein guter Anfang.</p>
- <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer">Instagram @noruschen</a></div></section>
+ <a class="mail" href="mailto:noruschen@gmail.com?subject=Projektidee%20f%C3%BCr%20FSCHR%20X">noruschen@gmail.com</a><a class="line" href="https://www.instagram.com/noruschen/" rel="noreferrer noopener" target="_blank">Instagram @noruschen</a></div></section>
  <div class="foot"><a class="logo" href="../" aria-label="FSCHR X, Startseite"><svg xmlns="http://www.w3.org/2000/svg" width="766" height="140" viewBox="0 0 766 140" role="img" aria-label="FSCHR X">
   <title>FSCHR X</title>
   <g fill="currentColor" transform="scale(.25)">

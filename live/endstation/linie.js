@@ -6,7 +6,7 @@ import { ruhe } from '../../src/js/ruhe.js';
 export function linie({ onHalt = () => {} } = {}) {
   const main = document.querySelector('main'), svg = document.getElementById('linie'), bahn = svg.querySelector('.bahn'), wagen = document.getElementById('wagen'), start = document.querySelector('.schlaufe'), fuss = document.getElementById('fuss'), marke = document.getElementById('fuss-marke'), use = marke.querySelector('.zug'), zugPfad = document.getElementById('marke-zug');
   const dach = marke.querySelector('.dach'), licht = marke.querySelector('.licht');
-  const halte = [...document.querySelectorAll('.halt')]; let L = 1, weg = null, T = [], stops = [], ist = 0, soll = 0, raf = 0, letzt = 0, startY = 0, fussF = 0, fussIst = -1;
+  const halte = [...document.querySelectorAll('.halt')]; let L = 1, weg = null, T = [], stops = [], ist = 0, soll = 0, raf = 0, letzt = 0, startY = 0, fussF = 0, fussIst = -1, letzterWeg = -1, letzterFuss = -1;
   // Der Wagen schreibt am Schluss den Namen
   const NS = 'http://www.w3.org/2000/svg', w2 = document.createElementNS(NS, 'g'); w2.innerHTML = '<rect x="-15" y="-7" width="30" height="14" rx="4.5" class="fuss-wagen"/><path d="M-10 0H9" stroke="#14264b" stroke-width="6" stroke-dasharray="4.4 1.6" stroke-linecap="butt" fill="none"/>'; marke.append(w2);
   const zug = pfad(zugPfad.getAttribute('d')), LZ = zug.lang;
@@ -15,6 +15,7 @@ export function linie({ onHalt = () => {} } = {}) {
   const xVon = e => { const p = e.querySelector('.punkt'), r = p.getBoundingClientRect(), m = main.getBoundingClientRect(); return [r.left + r.width / 2 - m.left, r.top + r.height / 2 - m.top]; };
 
   function lege() {
+    letzterWeg = letzterFuss = -1;
     const m = main.getBoundingClientRect(), schmal = innerWidth <= 760, R = schmal ? 26 : 56; svg.setAttribute('viewBox', `0 0 ${m.width} ${m.height}`);
     const quer = [...document.querySelectorAll('[data-quer]')].map(e => e.getBoundingClientRect().top - m.top); const p = halte.map(xVon);
     startY = start.getBoundingClientRect().bottom - m.top; let d, x = p[0][0], y;
@@ -35,9 +36,13 @@ export function linie({ onHalt = () => {} } = {}) {
     const k = marke.getBoundingClientRect(), voll = document.documentElement.scrollHeight - vh - scrollY; const r0 = Math.max(1, Math.min(vh * .62, k.height + vh * .34)); fussF = Math.min(1, Math.max(0, 1 - Math.max(0, voll - 4) / r0)); if (fussF > 0) soll = L; anstoss();
   }
   function setze() {
-    let i = Math.min(T.length - 2, Math.max(0, Math.floor(ist / L * (T.length - 1)))); const p = weg.an(ist), q = weg.an(ist + 9), o = weg.an(ist - 9), w = Math.atan2(q[1] - o[1], q[0] - o[0]);
+    if (ist === letzterWeg && fussIst === letzterFuss) return;
+    letzterWeg = ist;
+    const p = weg.an(ist), q = weg.an(ist + 9), o = weg.an(ist - 9), w = Math.atan2(q[1] - o[1], q[0] - o[0]);
     wagen.style.transform = `translate(${p[0]}px,${p[1]}px) rotate(${w}rad)`; wagen.style.opacity = ist > 6 && !(fussIst > .004) ? 1 : 0;
     halte.forEach((h, j) => { const war = ist >= stops[j] - 6; if (war !== h.classList.contains('war')) { h.classList.toggle('war', war); if (war) onHalt(h); } });
+    if (fussIst === letzterFuss) return; // Der Schriftzug ändert sich erst am Ende der Strecke.
+    letzterFuss = fussIst;
     const voll = !K.length ? 0 : feiner ? 1 : Math.min(1, Math.max(0, fussIst) / .045);
     if (voll !== kIst) { kIst = voll; const kante = v => K.map(k => `${(k[0] + k[2] * v * (k[4] + k[5] * voll)).toFixed(1)} ${(k[1] + k[3] * v * (k[4] + k[5] * voll)).toFixed(1)}`); if (voll) keil.setAttribute('d', `M${kante(1).join('L')}L${kante(-1).reverse().join('L')}Z`); else keil.removeAttribute('d'); }
     use.style.strokeDasharray = `${Math.max(0, fussIst) * 1000} 1010`; use.style.opacity = fussIst > .001 ? 1 : 0; dach.style.opacity = licht.style.opacity = fussIst > .985 ? 1 : 0;

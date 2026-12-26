@@ -1,0 +1,65 @@
+.fall--kates-cake .fx.kc-stage{min-height:0;height:clamp(43vw,calc(100svh - 64px - var(--leg)),68vw)}
+.kc-motive{display:flex;align-items:center;justify-content:center;gap:clamp(11px,1.55vw,33px);flex-wrap:wrap}
+.kc-motive button{border-radius:50%;width:clamp(48px,5.65vw,106px);aspect-ratio:1;display:block;position:relative;outline-offset:5px;cursor:pointer;transition:transform .33s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.kc-motive button[aria-pressed=true]:after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid #772737}
+.kc-motive button:focus-visible{outline:2px solid #271812;outline-offset:7px}
+.kc-motive img{width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
+.kc-stage .kc-foto:focus-visible{outline:4px solid #772737;outline-offset:-7px}
+.fall--kates-cake .kc-leg .kc-shop{background:var(--kupfer);color:#17100c;border-color:transparent;font-weight:680}
+.fall--kates-cake .kc-leg .kc-shop:hover{background:#ffdfcb}
+.fall--kates-cake .auftritt img,.fall--kates-cake .muster img{background:#f9e0d8}
+.kc-brief{display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:center;gap:7vw;margin-bottom:var(--space)}
+.kc-brief .projektblick-text{grid-column:1;padding-right:0}
+.kc-brief .projektblick-text h2{color:var(--kupfer)}
+.kc-brief .projektblick-text p{max-width:38ch;margin:1.15em 0}
+.kc-brief .kc-beispiel{display:block;justify-self:center;width:min(100%,34rem);cursor:zoom-in}
+.kc-brief .kc-beispiel img{width:100%;height:auto}
+@media(max-width:760px){
+ .kc-brief{grid-template-columns:1fr}
+ .kc-brief .projektblick-text p{font-size:1.07rem}
+ .kc-brief .kc-beispiel{max-width:27rem}
+ .kc-leg .kc-shop[target]{gap:.3em}
+}
+@media(max-width:355px){.kc-leg .kc-shop[target] span{display:none}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .kc-motive button:hover{transform:translateY(-3px)}
+ .kc-stage .kc-foto:hover img{scale:1.026}
+ .kc-stage .kc-foto img{transition:scale .75s var(--ease)}
+}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .fall--kates-cake .fx.kc-stage{grid-template-columns:1fr;grid-template-rows:37% 63%;height:clamp(129vw,calc(100svh - 64px - var(--leg)),184vw)}
+ .kc-stage .kc-papier{padding:3.8vw 0 3vw;gap:3.9vw}
+ .kc-stage .kc-papier svg{width:clamp(158px,59vw,348px);max-height:calc(100% - clamp(44px,12.8vw,78px) - 4vw)}
+ .kc-stage .kc-papier:after{inset:calc(100% - 1px) 0 auto 0;width:auto;height:4.1vw;background:radial-gradient(ellipse 3.8vw 3.8vw at center top,var(--vanille) 97%,transparent) center top/7.42vw 100% repeat-x}
+ .kc-stage .kc-foto img[data-bild=kirsch]{object-position:center 87%}
+ .kc-motive{gap:4.58vw}
+ .kc-motive button{width:clamp(44px,12.8vw,78px)}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:9/17){
+ .kc-stage .kc-foto img[data-bild=kirsch]{object-position:center 69%}
+ .kc-stage .kc-foto img[data-bild=falter]{object-position:center 15%}
+ .kc-stage .kc-foto img[data-bild=teddy]{object-position:center 27%}
+}
+@media(max-width:760px){
+ .kc-leg .fall__wer{display:none}
+ .fall .kc-leg .knopf{font-size:.94rem;padding-inline:.86em}
+ .fall--kates-cake .projekttext .anfang h1{font-size:clamp(1.74rem,8.3vw,3.85rem)}
+}
+@media(max-width:570px) and (orientation:landscape){.kc-motive button{width:41px}.kc-motive{gap:14px}}
+@media(max-width:490px){.kc-leg .fall__tu{font-size:.84rem}.kc-leg .fall__ab{width:46px}.kc-leg .fall__ab span{display:none}}
+@media(max-width:380px){.fall .kc-leg{gap:8px}.kc-leg .fall__tu{font-size:.755rem}.fall .kc-leg .knopf{font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){.kc-motive button{transition:none}}
+
+@media(min-width:601px) and (max-aspect-ratio:4/5){
+ .fall--kates-cake .fx.kc-stage{height:clamp(104vw,calc(100svh - 64px - var(--leg)),159vw);grid-template-rows:34% 66%}
+ .kc-stage .kc-papier{padding:1.5vw 0;gap:2.45vw}
+ .kc-stage .kc-papier svg{width:44.5vw}
+ .kc-stage .kc-foto img[data-bild=kirsch]{object-position:center 78%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .fall--kates-cake .fx.kc-stage{height:max(228px,calc(100svh - 64px - var(--leg)))}
+ .kc-stage .kc-papier{gap:clamp(13px,3.9vh,23px);padding-block:3%}
+ .kc-stage .kc-papier svg{width:80%;max-height:calc(100% - 74px)}
+ .kc-stage .kc-foto img[data-bild=kirsch]{object-position:center 48%}
+ .kc-motive button{width:44px}
+}
