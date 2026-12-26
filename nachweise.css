@@ -170,12 +170,14 @@ html:has(.belegfenster[open]){overflow:hidden}
  .digital.mit-bild{width:min(95vw,calc(94dvh + 260px))}
  .digital.mit-bild .beleginnen{grid-template-columns:minmax(0,1fr) clamp(189px,37vw,282px)}
  .digital.mit-bild .original{grid-area:1/1/4/2}
+ .digital.mit-bild .belegfuss{gap:clamp(6px,2dvh,11px)}
  .digital .belegtext{text-align:left;margin:6px 0 8px}
  .digital .belegtext h3{font-size:clamp(1.31rem,5.6vh,1.85rem)}
  .digital .gueltig{margin:5px 0 0;font-size:.85rem}
 }
 @media(max-height:550px) and (max-width:539px){
- .digital .original img{max-height:max(88px,calc(100dvh - 216px))}
+ /* Auf kleinen Displays brauchen die Links und die Blättertasten je eine eigene Zeile. */
+ .digital .original img{max-height:max(84px,calc(100dvh - 232px))}
  .digital .belegtext{margin:6px 0}
  .digital .belegtext h3{font-size:1.32rem}
  .digital .gueltig{font-size:.82rem;margin-top:4px}
