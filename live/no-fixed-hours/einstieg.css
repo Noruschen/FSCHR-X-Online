@@ -1,0 +1,71 @@
+/* Night Swim – nur das Titelmotiv. Die Papierkante läuft in die bestehende Leiste aus. */
+/* Über «Looks» bleibt das Gruppenbild separat erreichbar. Im normalen
+   Seitenlauf belegt immer nur eines der beiden Motive diesen Platz. */
+#looks:not(:target),#looks:target+.cover{display:none}
+.zum-titel{position:absolute;right:var(--rand);top:clamp(12px,2.3vw,44px);border:1px solid #fff9edaa;border-radius:50%;color:#fff9ed;background:#0b152855;display:grid;place-items:center;width:44px;height:44px}
+.zum-titel:hover,.zum-titel:focus-visible{background:#0b1528}
+.cover{overflow:hidden;height:clamp(45vw,calc(100svh - var(--steg) - 4.1vw),62vw);position:relative;container-type:size;isolation:isolate;background:#ede3cf}
+.hintergrund,.hintergrund picture,.hintergrund img{position:absolute;inset:0;width:100%;height:100%}
+.hintergrund img{object-fit:fill}
+.schriftblock{width:min(37cqw,71cqh);position:absolute;top:45.6%;left:5%;translate:0 -50%;z-index:2}
+.schriftblock .schrift{margin:0;position:relative;aspect-ratio:1}
+.schriftzug,.pinsel{width:100%;height:100%;display:block;position:absolute;inset:0}
+.schriftzug{object-fit:contain}
+.striche{position:absolute;width:13.6%;height:auto;color:#e83719;top:9%;left:-1.25%;transform:rotate(-50deg)}
+.direkt.zur-kollektion{--tinte:#121210;--papier:#f5f2e9;letter-spacing:-.02em;margin:clamp(4px,1.45cqh,20px) 0 0 6.6%;padding:0 clamp(23px,1.9vw,45px);min-height:clamp(53px,4.25vw,80px);font-size:clamp(.98rem,1.18vw,1.45rem);gap:2.05em;box-shadow:0 3px 0 #0001;transition:background .2s,transform .28s var(--kurve)}
+.zur-kollektion svg{transition:transform .33s var(--kurve)}
+.zur-kollektion:hover,.zur-kollektion:focus-visible{background:#29241f;transform:rotate(-1deg)}
+.zur-kollektion:hover svg{transform:translateX(5px)}
+.motiv{position:absolute;z-index:3;left:65.2%;bottom:1.2%;translate:-50% 0;height:96.5%;aspect-ratio:1122/1402;pointer-events:none;isolation:isolate}
+.motiv picture,.motiv img{display:block;width:100%;height:100%;pointer-events:none}
+.motiv img{object-fit:contain}
+.motiv:before{content:"";position:absolute;width:90%;height:11%;bottom:1.5%;left:1.3%;background:radial-gradient(ellipse,#170f0d80,transparent 65%);transform:rotate(8deg);z-index:-1}
+.motiv-klick{position:absolute;inset:3% 10% 6% 20%;pointer-events:auto;outline-offset:4px}
+.motiv .motiv-klick:focus-visible{outline:3px solid var(--papier);box-shadow:0 0 0 6px #161513}
+.sticker{position:absolute;z-index:4;right:4.1%;bottom:15%;width:16.8%;rotate:-16deg;transform-origin:50% 45%;transition:scale .35s var(--kurve),rotate .3s var(--kurve)}
+.sticker:hover{rotate:-5deg;scale:1.1}
+.fang,.fang>span{display:block}
+.fang{--papier:#f5f2e9;filter:drop-shadow(0 2px 1px #26140555) drop-shadow(0 6px 4px #0005)}
+.fang>span{width:100%;aspect-ratio:3;overflow:hidden;filter:drop-shadow(3px 1px 0 var(--papier)) drop-shadow(-3px -1px 0 var(--papier)) drop-shadow(0 3px 0 var(--papier)) drop-shadow(0 -3px 0 var(--papier))}
+.fang img{display:block;width:100%;height:auto;transform:translateY(-35%)}
+.riss{position:absolute;z-index:1;bottom:-1px;height:clamp(36px,5.8vw,108px);width:100%;pointer-events:none;filter:drop-shadow(1px -2px 0px #fff9)}
+.riss:before,.riss:after{content:"";position:absolute;inset:0;background:var(--papier);clip-path:var(--kante,polygon(0 17%,17% 41%,26% 35%,48% 68%,73% 31%,90% 54%,100% 16%,100% 100%,0 100%))}
+.riss:before{background:#fffbed;transform:translateY(-4px) scaleX(1.015)}
+@media(max-aspect-ratio:13/10) and (min-width:701px){
+ .cover{height:clamp(64vw,calc(86svh - var(--steg)),90vw)}
+ .motiv{height:auto;width:55%;left:68%;bottom:5%}
+ .hintergrund{width:115%;left:-10%}
+ .schriftblock{width:39%;top:40%;left:4%}
+ .sticker{top:23%;right:1.5%;bottom:auto;width:16%;rotate:13deg}
+}
+@media(min-aspect-ratio:13/10) and (min-width:701px){.sticker{right:1.8%;bottom:31%;width:15%}}
+@media(max-width:700px) and (orientation:portrait){
+ .cover{height:clamp(129vw,calc(100svh - var(--steg) - 5vw),176vw)}
+ .hintergrund{width:168%;left:-33%;height:100%}
+ .hintergrund img{object-fit:fill}
+ .motiv{height:auto;width:min(94cqw,55.5cqh);bottom:1%;left:61%}
+ .schriftblock{width:min(57%,33.8cqh);top:1.5%;left:3.6%;translate:none;position:absolute;bottom:10%;display:flex;flex-direction:column;justify-content:flex-start;align-items:start;z-index:6;pointer-events:none}
+ .schriftblock .schrift{width:100%;z-index:2}
+ .striche{top:8%;width:12%;left:-.5%}
+ .direkt.zur-kollektion{font-size:clamp(.87rem,3.6vw,1.1rem);padding:0 1.03em;min-height:46px;gap:.7em;margin:7px 0 0 1.35vw;position:relative;z-index:6;pointer-events:auto}
+ .zur-kollektion svg{width:19px;height:19px}
+ .sticker{top:8%;right:2%;bottom:auto;rotate:14deg;width:30%}
+ .riss{height:9.3vw}
+}
+@media(max-width:700px) and (min-aspect-ratio:69/100) and (orientation:portrait){
+ .cover{height:141vw}
+}
+@media(max-width:370px){.zur-kollektion .einleitung{display:none}}
+@media(max-height:500px) and (orientation:landscape){
+ .cover{height:clamp(36vw,calc(100svh - var(--steg)),49vw)}
+ .direkt.zur-kollektion{font-size:.87rem;min-height:42px;padding-inline:16px}
+}
+@media(forced-colors:active){
+ .schriftblock .schrift .sr{position:static;clip-path:none;display:block;width:auto;height:auto;overflow:visible;white-space:normal;font-size:clamp(1.2rem,5.5vw,4rem)}
+ .schriftblock .schrift img,.schriftblock .striche,.schriftblock .pinsel{display:none}
+ .zur-kollektion{border:2px solid ButtonText}
+}
+@media(prefers-reduced-motion:reduce){
+ .sticker,.zur-kollektion,.zur-kollektion svg{transition:none}
+ .sticker:hover,.zur-kollektion:hover,.zur-kollektion:focus-visible,.zur-kollektion:hover svg{scale:1;transform:none}
+}
