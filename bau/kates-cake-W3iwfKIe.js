@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["bau/kates-cake-Cd9jn16M.js","bau/seite-KfKUCcqw.js","bau/preload-helper-BkjM9eeX.js","bau/seite-KfKUCcqw.js","bau/fokus-DZmpGfdy.js","bau/nachher-C5vF4gV5.js"])))=>i.map(i=>d[i]);
-import"./seite-KfKUCcqw.js";/* empty css               *//* empty css                  */import{n as e}from"./nachher-C5vF4gV5.js";import{t}from"./preload-helper-BkjM9eeX.js";e(()=>t(()=>import(`./kates-cake-Cd9jn16M.js`),__vite__mapDeps([0,1,2,3,4,5])));
