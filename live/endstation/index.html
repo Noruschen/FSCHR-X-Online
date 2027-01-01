@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
  <meta name="referrer" content="same-origin">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'sha256-WXCJJrwOw6T7vUWyIua9S8xO07/iPNE1sIipgYpltcQ='; script-src-attr 'none'; style-src 'self' 'sha256-J+79lMXk1QX8WVmCnJudlkUAXhi4qRs0LMMRPurfBM4='; style-src-attr 'none'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self' 'sha256-WXCJJrwOw6T7vUWyIua9S8xO07/iPNE1sIipgYpltcQ='; script-src-attr 'none'; style-src 'self' 'sha256-J+79lMXk1QX8WVmCnJudlkUAXhi4qRs0LMMRPurfBM4='; style-src-attr 'none'">
 
 <meta name="robots" content="noindex,nofollow">
   <title>Endstation, Beiz am Wendeplatz in Kehrum</title>
@@ -15,7 +15,7 @@
   <link rel="preload" href="./schrift/SofiaSansSemiCondensed.woff2" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <link rel="stylesheet" href="../../src/css/rueckweg.css?v=71dd50c97a58" integrity="sha256-EOWFoNjKHcJrzi6ohCIedbrGTUjZ6cfdb0zGn3M2E70=">
-  <link rel="stylesheet" href="./stil.css?v=71dd50c97a58" integrity="sha256-pnrbVYu+cXl8kdoC6qpemZf9qtaMFU+TRXz+5fTklWA=">
+  <link rel="stylesheet" href="./stil.css?v=e081975906a3" integrity="sha256-4IGXWQajQRH98BR+OIRJ/9xl9DI0Xd5F6BkFCn4e8AQ=">
   <!-- js: Skripte laufen. ruhig: ohne Bewegung, schon vor dem ersten Bild, danach übernimmt src/js/ruhe.js -->
   <script>{const h=document.documentElement.classList;h.add('js');try{const w=sessionStorage.getItem('fschr-mix-ruhe');if(w?w==='1':matchMedia('(prefers-reduced-motion:reduce)').matches)h.add('ruhig')}catch{}}</script>
 </head>
@@ -44,7 +44,7 @@
 
   <main id="oben">
     <section class="bug" aria-labelledby="titel">
-      <canvas class="anzeige" id="anzeige" role="img" aria-label="Zielanzeige: Endstation"></canvas>
+      <button type="button" class="tafelwechsel" aria-label="Zielanzeige umschalten" aria-describedby="anzeige"><canvas class="anzeige" id="anzeige" role="img" aria-label="Zielanzeige Endstation"></canvas></button>
       <div class="glas" id="glas">
         <picture><source media="(scripting:none)" srcset="./bilder/szene-klein.webp"><img class="glas-bild" src="./bilder/szene-start.webp" width="1680" height="1120" alt="Blick aus dem Bus auf die Beiz Endstation in der blauen Stunde: Schnee auf dem Wendeplatz, warmes Licht in den Fenstern, vier Gäste am Tisch." fetchpriority="high"></picture>
         <canvas class="glas-flaeche" id="scheibe" aria-hidden="true"></canvas>
@@ -373,7 +373,7 @@
     <span class="wagen" id="wagen" aria-hidden="true"></span>
   </main>
 
-  <script type="module" src="./app.js?v=20261223-3" integrity="sha256-CPXgtYX6bjO2KIiNShAjynnaC0SLB+lUZpPEnCZZUZs="></script>
+  <script type="module" src="./app.js?v=9f551ac6a6a8" integrity="sha256-n1UaxqaoWtZeSWHJ54ZbwmIx92HmWy/gCLlNREcDm/A="></script>
   <nav aria-label="Zum Studio"><a class="fx-rueck" aria-label="Entwurf verlassen und zurück zu FSCHR X" href="../../endstation/"><svg viewBox="0 0 560 560" aria-hidden="true"><g><path d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(90 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(180 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/><path transform="rotate(270 280 280)" d="M140 0H224V42H336V0H420L474 54 342 186 280 124 218 186 86 54Z"/></g></svg><span class="fx-text">Zurück<span class="fx-mehr"> zu FSCHR X</span></span></a></nav>
 </body>
 </html>

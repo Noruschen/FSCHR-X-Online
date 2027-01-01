@@ -3,7 +3,7 @@
 // unter der Schulter an. Ihre Rundungen reichen in den Rumpf hinein.
 const schnitte={
  heron:{
-  mantel:[.016,.903],arm:[.145,.975],tiefe:.123,
+  mantel:[.016,.903],arm:[.145,.975],saum:[.008,.913,.997],tiefe:.123,
   reihen:[
    [1.6,43,59],[4,41,62],[8,37,65],[12,30,72],[14.5,26,77,26,77,28,75],
    [18,21.6,80.1,22.1,79.6,29,73],[23,18,84,21.4,80.4,27,75],
@@ -15,7 +15,7 @@ const schnitte={
   ]
  },
  trout:{
-  mantel:[.024,.975],arm:[.105,.606],tiefe:.088,
+  mantel:[.024,.975],arm:[.105,.606],saum:[.004,.992,.616],tiefe:.088,
   reihen:[
    [2.4,38,62],[4,34,66],[8,27,73],[10.5,23.5,76.6,23.5,76.6,25,75],
    [15,19.8,80,21.8,78.3,26,74],[22,15.1,85,21.4,78.6,25,75],
@@ -26,7 +26,7 @@ const schnitte={
   ]
  },
  moth:{
-  mantel:[.016,.943],arm:[.19,.974],tiefe:.14,
+  mantel:[.016,.943],arm:[.19,.974],saum:[.002,.958,.991],tiefe:.14,
   reihen:[
    [1.6,38.8,63],[4,36.5,66],[10,34,68],[15,32.5,69],[16.5,32,70],
    [19,28,75,28,75,29,74],[23,24.5,78,25,77.7,30,73],
@@ -42,15 +42,15 @@ const schnitte={
 // Höhe, halbe Gesamtbreite, halber Schritt, Tiefenradius pro Bein.
 // Erst unterhalb des Schritts gibt es zwei vollständig getrennte Röhren.
 const beine={
- kai:{mitte:[.509,.493],schritt:38,
+ kai:{mitte:[.509,.493],schritt:38,saum:[.024,.983],
   reihen:[[3.9,24,0,15],[8,26,0,16],[15,29.9,0,17.7],[26,34.1,0,18],
    [37,38,0,18],[40,39,.79,18],[50,40.6,.92,17.3],[68,44,1,16.8],
    [82,44.6,1.4,17.8],[89,44.1,1.7,17.4],[93,43.8,2.2,17.5],[95.8,42.1,3,16.8],[96.6,40,4,15.6]]},
- werft:{mitte:[.525,.472],schritt:46,
+ werft:{mitte:[.525,.472],schritt:46,saum:[.027,.972],
   reihen:[[4,25,0,15.9],[9,28,0,16.4],[18,33,0,17.8],[29,37.5,0,19],[40,41.3,0,19.3],
    [46,42.7,0,18.4],[50,43.3,.7,18.1],[63,45,.98,18.1],[75,45.4,1.4,18.4],
    [82,45.2,1.6,18.4],[87,44.5,2.3,18],[91,42.2,3.2,17.5],[94,40,5,16.5],[95.7,37,7,15.8]]},
- beton:{mitte:[.516,.484],schritt:41,
+ beton:{mitte:[.516,.484],schritt:41,saum:[.029,.977],
   reihen:[[4.5,23,0,14.5],[8,25.7,0,16.4],[15,30.7,0,18.7],[24,34.1,0,19],
    [34,37.2,0,17.6],[41,39.4,0,17.4],[46,40.5,.9,17.8],[56,42.8,1.4,18],
    [68,45,2,18],[78,46.1,2.1,18.3],[85,45.8,2.7,18.3],[93,44.5,3.8,17],[96,43.1,4.4,16.9]]}
@@ -61,7 +61,7 @@ function mass(reihen,v){
  const y=v*100
  let i=1
  while(i<reihen.length-1&&reihen[i][0]<y)i++
- const a=reihen[i-1],b=reihen[i],m=(y-a[0])/(b[0]-a[0])
+ const a=reihen[i-1],b=reihen[i],m=Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0])))
  // Ab der Achsel fallen die Einzelmasse des T-Shirts weg.
  return Array.from({length:6},(_,j)=>{
   const q=j+1,r=a[q]??a[1+(j%2)],s=b[q]??b[1+(j%2)]
@@ -71,11 +71,16 @@ function mass(reihen,v){
 
 export function netz(t){
  const werte=[],dreiecke=[],hose=beine[t.id],jacke=schnitte[t.id]
- function bahn(seite,abschnitt,anzahl,ringe,teil) {
+ function bahn(seite,abschnitt,anzahl,ringe,teil,[hoch,tief]) {
   const [oben,unten]=abschnitt,Arm=!hose&&teil!==0
-  for(let j=0;j<=ringe;j++){
-   const verlauf=j/ringe
-   const v=oben+(unten-oben)*verlauf
+  // Weg bis zur Seitennaht. Innenbein und Achsel zählen nicht, beim Rumpf nur Kragen und Kapuze über den Ärmeln.
+  // Schmale Stücke mischen nur aussen, sonst verwischt die Stickerei an der Schulter.
+  const aussen=(r,breite)=>Math.max(r*breite,.06*sanft(r/.7))
+  const naht=(u,breite,v)=>teil<0?aussen(u,breite):teil>0?aussen(1-u,breite):Math.min(u,1-u)*breite+sanft((v-jacke.arm[0]+.01)/.035)
+  // Ringsum liegt eine Reihe Nahtzugabe. Sie reicht bis zum Umriss der Aufnahme.
+  for(let j=-1;j<=ringe+1;j++){
+   const verlauf=Math.min(1,Math.max(0,j/ringe))
+   const v=j<0?hoch:j>ringe?tief:oben+(unten-oben)*verlauf
    let x0,x1,radius,start,ende,mitte=0
    if(hose){
     const [rand,innen,dicke]=mass(hose.reihen,v)
@@ -96,11 +101,13 @@ export function netz(t){
     if(!Arm&&t.id!=='moth')radius*=.72+.28*sanft(verlauf*5)
    }
    const y=(v-start)/(ende-start||1)
-   const kante=Math.min(1,Math.min(verlauf,1-verlauf)*(Arm?20:hose?55:42))
+   // Der Schlauch schliesst sich erst in der Zugabe, sonst stünde sie als Lasche vor.
+   const kante=Math.min(1,Math.max(0,Math.min(v-hoch,tief-v))/(unten-oben)*(Arm?20:hose?55:42))
    const rund=Math.sqrt(Math.max(0,kante*(2-kante)))
-   for(let i=0;i<=anzahl;i++){
-    const u=.5-.5*Math.cos(Math.PI*i/anzahl)
-    const x=x0+(x1-x0)*u
+   for(let i=-1;i<=anzahl+1;i++){
+    const u=.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,i/anzahl)))
+    const zugabe=(i<0?-1:i>anzahl?1:0)*(hose?.019:.012)
+    const x=x0+(x1-x0)*u+zugabe
     let profil=Math.sqrt(Math.max(0,1-Math.pow(Math.abs(2*u-1),Arm?2.12:3.6)))
     if(hose){
      const huefte=1-sanft((v*100-hose.schritt+13)/13)
@@ -114,20 +121,24 @@ export function netz(t){
     const relief=rund*profil*(radius+falten*(Arm?.5:1))
     const bogen=Math.sin(Math.PI*y)
     const z=(seite?-relief:relief)+.022*Math.sin(11*x+y*2)*bogen+(Arm?.009:0)
-    const idx=werte.length/5
-    werte.push(x,y+kragen,z,texX,texY)
-    if(i&&j)dreiecke.push(idx-anzahl-2,idx-1,idx,idx,idx-anzahl-1,idx-anzahl-2)
+    const idx=werte.length/7
+    // Positiv für Kragen, Bund und Säume, negativ für die Seiten, dort mit dem Versatz.
+    werte.push(x,y+kragen,z,texX,texY,j<0||j>ringe?zugabe?10+zugabe:1:zugabe?-10-zugabe:0,
+     naht(u,x1-x0,v))
+    if(i>=0&&j>=0)dreiecke.push(idx-anzahl-4,idx-1,idx,idx,idx-anzahl-3,idx-anzahl-4)
    }
   }
  }
  for(let seite=0;seite<2;seite++){
   if(hose){
    const mass=[hose.reihen[0][0]/100,hose.reihen.at(-1)[0]/100]
-   for(const bein of [-1,1])bahn(seite,mass,22,72,bein)
+   for(const bein of [-1,1])bahn(seite,mass,22,72,bein,hose.saum)
   }else{
-   bahn(seite,jacke.mantel,38,70,0)
-   for(const arm of [-1,1])bahn(seite,jacke.arm,14,48,arm)
+   const [kragen,bund,buendchen]=jacke.saum
+   bahn(seite,jacke.mantel,38,70,0,[kragen,bund])
+   for(const arm of [-1,1])bahn(seite,jacke.arm,14,48,arm,[jacke.arm[0],buendchen])
   }
  }
- return {pos:new Float32Array(werte),ix:new Uint16Array(dreiecke),laenge:dreiecke.length/2}
+ // Vorder- und Rückseite treffen sich an der Naht: So findet eine Seite den Punkt der anderen
+ return {gegen:1+(hose?hose.mitte[0]+hose.mitte[1]-1:0),pos:new Float32Array(werte),ix:new Uint16Array(dreiecke),laenge:dreiecke.length/2}
 }

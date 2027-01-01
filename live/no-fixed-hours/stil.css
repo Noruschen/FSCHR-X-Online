@@ -20,7 +20,8 @@ button:disabled{cursor:default}
 a{text-decoration:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .zeiger :is(button,a,summary):focus-visible{outline:0}
-html:not(.zeiger) .buegel:focus-visible{outline:none}
+html:not(.zeiger) .buegel:focus-visible{outline:3px solid #681124;outline-offset:-3px;box-shadow:inset 0 0 0 6px #fff8e8}
+html:not(.zeiger) .direkt:focus-visible{outline:3px solid #fff8e8;outline-offset:1px;box-shadow:0 0 0 7px #681124}
 html:not(.zeiger) .staender:has(.buegel:focus-visible) [data-auswahl]{outline:2px solid var(--tinte);outline-offset:5px}
 ::selection{background:#143777;color:#fff}
 .sr,.sprung:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px;padding:0}

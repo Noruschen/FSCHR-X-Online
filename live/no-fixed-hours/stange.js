@@ -268,7 +268,7 @@ export function staender({schau,ruhe,melde}) {
   if(begonnen||navigator.connection?.saveData||kontrast.matches)return
   begonnen=true
   try{
-   const {weben}=await import('./gewebe.js')
+   const {weben}=await import('./gewebe.js?v=2')
    malen=await weben(canvas,teile,flach)
    if(malen){
     malen(w,h,zuschnitt)

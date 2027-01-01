@@ -58,6 +58,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 
 /* Eröffnung */
 .bug{height:calc(100svh - var(--kopf));min-height:540px;container:bug/size;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.tafelwechsel{display:block;padding:0;border:none;min-width:0;width:100%;background:var(--gehaeuse)}
+.tafelwechsel:focus-visible{outline-offset:-4px;outline-color:#ffd37a}
+html:not(.js) .tafelwechsel{display:none}
 .anzeige{--art:breit;--sp:152;--ze:19;width:100%;aspect-ratio:var(--sp)/var(--ze);background:var(--gehaeuse);cursor:pointer}
 .glas{position:relative;overflow:hidden;background:#24324f;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .glas.schreiben{touch-action:none}
@@ -204,7 +207,7 @@ legend,.feld label{font-weight:640;font-size:20px;margin-bottom:12px;display:blo
 .wahl label{position:relative;display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:2px solid #7f93ba;border-radius:5px;font-feature-settings:"tnum";font-weight:540;font-size:19px;cursor:pointer;transition:transform 160ms var(--herein),background-color 120ms linear}
 .wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .wahl label:has(:checked){background:var(--schnee);color:var(--nacht);border-color:var(--schnee)}
-.wahl label:has(:focus-visible){outline:3px solid var(--lampe);outline-offset:3px}
+.wahl label:focus-within{outline:3px solid var(--lampe);outline-offset:3px}
 .wahl label:has(:disabled){opacity:.45;text-decoration:line-through}
 .hilfe{margin-top:12px;color:var(--schnee-leise)}
 .reihe{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:start}

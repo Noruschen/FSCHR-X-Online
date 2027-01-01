@@ -44,8 +44,8 @@ tafel.setze([], { sofort: true }); wecker = setTimeout(weiter, ruhe.matches ? 0 
 ruhe.addEventListener('change', () => { clearTimeout(wecker); if (!ruhe.matches) wecker = setTimeout(weiter, 1200); });
 $('#busstand').textContent = satz();
 addEventListener('resize', () => { const n = form(); if (n[0] !== art) { [art, sp, ze] = n; tafel.raster(sp, ze); seite = 0; weiter({ sofort: true }); } });
-let letzter = 0; feld.addEventListener('pointermove', e => { tafel.streife(e.clientX, e.clientY, eng() ? 1.9 : 2.3); });
-feld.addEventListener('click', () => { if (ruhe.matches) return weiter(); if (performance.now() - letzter < 3000) return; letzter = performance.now(); clearTimeout(wecker); const l = lage(), m = meldungen(l); tafel.fahre(tafel.rechne(teile('Endstation', eng() ? undefined : m[0]))); wecker = setTimeout(weiter, 8000); });
+let letzter = -3000; feld.addEventListener('pointermove', e => { tafel.streife(e.clientX, e.clientY, eng() ? 1.9 : 2.3); });
+feld.parentElement.addEventListener('click', e => { if (ruhe.matches || e.detail === 0) return weiter(); if (performance.now() - letzter < 3000) return; letzter = performance.now(); clearTimeout(wecker); const l = lage(), m = meldungen(l); tafel.fahre(tafel.rechne(teile('Endstation', eng() ? undefined : m[0]))); wecker = setTimeout(weiter, 8000); });
 // Wege im Kopf zeigen ihr Ziel auf der Anzeige
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) for (const a of document.querySelectorAll('.wege a')) { let t; const zeig = () => { t = setTimeout(() => { clearTimeout(wecker); tafel.setze(teile(a.dataset.ziel, meldungen()[0])); wecker = setTimeout(weiter, 5000); }, 130); }; a.addEventListener('pointerenter', zeig); a.addEventListener('pointerleave', () => { clearTimeout(t); clearTimeout(wecker); wecker = setTimeout(() => { seite = 0; weiter(); }, 500); }); }
 

@@ -1,0 +1,1 @@
+async function e(e){try{let t=await fetch(e);if(!t.ok)throw Error(t.status);return await createImageBitmap(await t.blob(),{premultiplyAlpha:`premultiply`})}catch{let t=new Image;return t.src=e,await t.decode(),t}}export{e as t};

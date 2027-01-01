@@ -1,0 +1,9 @@
+<svg fill="none" color="#251c0c" viewBox="-145 -115 290 230" xmlns="http://www.w3.org/2000/svg">
+<circle cx="0" cy="0" r="105" fill="#f6bd36"/>
+<g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -63C-50 -61 -38 71 0 88C38 71 50 -61 0 -63Z" fill="#fed560"/>
+<g fill="currentColor"><circle cy="-57" r="17"/><path d="M-28 -4Q0 -16 28 -4L30 10Q0 0 -30 10ZM-28 27Q0 18 28 27L23 40Q0 32 -23 40ZM-18 58Q0 51 18 58Q14 76 0 86Q-14 76 -18 58Z"/></g>
+<path d="M-5 -71Q-7 -88 -23 -96M5 -71Q7 -88 23 -96"/>
+<g id="a"><path d="M-9 -29C-25 -58 -143 -86 -132 -29C-125 8 -67 -10 -9 -29Z" fill="#fffae9"/><path d="M-90 -9Q-146 28 -92 33Q-64 30 -9 -29Z" fill="#fffae9"/><path d="M-18 -29Q-78 -39 -119 -33M-68 -34L-94 -53M-43 -15L-97 17" stroke-width="3"/></g>
+<use href="#a" transform="scale(-1 1)"/><ellipse rx="17" ry="25" cy="-28" fill="currentColor"/>
+</g></svg>

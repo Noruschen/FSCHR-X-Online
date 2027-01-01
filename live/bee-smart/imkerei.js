@@ -1,3 +1,4 @@
+import {seitenende} from '../../src/js/seitenende.js'
 import {ernten} from './ernte.js'
 import {drehscheibe} from './glas.js'
 import {einkaufen} from './korb.js'
@@ -158,3 +159,5 @@ async function flugStart(){
 }
 if(gestoppt)seitenstand()
 else flugStart()
+
+seitenende()

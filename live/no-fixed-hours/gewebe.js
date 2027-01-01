@@ -1,19 +1,28 @@
-import { netz } from './schnitt.js'
+import { netz } from './schnitt.js?v=4'
 
 // Die Fasern und das gestickte Garn liegen auf demselben verformbaren
 // Dreiecksnetz. Auch bei 90° bleibt der Querschnitt geschlossen.
 const VERT = `#version 300 es
 precision highp float;
-layout(location=0) in vec3 punkt;
+layout(location=0) in vec3 lage;
 layout(location=1) in vec2 textur;
+layout(location=2) in float rand;
+layout(location=3) in float seitennaht;
 uniform vec2 fenster;
 uniform vec2 achse;
 uniform vec4 masse;
 uniform float abstand;
 uniform float verzug;
+uniform float offen;
 out vec2 uv;
 out vec3 ort;
+out float zugabe;
+out float naht;
 void main(){
+ naht=seitennaht;
+ // Die Zugabe an den Seiten zieht sich beim Drehen in die Naht zurück.
+ vec3 punkt=lage;
+ if(abs(rand)>5.)punkt.x-=(abs(rand)-10.)*(1.-smoothstep(.55,.88,offen));
  float y=punkt.y;
  float bewegung=verzug*y*y;
  float schulter=smoothstep(.17,.42,abs(punkt.x));
@@ -32,61 +41,70 @@ void main(){
  vec2 bild=achse+pixel*(1.+tiefe/(7.9*masse.y));
  gl_Position=vec4(bild.x/fenster.x*2.-1.,1.-bild.y/fenster.y*2.,(abstand-tiefe)/(2.*fenster.y),1.);
  uv=textur;
+ zugabe=rand;
 }`
 
 const FRAG = `#version 300 es
 precision highp float;
 uniform sampler2D stoff;
+uniform sampler2D maske;
+uniform sampler2D gegenseite;
+uniform float gegen;
 uniform float offen;
+uniform float abgewandt;
 uniform vec3 grund;
 uniform vec4 wahl;
-uniform int art;
 uniform int ruecken;
 in vec2 uv;
 in vec3 ort;
+in float zugabe;
+in float naht;
 out vec4 farbe;
 float hell(vec3 c){return dot(c,vec3(.29,.56,.15));}
+// Vier Proben nebeneinander, sonst zeigt der gestreckte Stoff an der Seite Streifen
+vec4 weich(sampler2D s,vec2 p){
+ return (textureLod(s,p-vec2(.0072,0),3.5)+textureLod(s,p-vec2(.0024,0),3.5)+textureLod(s,p+vec2(.0024,0),3.5)+textureLod(s,p+vec2(.0072,0),3.5))*.25;
+}
 vec3 gewebe(vec3 c){
  float v=hell(c);
- // Garn, Metall, Leder und Etiketten behalten ihren eigenen Farbton.
- float maske=1.;
- if(art==0){
-  maske=smoothstep(.036,.29,(c.r-max(c.g,c.b))/max(.08,c.r));
-  maske*=smoothstep(-.14,.005,c.b-c.g);
- }else if(art==1){
-  maske=1.-smoothstep(.02,.08,max(c.r,c.g)-c.b);
-  maske*=1.-smoothstep(.29,.46,v);
- }else if(art==2){
-  float motiv=smoothstep(.003,.04,min(.385-abs(uv.x-.5),.39-abs(uv.y-.51)));
-  if(ruecken==0)motiv=smoothstep(.003,.05,.108-distance(uv,vec2(.644,.306)));
-  float kreide=smoothstep(.48,.73,v)*(1.-smoothstep(.132,.196,c.r-c.b));
-  maske=mix(1.,kreide,motiv);
- }else if(art==3){
-  maske=smoothstep(-.012,.019,c.b-c.r)*(1.-smoothstep(.30,.42,v));
-  if(ruecken==1&&uv.y<.105&&uv.x>.63&&uv.x<.76)maske*=1.-smoothstep(.11,.24,c.r);
- }else if(art==4){
-  maske=smoothstep(-.03,.025,c.b-max(c.r,c.g))*(1.-smoothstep(.36,.58,v));
- }else {
-  maske=1.-smoothstep(.023,.10,c.r-c.b);
- }
+ // Die Maske kennt jeden Faden: Garn, Metall, Leder und Etiketten behalten
+ // ihren eigenen Farbton. Links liegt die Vorderseite, rechts der Rücken.
+ float anteil=texture(maske,vec2((uv.x+float(ruecken))*.5,uv.y)).r;
  float helligkeit=max(.025,hell(grund));
  float falte=max(0.,v/helligkeit);
  vec3 gefaerbt=wahl.rgb*min(falte,1.16)+vec3(max(0.,v-helligkeit*1.16))*.96;
- return mix(c,gefaerbt,maske*wahl.a);
+ return mix(c,gefaerbt,anteil*wahl.a);
 }
 void main(){
  vec4 garn=texture(stoff,uv);
- // Das Schrägband am Rand schliesst auch transparente Pixel der Vorlage.
- vec3 faser=mix(grund*.78,garn.rgb,smoothstep(.32,.95,garn.a));
- if(wahl.a>.001)faser=gewebe(faser);
  vec3 n=normalize(cross(dFdx(ort),dFdy(ort)));
  n*=n.z<0.?-1.:1.;
+ vec4 rand=texture(stoff,uv,5.);
+ // Von vorn und von hinten schneidet die Aufnahme den Umriss. Beim Drehen wächst
+ // der Stoff bis zur Naht, etwas später auch an Kragen, Bund und Säumen.
+ float frontal=smoothstep(.55,.88,offen);
+ float grenze=mix(-.16,1.,zugabe>.001?smoothstep(.22,.5,offen):frontal);
+ float deckung=max(garn.a,smoothstep(grenze,grenze+.15,rand.a));
+ if(zugabe<-.001)deckung=abgewandt>0.?0.:garn.a;
+ deckung*=1.-smoothstep(.9,.995,abgewandt);
+ if(deckung<(abgewandt>0.?.5:.004))discard;
+ vec3 faser=mix(grund,rand.rgb/max(rand.a,.004),smoothstep(.0,.06,rand.a));
+ faser=mix(faser,garn.rgb/max(garn.a,.004),smoothstep(.02,.4,garn.a));
+ // An der Seitennaht laufen Vorder- und Rückseite ineinander, sonst stossen zwei
+ // Aufnahmen mit verschiedenem Licht an einer harten Kante zusammen.
+ float gedreht=1.-smoothstep(.55,.88,offen);
+ float nah=(1.-smoothstep(.0,.06,naht))*gedreht;
+ if(nah>.001){
+  // Von beiden Seiten gleich gerechnet, darum trifft sich an der Naht dieselbe Farbe.
+  vec4 beide=weich(stoff,uv)+weich(gegenseite,vec2(gegen-uv.x,uv.y));
+  faser=mix(faser,beide.rgb/max(beide.a,.004),nah*smoothstep(.0,.3,beide.a));
+ }
+ if(wahl.a>.001)faser=gewebe(faser);
  float seitlich=max(0.,dot(n,normalize(vec3(-.48,-.46,.83))));
  float saum=pow(1.-abs(n.z),3.);
  float licht=mix(.71+.34*seitlich,.91+.115*seitlich,offen);
- farbe=vec4(faser*licht+vec3(.035,.032,.029)*saum,1.);
+ farbe=vec4(faser*licht+vec3(.035,.032,.029)*saum,1.)*deckung;
 }`
-const stoffarten=['heron','kai','trout','werft','moth','beton']
 const konstruktion=new WeakMap()
 function schnitt(t){
  if(!konstruktion.has(t))konstruktion.set(t,netz(t))
@@ -120,31 +138,36 @@ export async function weben(canvas,katalog,reset,{einzeln=false,exportieren=fals
  await textil(gl,code)
  if(aus()||!gl.getProgramParameter(code,gl.LINK_STATUS))throw new Error('Material: '+gl.getProgramInfoLog(code))
  gl.useProgram(code)
- const u=Object.fromEntries(['fenster','achse','masse','abstand','offen','verzug','wahl','art','grund','ruecken'].map(id=>[id,gl.getUniformLocation(code,id)]))
+ const u=Object.fromEntries(['fenster','achse','masse','abstand','offen','abgewandt','verzug','wahl','grund','ruecken','maske','gegenseite','gegen'].map(id=>[id,gl.getUniformLocation(code,id)]))
+ gl.uniform1i(u.maske,1)
+ gl.uniform1i(u.gegenseite,2)
  gl.enable(gl.DEPTH_TEST)
  gl.depthFunc(gl.LEQUAL)
+ gl.enable(gl.BLEND)
+ gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
  gl.clearColor(0,0,0,0)
  const kleidung=new Map(),auftraege=new Map()
- const lesen=t=>Promise.all([t.bild,t.hinten].map(async pfad=>{
+ const lesen=t=>Promise.all([t.bild,t.hinten,'bilder/varianten/'+t.id+'-maske.webp'].map(async pfad=>{
   const img=new Image()
   img.src=pfad
   await img.decode()
   return img
  }))
- function aufziehen(t,paar){
+ function aufziehen(t,bilder){
   if(aus())return
-  const {pos,ix,laenge}=schnitt(t)
+  const {pos,ix,laenge,gegen}=schnitt(t)
   const vao=gl.createVertexArray(),daten=gl.createBuffer(),index=gl.createBuffer()
   gl.bindVertexArray(vao)
   gl.bindBuffer(gl.ARRAY_BUFFER,daten)
   gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW)
-  for(let k=0;k<2;k++){
+  for(const [k,zahl,ab] of [[0,3,0],[1,2,12],[2,1,20],[3,1,24]]){
    gl.enableVertexAttribArray(k)
-   gl.vertexAttribPointer(k,k===0?3:2,gl.FLOAT,false,20,k===0?0:12)
+   gl.vertexAttribPointer(k,zahl,gl.FLOAT,false,28,ab)
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index)
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW)
-  const stoff=paar.map(img=>{
+  const stoff=bilder.map(img=>{
    const tex=gl.createTexture()
    gl.bindTexture(gl.TEXTURE_2D,tex)
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
@@ -162,7 +185,7 @@ export async function weben(canvas,katalog,reset,{einzeln=false,exportieren=fals
    for(const tex of alt.stoff)gl.deleteTexture(tex)
    kleidung.delete(id)
   }
-  kleidung.set(t.id,{vao,daten,index,stoff,laenge,art:stoffarten.indexOf(t.id)})
+  kleidung.set(t.id,{vao,daten,index,stoff,laenge,gegen})
  }
  function hole(t){
   if(kleidung.has(t.id)){
@@ -170,7 +193,7 @@ export async function weben(canvas,katalog,reset,{einzeln=false,exportieren=fals
    kleidung.delete(t.id);kleidung.set(t.id,alt)
    return Promise.resolve()
   }
-  if(!auftraege.has(t.id))auftraege.set(t.id,lesen(t).then(paar=>aufziehen(t,paar)).finally(()=>auftraege.delete(t.id)))
+  if(!auftraege.has(t.id))auftraege.set(t.id,lesen(t).then(bilder=>aufziehen(t,bilder)).finally(()=>auftraege.delete(t.id)))
   return auftraege.get(t.id)
  }
  if(!einzeln){
@@ -203,11 +226,20 @@ export async function weben(canvas,katalog,reset,{einzeln=false,exportieren=fals
    gl.uniform1f(u.abstand,Math.min(1.15,distanz*.34)*h)
    gl.uniform1f(u.offen,Math.pow(Math.cos(a),4))
    gl.uniform3fv(u.grund,t.farben[0].rgb)
-   gl.uniform1i(u.art,stueck.art)
    if(farbmix)gl.uniform4fv(u.wahl,farbmix)
    else gl.uniform4f(u.wahl,...t.farben[farbe].rgb,farbe===0?0:1)
-   for(let k=0;k<2;k++){
+   gl.uniform1f(u.gegen,stueck.gegen)
+   gl.activeTexture(gl.TEXTURE1)
+   gl.bindTexture(gl.TEXTURE_2D,stueck.stoff[2])
+   gl.activeTexture(gl.TEXTURE0)
+   // Zuerst die abgewandte Seite, damit der weiche Rand der vorderen darüber liegt.
+   const hinten=Math.cos(a)>0?1:0
+   for(const k of [hinten,1-hinten]){
     gl.uniform1i(u.ruecken,k)
+    gl.uniform1f(u.abgewandt,k===hinten?Math.pow(Math.cos(a),4):0)
+    gl.activeTexture(gl.TEXTURE2)
+    gl.bindTexture(gl.TEXTURE_2D,stueck.stoff[1-k])
+    gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D,stueck.stoff[k])
     gl.drawElements(gl.TRIANGLES,stueck.laenge,gl.UNSIGNED_SHORT,k*stueck.laenge*2)
    }

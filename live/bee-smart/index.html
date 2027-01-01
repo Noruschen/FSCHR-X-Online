@@ -3,20 +3,20 @@
 <head>
  <meta charset="utf-8">
  <meta name="referrer" content="same-origin">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-PeuQIPqN8/czYGIq6iWh8k4es/Y8TnZzvCBeixBKSWE='; style-src-attr 'none'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'none'; connect-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-PeuQIPqN8/czYGIq6iWh8k4es/Y8TnZzvCBeixBKSWE='; style-src-attr 'none'">
 
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#f9d46b">
  <meta name="robots" content="noindex,nofollow">
- <title>Bee smart – Honig vom Pilatus</title>
+ <title>Bee smart, Honig vom Pilatus</title>
  <meta name="description" content="Mit einer Biene von der Blüte bis zum Glas. Eine fiktive Imkerei in Kriens und drei Sorten Schweizer Honig. Ein Entwurf von FSCHR X.">
  <link rel="icon" href="bild/siegel.svg" type="image/svg+xml">
  <link rel="preload" href="schrift/fraunces.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="schrift/hanken.woff2" as="font" type="font/woff2" crossorigin>
  <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
- <link rel="stylesheet" href="honig.css?v=71dd50c97a58" integrity="sha256-f/AJkJ0xQWDFCXI/wjwpVCXBRyuzE9i87D3fpH0ea8U=">
+ <link rel="stylesheet" href="honig.css?v=ba190c81a824" integrity="sha256-uhkMgagk3v1ilKDvQuwCCpXLlskZUO0kpI4Ys3oc56I=">
  <link rel="modulepreload" href="ernte.js?v=71dd50c97a58" integrity="sha256-03EPXiPOgXW13rebrQ4BBnk3hcABXtjFkSBIXyUEta8=">
- <script src="imkerei.js?v=71dd50c97a58" type="module" integrity="sha256-lZ13Hw87A9GR69K9qB5WLGz7i6kZ1YkNnFFBqiYD3cc="></script>
+ <script src="imkerei.js?v=c2ecc6e0a81d" type="module" integrity="sha256-wuzG4KgdmAeUs8l+8qOyIL243zbDRPqdUbVhniIcx2w="></script>
 </head>
 <body>
 <a href="#honig" class="sprung">Direkt zur Sortenwahl</a>
@@ -28,6 +28,9 @@
   <button class="korb aktiv" aria-haspopup="dialog" data-korb><svg aria-hidden="true" class="icon i-korb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5ZM7.5 9 11 3m5.5 6-3.4-6M10 13v3m4-3v3"/></svg><span>Korb</span> <b>0</b></button>
  </div>
 </header>
+<aside class="steuerung" hidden>
+ <button type="button" class="schalter" data-pause aria-label="Flug anhalten"><svg aria-hidden="true" class="icon i-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12"/></svg><svg aria-hidden="true" class="icon i-spiel" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7Z"/></svg><span>Flug anhalten</span></button>
+</aside>
 <main>
  <section class="sonne" id="oben" aria-labelledby="anfang">
    <img class="grund" width="1672" height="941" fetchpriority="high" src="bild/sonne.webp" alt="">
@@ -123,7 +126,7 @@
  <section class="rezepte" id="rezepte" aria-labelledby="brot">
   <h2 id="brot">Was gibt’s zum Zmorge?</h2>
   <div class="gerichte"><article>
-  <a href="#rezept-bluete" data-rezept="bluete" aria-label="Zopf mit Erdbeeren mit Blütenhonig · 5 Min. – Rezept öffnen">
+  <a href="#rezept-bluete" data-rezept="bluete" aria-label="Zopf mit Erdbeeren mit Blütenhonig · 5 Min., Rezept öffnen">
    <div class="teller"><img width="1080" height="720" src="bild/brot-bluete.webp" alt="Ein Zopf mit Quark, frischen Erdbeeren und einem Faden Blütenhonig." loading="lazy" decoding="async"></div>
    <span class="brottitel"><span>Zopf mit Erdbeeren</span><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
    <span>Mit Blütenhonig · 5 Min.</span>
@@ -137,7 +140,7 @@
    <a class="taste" href="#bluete">Zum Blütenhonig <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </section>
  </article><article>
-  <a href="#rezept-linde" data-rezept="linde" aria-label="Birne und Thymian mit Lindenhonig · 8 Min. – Rezept öffnen">
+  <a href="#rezept-linde" data-rezept="linde" aria-label="Birne und Thymian mit Lindenhonig · 8 Min., Rezept öffnen">
    <div class="teller"><img width="1080" height="720" src="bild/brot-linde.webp" alt="Auf Sauerteigbrot liegen Ziegenfrischkäse und feine Birnenscheiben mit Thymian und Lindenhonig." loading="lazy" decoding="async"></div>
    <span class="brottitel"><span>Birne und Thymian</span><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
    <span>Mit Lindenhonig · 8 Min.</span>
@@ -151,7 +154,7 @@
    <a class="taste" href="#linde">Zum Lindenhonig <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </section>
  </article><article>
-  <a href="#rezept-wald" data-rezept="wald" aria-label="Käse und Nuss mit Waldhonig · 7 Min. – Rezept öffnen">
+  <a href="#rezept-wald" data-rezept="wald" aria-label="Käse und Nuss mit Waldhonig · 7 Min., Rezept öffnen">
    <div class="teller"><img width="1080" height="720" src="bild/brot-wald.webp" alt="Auf dunklem Roggenbrot liegen Bergkäse, Baumnüsse und Waldhonig." loading="lazy" decoding="async"></div>
    <span class="brottitel"><span>Käse und Nuss</span><svg aria-hidden="true" class="icon i-diagonal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
    <span>Mit Waldhonig · 7 Min.</span>
@@ -165,7 +168,6 @@
    <a class="taste" href="#wald">Zum Waldhonig <svg aria-hidden="true" class="icon i-weiter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </section>
  </article></div>
-  <div class="heft"><a class="link" href="zmorge.pdf" download="Bee-smart-Zmorge.pdf">Alle drei Rezepte als PDF <svg aria-hidden="true" class="icon i-laden" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
  </section>
  <section id="fragen" class="fragen" aria-labelledby="antworten">
   <h2 id="antworten">Häufige Fragen</h2>
@@ -176,9 +178,7 @@
  <canvas width="560" height="560"></canvas>
 </div></div>
 </main>
-<aside class="steuerung" hidden>
- <button type="button" class="schalter" data-pause aria-label="Flug anhalten"><svg aria-hidden="true" class="icon i-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12"/></svg><svg aria-hidden="true" class="icon i-spiel" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7Z"/></svg><span>Flug anhalten</span></button>
-</aside>
+
 <footer>
  <div class="ende">
   <nav aria-label="Fussbereich"><a href="#honig">Honig</a><a href="#imkerei">Imkerei</a><a href="#rezepte">Rezepte</a><a href="#fragen">Fragen</a></nav>

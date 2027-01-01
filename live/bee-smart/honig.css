@@ -264,6 +264,7 @@ dialog::backdrop{background:#20170273}
 .wahlweg legend{font:540 1.6em/1.13 Fraunces,serif;letter-spacing:-.037em;padding:0 0 .43em}
 .wahlweg label{display:flex;align-items:center;gap:.65em;min-height:52px;padding:.55em .7em;border:1px solid var(--linie);margin-bottom:8px;cursor:pointer}
 .wahlweg label:has(:checked){border-color:var(--tinte);background:#f8e5ab}
+.wahlweg input:focus{outline:3px solid #0065a0;outline-offset:3px}
 .wahlweg input{accent-color:var(--gruen);width:20px;height:20px;margin:0;flex:none}
 .wahlweg label b{margin-left:auto;font-weight:650;white-space:nowrap}
 .sendung{padding-top:.6em;margin-top:1em;border-top:1px solid var(--linie)}

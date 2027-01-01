@@ -1,3 +1,4 @@
+import {seitenende} from '../../src/js/seitenende.js'
 import { rueckweg } from '../../src/js/rueckweg.js'
 import { ruhe } from '../../src/js/ruhe.js'
 import { artikel, katalog, schauseite, gegenseite, ton, preisschild } from './teile.js'
@@ -162,3 +163,5 @@ document.documentElement.classList.add('aktiv')
 rueckweg()
 staender({schau,ruhe,melde:text=>{status.textContent=text}})
 laufsteg({schau,ruhe,melde:text=>{status.textContent=text}})
+
+seitenende()

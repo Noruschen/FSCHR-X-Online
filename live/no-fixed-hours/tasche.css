@@ -29,6 +29,7 @@ dialog.nfh-tasche{
 .optionen{margin:1.3em 0 .6em;border:0;padding:0;min-width:0}
 .optionen legend{font-weight:760;margin-bottom:.3rem;padding:0}
 .optionen label{display:flex;align-items:center;gap:.7em;cursor:pointer;min-height:48px;border-bottom:1px solid var(--linie);font-size:.95rem}
+.optionen input:focus{outline:2px solid var(--tinte);outline-offset:3px}
 .optionen input{margin:0 .1em;width:18px;height:18px;accent-color:var(--tinte)}
 .optionen span+span{margin-left:auto;white-space:nowrap}
 .optionen label:has(:checked){font-weight:740}

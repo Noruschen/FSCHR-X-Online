@@ -1,0 +1,1 @@
+function e(e,t,n,r){e.addEventListener(`focusin`,i=>{if(!i.target.matches(`:focus-visible`))return;let a=()=>{e.contains(document.activeElement)&&!t()&&(scrollTo({top:n(),behavior:`instant`}),r())};a(),requestAnimationFrame(()=>requestAnimationFrame(a))})}export{e as t};

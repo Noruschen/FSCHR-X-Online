@@ -1,4 +1,4 @@
-/* Night Swim – nur das Titelmotiv. Die Papierkante läuft in die bestehende Leiste aus. */
+/* Night Swim, nur das Titelmotiv. Die Papierkante läuft in die bestehende Leiste aus. */
 /* Über «Looks» bleibt das Gruppenbild separat erreichbar. Im normalen
    Seitenlauf belegt immer nur eines der beiden Motive diesen Platz. */
 #looks:not(:target),#looks:target+.cover{display:none}

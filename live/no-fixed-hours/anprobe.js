@@ -14,7 +14,7 @@ function einrichten(schuh){
    canvas.closest('.foto')?.classList.remove('drehbar')
    canvas.remove()
   }
-  const renderer=(schuh?import('./schuhwerk.js'):import('./gewebe.js')).then(async m=>{
+  const renderer=(schuh?import('./schuhwerk.js'):import('./gewebe.js?v=2')).then(async m=>{
    const malen=schuh?await m.werkstatt(canvas,reset):await m.weben(canvas,[],reset,{einzeln:true})
    return malen?{malen,canvas}:null
   }).catch(()=>null)

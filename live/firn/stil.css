@@ -125,7 +125,7 @@ main:focus{outline:0}
 :is(.schliffe,.metalle) label::before{content:"";position:absolute;inset:0;z-index:0;background:#17232d;clip-path:polygon(var(--ecke) 0,100% 0,100% calc(100% - var(--ecke)),calc(100% - var(--ecke)) 100%,0 100%,0 var(--ecke));transition:background-color 200ms}
 :is(.schliffe,.metalle) label>:not(input){position:relative;z-index:1;pointer-events:none}
 :is(.schliffe,.metalle) label:has(:checked){color:var(--tiefe)}:is(.schliffe,.metalle) label:has(:checked)::before{background:var(--weiss)}
-:is(.schliffe,.metalle) label:has(:focus-visible){outline:2px solid var(--weiss);outline-offset:4px}
+:is(.schliffe,.metalle) label:focus-within{outline:2px solid var(--weiss);outline-offset:4px}
 .schliffe svg{width:min(78px,72%);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 .probe{width:44px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.25)}.probe--gelb{background:linear-gradient(105deg,#8a5f1c,#f6d98a 32%,#c99335 55%,#fff0bd 74%,#a87425)}.probe--rot{background:linear-gradient(105deg,#7e4030,#f2bda4 32%,#bf7a62 55%,#ffe0d2 74%,#985645)}.probe--weiss{background:linear-gradient(105deg,#6f7376,#eef0f1 32%,#a5a9ac 55%,#fff 74%,#85898c)}
 .regler{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 16px}.regler>:is(input,.regler__zeile,.hilfe){grid-column:1/-1}
@@ -272,7 +272,7 @@ body:has(.lupe[open]){overflow:hidden}
 .wahlfeld{position:relative;display:grid;place-items:center;align-content:center;min-height:76px;padding:8px 2px;text-align:center;line-height:1.300;cursor:pointer}#zeiten .wahlfeld{min-height:56px}
 .wahlfeld::before{content:"";position:absolute;inset:0;background:#e9eff0;clip-path:polygon(var(--ecke) 0,100% 0,100% calc(100% - var(--ecke)),calc(100% - var(--ecke)) 100%,0 100%,0 var(--ecke));transition:background-color 160ms}
 .wahlfeld input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.wahlfeld span{position:relative;pointer-events:none}.wahlfeld span span{font-size:1rem}
-.wahlfeld:has(:checked){color:var(--weiss)}.wahlfeld:has(:checked)::before{background:var(--tiefe)}.wahlfeld:has(:focus-visible){outline:2px solid var(--tiefe);outline-offset:3px}
+.wahlfeld:has(:checked){color:var(--weiss)}.wahlfeld:has(:checked)::before{background:var(--tiefe)}.wahlfeld:focus-within{outline:2px solid var(--tiefe);outline-offset:3px}
 .wahlfeld:has(:disabled){color:#5f7176}.wahlfeld:has(:disabled)::before{background:#f3f6f6}.wahlfeld:has(:disabled) input{cursor:default}
 .termin__stand{min-height:3.200em}.termin__stand+.hilfe{margin-bottom:14px}
 .termin__antwort{align-self:start}.termin__antwort:focus{outline:0}.termin__antwort p{margin-top:16px;max-width:32em}
